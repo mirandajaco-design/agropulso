@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="cilantro-fresco">
+  <defs>
+    <radialGradient id="bg-cilantro-fresco" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#eef7f0"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-cilantro-fresco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+  </defs>
+  
+    <ellipse cx="200" cy="232" rx="105" ry="18" fill="url(#shadow-cilantro-fresco)"/>
+    <g stroke="#15803d" stroke-width="4" stroke-linecap="round">
+      <line x1="200" y1="226" x2="176" y2="118"/><line x1="200" y1="226" x2="200" y2="104"/>
+      <line x1="200" y1="226" x2="226" y2="118"/><line x1="196" y1="226" x2="150" y2="140"/>
+      <line x1="204" y1="226" x2="250" y2="140"/>
+    </g>
+    <g fill="#16a34a">
+      <circle cx="174" cy="112" r="20"/><circle cx="200" cy="96" r="22"/><circle cx="228" cy="112" r="20"/>
+      <circle cx="148" cy="136" r="18"/><circle cx="252" cy="136" r="18"/><circle cx="184" cy="136" r="20"/><circle cx="218" cy="136" r="20"/>
+    </g>
+    <g fill="#22c55e" opacity="0.7">
+      <circle cx="196" cy="92" r="12"/><circle cx="168" cy="116" r="10"/><circle cx="232" cy="116" r="10"/>
+    </g>
+    <rect x="184" y="192" width="32" height="10" rx="3" fill="#a16207"/>
+  
+</svg>

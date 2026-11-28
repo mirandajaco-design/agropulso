@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="cebolla-junca">
+  <defs>
+    <radialGradient id="bg-cebolla-junca" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f0f7f1"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-cebolla-junca" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="stalk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="32%" stop-color="#d9f99d"/>
+      <stop offset="65%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="218" rx="135" ry="18" fill="url(#shadow-cebolla-junca)"/>
+    <g transform="rotate(-14 200 155)">
+      <path d="M68 148 C96 138, 130 140, 326 126 L328 142 C132 156, 98 158, 68 158 Z" fill="url(#stalk)"/>
+      <path d="M64 168 C94 158, 130 160, 336 150 L336 168 C130 178, 94 180, 64 178 Z" fill="url(#stalk)"/>
+      <path d="M74 186 C104 176, 138 178, 324 172 L324 188 C138 194, 104 196, 74 196 Z" fill="url(#stalk)"/>
+      <rect x="148" y="130" width="12" height="62" rx="4" fill="#a16207"/>
+    </g>
+  
+</svg>

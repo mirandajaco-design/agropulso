@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="melon-cantalupo">
+  <defs>
+    <radialGradient id="bg-melon-cantalupo" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-melon-cantalupo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-melon-cantalupo)"/>
+  
+    <circle cx="200" cy="152" r="76" fill="#d97706"/>
+    <circle cx="200" cy="152" r="72" fill="#f59e0b" opacity="0.5"/>
+    <path d="M148 100 Q200 152 148 204 M200 78 V226 M252 100 Q200 152 252 204 M128 152 H272" stroke="#fef3c7" stroke-width="4" fill="none" opacity="0.7"/>
+    <path d="M168 188 A58 58 0 0 0 282 188 Z" fill="#fb923c" stroke="#65a30d" stroke-width="7"/>
+</svg>

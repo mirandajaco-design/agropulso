@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="arracacha-amarilla">
+  <defs>
+    <radialGradient id="bg-arracacha-amarilla" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf6ec"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-arracacha-amarilla" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="arracachaG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="60%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="226" rx="118" ry="18" fill="url(#shadow-arracacha-amarilla)"/>
+    <path d="M158 92 C142 126, 126 176, 134 208 C140 218, 158 214, 166 196 L186 142 Z" fill="url(#arracachaG)"/>
+    <path d="M180 86 C180 132, 184 186, 198 218 C208 224, 224 214, 222 192 L214 114 Z" fill="url(#arracachaG)"/>
+    <path d="M214 96 C234 132, 254 174, 250 206 C244 216, 226 210, 222 190 L204 128 Z" fill="url(#arracachaG)"/>
+    <ellipse cx="192" cy="96" rx="44" ry="16" fill="#ca8a04"/>
+  
+</svg>

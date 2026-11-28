@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="tomate-chonto">
+  <defs>
+    <radialGradient id="shadow-tomate-chonto" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    <radialGradient id="tomato" cx="36%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#ff8a65"/>
+      <stop offset="50%" stop-color="#e2382a"/>
+      <stop offset="100%" stop-color="#8f1a14"/>
+    </radialGradient>
+    <radialGradient id="tomato2" cx="36%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#ff7a55"/>
+      <stop offset="55%" stop-color="#d42f22"/>
+      <stop offset="100%" stop-color="#7c1610"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="230" rx="128" ry="18" fill="url(#shadow-tomate-chonto)"/>
+  <path d="M112 156 C112 116, 140 96, 168 96 C196 96, 224 116, 224 156 C224 196, 198 222, 168 222 C138 222, 112 196, 112 156 Z" fill="url(#tomato2)"/>
+  <path d="M182 158 C182 114, 216 92, 248 92 C282 92, 314 114, 314 158 C314 204, 284 228, 248 228 C212 228, 182 204, 182 158 Z" fill="url(#tomato)"/>
+  <ellipse cx="222" cy="122" rx="20" ry="11" transform="rotate(-25 222 122)" fill="#ffd2c4" opacity="0.45"/>
+  <ellipse cx="140" cy="128" rx="14" ry="8" transform="rotate(-25 140 128)" fill="#ffd2c4" opacity="0.35"/>
+  <g fill="#2f7d32">
+    <path d="M248 96 L236 78 L252 88 L262 72 L262 92 L280 86 L266 100 L282 108 L260 106 Z"/>
+    <path d="M168 100 L158 86 L171 93 L178 80 L179 96 L193 92 L182 103 L194 110 L176 108 Z"/>
+  </g>
+  <path d="M256 82 L262 64" stroke="#3f6b22" stroke-width="5" stroke-linecap="round"/>
+</svg>

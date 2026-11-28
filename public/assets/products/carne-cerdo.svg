@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="carne-cerdo">
+  <defs>
+    <radialGradient id="bg-carne-cerdo" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf1f2"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-carne-cerdo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="porkG" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="60%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="118" ry="20" fill="url(#shadow-carne-cerdo)"/>
+    <ellipse cx="164" cy="146" rx="68" ry="50" transform="rotate(-12 164 146)" fill="#fff1f2" stroke="#fda4af" stroke-width="3"/>
+    <ellipse cx="164" cy="146" rx="58" ry="40" transform="rotate(-12 164 146)" fill="url(#porkG)" opacity="0.72"/>
+    <ellipse cx="236" cy="176" rx="62" ry="44" transform="rotate(8 236 176)" fill="#fff1f2" stroke="#fda4af" stroke-width="3"/>
+    <ellipse cx="236" cy="176" rx="52" ry="34" transform="rotate(8 236 176)" fill="url(#porkG)" opacity="0.72"/>
+  
+</svg>

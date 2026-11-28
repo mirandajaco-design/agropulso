@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="queso-campesino">
+  <defs>
+    <radialGradient id="bg-queso-campesino" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-queso-campesino" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-queso-campesino)"/>
+  
+    <path d="M120 124 L268 106 L282 184 L132 204 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+    <path d="M120 124 L268 106 L250 86 L112 104 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="174" cy="154" r="7" fill="#e2e8f0"/><circle cx="228" cy="146" r="9" fill="#e2e8f0"/><circle cx="206" cy="176" r="5" fill="#e2e8f0"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="pargo-rojo">
+  <defs>
+    <radialGradient id="bg-pargo-rojo" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-pargo-rojo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-pargo-rojo)"/>
+  
+    <path d="M116 154 C146 110, 232 108, 272 150 L300 124 L292 182 L272 158 C232 198, 146 196, 116 154 Z" fill="#e11d48"/>
+    <circle cx="144" cy="146" r="6" fill="#ffffff"/>
+    <circle cx="144" cy="146" r="3" fill="#0f172a"/>
+    <path d="M174 132 Q186 152 174 174" stroke="#fda4af" stroke-width="3" fill="none"/>
+</svg>

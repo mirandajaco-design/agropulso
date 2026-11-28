@@ -1,0 +1,701 @@
+@import "tailwindcss";
+
+/* AgroPulso · sistema visual autóctono
+   Paleta de la tierra colombiana: fique (neutros), cafetal (verde), maíz (ocre),
+   achiote (terracota), añil (azul Pacífico), mora, río y guadua.
+   Patrones: la "pinta" del sombrero vueltiao (zigzag) y la franja de la mochila wayuu. */
+@theme {
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 10px; --radius-xl: 14px; --radius-2xl: 18px;
+
+  --shadow-2xs: 0 1px 0 rgba(33, 27, 21, 0.04);
+  --shadow-xs: 0 1px 2px rgba(33, 27, 21, 0.06);
+  --shadow-sm: 0 1px 2px rgba(33, 27, 21, 0.06), 0 4px 12px -4px rgba(33, 27, 21, 0.08);
+  --shadow-md: 0 2px 4px rgba(33, 27, 21, 0.06), 0 10px 24px -8px rgba(33, 27, 21, 0.14);
+  --shadow-lg: 0 4px 8px rgba(33, 27, 21, 0.06), 0 20px 40px -12px rgba(33, 27, 21, 0.2);
+
+  --color-white: #FBF9F4;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --color-slate-50: #FAF6EE;
+  --color-slate-100: #F3ECDF;
+  --color-slate-200: #E6DCC8;
+  --color-slate-300: #D3C4A8;
+  --color-slate-400: #A8977A;
+  --color-slate-500: #7E6E56;
+  --color-slate-600: #5E5141;
+  --color-slate-700: #463C30;
+  --color-slate-800: #2F2820;
+  --color-slate-900: #211B15;
+  --color-slate-950: #15110D;
+  --color-gray-50: #FAF6EE;
+  --color-gray-100: #F3ECDF;
+  --color-gray-200: #E6DCC8;
+  --color-gray-300: #D3C4A8;
+  --color-gray-400: #A8977A;
+  --color-gray-500: #7E6E56;
+  --color-gray-600: #5E5141;
+  --color-gray-700: #463C30;
+  --color-gray-800: #2F2820;
+  --color-gray-900: #211B15;
+  --color-gray-950: #15110D;
+  --color-zinc-50: #FAF6EE;
+  --color-zinc-100: #F3ECDF;
+  --color-zinc-200: #E6DCC8;
+  --color-zinc-300: #D3C4A8;
+  --color-zinc-400: #A8977A;
+  --color-zinc-500: #7E6E56;
+  --color-zinc-600: #5E5141;
+  --color-zinc-700: #463C30;
+  --color-zinc-800: #2F2820;
+  --color-zinc-900: #211B15;
+  --color-zinc-950: #15110D;
+  --color-stone-50: #FAF6EE;
+  --color-stone-100: #F3ECDF;
+  --color-stone-200: #E6DCC8;
+  --color-stone-300: #D3C4A8;
+  --color-stone-400: #A8977A;
+  --color-stone-500: #7E6E56;
+  --color-stone-600: #5E5141;
+  --color-stone-700: #463C30;
+  --color-stone-800: #2F2820;
+  --color-stone-900: #211B15;
+  --color-stone-950: #15110D;
+  --color-neutral-50: #FAF6EE;
+  --color-neutral-100: #F3ECDF;
+  --color-neutral-200: #E6DCC8;
+  --color-neutral-300: #D3C4A8;
+  --color-neutral-400: #A8977A;
+  --color-neutral-500: #7E6E56;
+  --color-neutral-600: #5E5141;
+  --color-neutral-700: #463C30;
+  --color-neutral-800: #2F2820;
+  --color-neutral-900: #211B15;
+  --color-neutral-950: #15110D;
+  --color-emerald-50: #EEF6EF;
+  --color-emerald-100: #D5EAD9;
+  --color-emerald-200: #ACD5B5;
+  --color-emerald-300: #7DBB8A;
+  --color-emerald-400: #55A164;
+  --color-emerald-500: #3E8E4E;
+  --color-emerald-600: #34794A;
+  --color-emerald-700: #2B623D;
+  --color-emerald-800: #234F32;
+  --color-emerald-900: #1D412A;
+  --color-emerald-950: #0F2416;
+  --color-green-50: #EEF6EF;
+  --color-green-100: #D5EAD9;
+  --color-green-200: #ACD5B5;
+  --color-green-300: #7DBB8A;
+  --color-green-400: #55A164;
+  --color-green-500: #3E8E4E;
+  --color-green-600: #34794A;
+  --color-green-700: #2B623D;
+  --color-green-800: #234F32;
+  --color-green-900: #1D412A;
+  --color-green-950: #0F2416;
+  --color-teal-50: #ECF6F5;
+  --color-teal-100: #D2EAE7;
+  --color-teal-200: #A6D4CF;
+  --color-teal-300: #72B8B1;
+  --color-teal-400: #41998F;
+  --color-teal-500: #2A7D74;
+  --color-teal-600: #1F6760;
+  --color-teal-700: #1B534E;
+  --color-teal-800: #174440;
+  --color-teal-900: #143835;
+  --color-teal-950: #0B2220;
+  --color-cyan-50: #ECF6F5;
+  --color-cyan-100: #D2EAE7;
+  --color-cyan-200: #A6D4CF;
+  --color-cyan-300: #72B8B1;
+  --color-cyan-400: #41998F;
+  --color-cyan-500: #2A7D74;
+  --color-cyan-600: #1F6760;
+  --color-cyan-700: #1B534E;
+  --color-cyan-800: #174440;
+  --color-cyan-900: #143835;
+  --color-cyan-950: #0B2220;
+  --color-lime-50: #F6F8E8;
+  --color-lime-100: #EAF0C9;
+  --color-lime-200: #D6E29A;
+  --color-lime-300: #BCCF66;
+  --color-lime-400: #9DB83E;
+  --color-lime-500: #7F9C2A;
+  --color-lime-600: #657E20;
+  --color-lime-700: #4F621C;
+  --color-lime-800: #40501B;
+  --color-lime-900: #36441A;
+  --color-lime-950: #1C250A;
+  --color-amber-50: #FFF7E3;
+  --color-amber-100: #FEEBBF;
+  --color-amber-200: #FCD887;
+  --color-amber-300: #F8C24E;
+  --color-amber-400: #F2A71B;
+  --color-amber-500: #E0921A;
+  --color-amber-600: #BF7614;
+  --color-amber-700: #975C12;
+  --color-amber-800: #764813;
+  --color-amber-900: #5F3B12;
+  --color-amber-950: #351F07;
+  --color-yellow-50: #FFF7E3;
+  --color-yellow-100: #FEEBBF;
+  --color-yellow-200: #FCD887;
+  --color-yellow-300: #F8C24E;
+  --color-yellow-400: #F2A71B;
+  --color-yellow-500: #E0921A;
+  --color-yellow-600: #BF7614;
+  --color-yellow-700: #975C12;
+  --color-yellow-800: #764813;
+  --color-yellow-900: #5F3B12;
+  --color-yellow-950: #351F07;
+  --color-orange-50: #FFF7E3;
+  --color-orange-100: #FEEBBF;
+  --color-orange-200: #FCD887;
+  --color-orange-300: #F8C24E;
+  --color-orange-400: #F2A71B;
+  --color-orange-500: #E0921A;
+  --color-orange-600: #BF7614;
+  --color-orange-700: #975C12;
+  --color-orange-800: #764813;
+  --color-orange-900: #5F3B12;
+  --color-orange-950: #351F07;
+  --color-rose-50: #FCF1EC;
+  --color-rose-100: #F8DFD4;
+  --color-rose-200: #F0BDA9;
+  --color-rose-300: #E59576;
+  --color-rose-400: #D46D4A;
+  --color-rose-500: #C4532F;
+  --color-rose-600: #B5432A;
+  --color-rose-700: #9E3721;
+  --color-rose-800: #7F2D1C;
+  --color-rose-900: #67271A;
+  --color-rose-950: #38120B;
+  --color-red-50: #FCF1EC;
+  --color-red-100: #F8DFD4;
+  --color-red-200: #F0BDA9;
+  --color-red-300: #E59576;
+  --color-red-400: #D46D4A;
+  --color-red-500: #C4532F;
+  --color-red-600: #B5432A;
+  --color-red-700: #9E3721;
+  --color-red-800: #7F2D1C;
+  --color-red-900: #67271A;
+  --color-red-950: #38120B;
+  --color-pink-50: #FCF1EC;
+  --color-pink-100: #F8DFD4;
+  --color-pink-200: #F0BDA9;
+  --color-pink-300: #E59576;
+  --color-pink-400: #D46D4A;
+  --color-pink-500: #C4532F;
+  --color-pink-600: #B5432A;
+  --color-pink-700: #9E3721;
+  --color-pink-800: #7F2D1C;
+  --color-pink-900: #67271A;
+  --color-pink-950: #38120B;
+  --color-sky-50: #EEF4F9;
+  --color-sky-100: #D8E6F1;
+  --color-sky-200: #B1CDE3;
+  --color-sky-300: #82AECF;
+  --color-sky-400: #4F89B5;
+  --color-sky-500: #2F6C9A;
+  --color-sky-600: #235783;
+  --color-sky-700: #1E4669;
+  --color-sky-800: #1B3B57;
+  --color-sky-900: #193249;
+  --color-sky-950: #0F1F2E;
+  --color-blue-50: #EEF4F9;
+  --color-blue-100: #D8E6F1;
+  --color-blue-200: #B1CDE3;
+  --color-blue-300: #82AECF;
+  --color-blue-400: #4F89B5;
+  --color-blue-500: #2F6C9A;
+  --color-blue-600: #235783;
+  --color-blue-700: #1E4669;
+  --color-blue-800: #1B3B57;
+  --color-blue-900: #193249;
+  --color-blue-950: #0F1F2E;
+  --color-indigo-50: #EEF4F9;
+  --color-indigo-100: #D8E6F1;
+  --color-indigo-200: #B1CDE3;
+  --color-indigo-300: #82AECF;
+  --color-indigo-400: #4F89B5;
+  --color-indigo-500: #2F6C9A;
+  --color-indigo-600: #235783;
+  --color-indigo-700: #1E4669;
+  --color-indigo-800: #1B3B57;
+  --color-indigo-900: #193249;
+  --color-indigo-950: #0F1F2E;
+  --color-violet-50: #F7EFF4;
+  --color-violet-100: #EDDAE6;
+  --color-violet-200: #DBB4CC;
+  --color-violet-300: #C487AC;
+  --color-violet-400: #A85C89;
+  --color-violet-500: #8E406E;
+  --color-violet-600: #76335C;
+  --color-violet-700: #622B4D;
+  --color-violet-800: #522641;
+  --color-violet-900: #452238;
+  --color-violet-950: #29111F;
+  --color-purple-50: #F7EFF4;
+  --color-purple-100: #EDDAE6;
+  --color-purple-200: #DBB4CC;
+  --color-purple-300: #C487AC;
+  --color-purple-400: #A85C89;
+  --color-purple-500: #8E406E;
+  --color-purple-600: #76335C;
+  --color-purple-700: #622B4D;
+  --color-purple-800: #522641;
+  --color-purple-900: #452238;
+  --color-purple-950: #29111F;
+  --color-fuchsia-50: #F7EFF4;
+  --color-fuchsia-100: #EDDAE6;
+  --color-fuchsia-200: #DBB4CC;
+  --color-fuchsia-300: #C487AC;
+  --color-fuchsia-400: #A85C89;
+  --color-fuchsia-500: #8E406E;
+  --color-fuchsia-600: #76335C;
+  --color-fuchsia-700: #622B4D;
+  --color-fuchsia-800: #522641;
+  --color-fuchsia-900: #452238;
+  --color-fuchsia-950: #29111F;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #ECE7DD;
+    background-image:
+      radial-gradient(rgba(30, 30, 30, 0.035) 1px, transparent 1px),
+      radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+    background-size: 3px 3px, 5px 5px;
+    background-position: 0 0, 1px 2px;
+    color: #1E1E1E;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :is(h1, h2, h3):is(.text-xs, .text-sm, [class*="text-[1"]) { font-family: var(--font-sans); letter-spacing: 0; }
+  ::selection { background: #F9D98A; color: #211B15; }
+  :focus-visible { outline: 2px solid #B5432A; outline-offset: 2px; }
+}
+
+/* ---------- Patrones autóctonos ---------- */
+
+/* Pinta del sombrero vueltiao: zigzag tejido en caña flecha */
+.ap-vueltiao {
+  height: 8px;
+  background:
+    linear-gradient(135deg, #211B15 25%, transparent 25%) -4px 0 / 8px 8px,
+    linear-gradient(225deg, #211B15 25%, transparent 25%) -4px 0 / 8px 8px,
+    #EFE3C8;
+}
+/* Franja de mochila wayuu: bloques de color tejidos */
+.ap-wayuu {
+  height: 4px;
+  background: repeating-linear-gradient(90deg,
+    #B5432A 0 18px, #E5A82A 18px 30px, #226A39 30px 48px,
+    #235783 48px 60px, #76335C 60px 72px, #E5A82A 72px 78px);
+}
+
+/* Marca */
+.ap-brand { display: inline-flex; align-items: center; gap: 10px; }
+
+
+/* ---------- Movimiento ---------- */
+
+/* Cambio de módulo: el contenido entra escalonado, de arriba hacia abajo (320 ms, ease-out, 45 ms entre bloques) */
+.animate-module-enter > * { animation: ap-rise 320ms var(--ease-out) both; }
+.animate-module-enter > *:nth-child(2) { animation-delay: 45ms; }
+.animate-module-enter > *:nth-child(3) { animation-delay: 90ms; }
+.animate-module-enter > *:nth-child(4) { animation-delay: 135ms; }
+.animate-module-enter > *:nth-child(5) { animation-delay: 180ms; }
+.animate-module-enter > *:nth-child(n+6) { animation-delay: 220ms; }
+@keyframes ap-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Indicador del módulo activo: la barra crece desde el centro */
+.ap-nav-active { position: relative; }
+.ap-nav-active::before {
+  content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
+  background: #B5432A; transform-origin: center;
+  animation: ap-bar 240ms var(--ease-out) both;
+}
+@keyframes ap-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Feedback de toque: 120 ms */
+button, [role="button"], a { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: 120ms; transition-timing-function: var(--ease-out); }
+button:not(:disabled):active, [role="button"]:active { transform: scale(0.98); }
+
+/* Tarjetas clicables: se elevan al pasar el cursor */
+.rounded-xl.border.cursor-pointer:hover, .rounded-lg.border.cursor-pointer:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* Pulso en vivo: respiración lenta (2,4 s por ciclo) */
+.ap-live { animation: ap-breathe 2.4s var(--ease-in-out) infinite; }
+@keyframes ap-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* Atajos de teclado */
+@layer components {
+  kbd.kb {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 18px; height: 18px; padding: 0 4px;
+    font-family: var(--font-mono); font-size: 11px; line-height: 1; color: #5E5141;
+    background: #FFFDF8; border: 1px solid #E6DCC8; border-bottom-width: 2px; border-radius: 4px;
+  }
+}
+
+
+/* ---------- Estilo collage editorial ---------- */
+.ap-masthead {
+  background-color: #F1ECE2;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border-bottom: 1px solid rgba(30, 30, 30, 0.16);
+}
+
+/* Etiqueta en versalitas con filete rojo (como "750 ML" en la etiqueta del gin) */
+.ap-label {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #1E1E1E; padding-bottom: 4px; margin-bottom: 12px;
+  border-bottom: 2px solid #D2452F;
+}
+.ap-label-meta { margin: 16px 0 0; }
+
+/* Selector de sector */
+.ap-segmented { display: inline-flex; border: 1px solid rgba(30, 30, 30, 0.25); border-radius: 3px; overflow: hidden; background: #FBF9F4; }
+.ap-segmented button {
+  padding: 7px 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(30, 30, 30, 0.65); cursor: pointer; border-right: 1px solid rgba(30, 30, 30, 0.15);
+}
+.ap-segmented button:last-child { border-right: 0; }
+.ap-segmented button:hover { color: #1E1E1E; background: #F3ECDF; }
+.ap-segmented button.is-on { background: #1E1E1E; color: #FBF9F4; }
+
+/* Pestañas de módulo */
+.ap-tabs { position: relative; display: flex; align-items: stretch; gap: 2px; }
+.ap-tab {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px 14px;
+  font-size: 14px; font-weight: 500; color: rgba(30, 30, 30, 0.62); cursor: pointer;
+}
+.ap-tab:hover { color: #1E1E1E; }
+.ap-tab.is-on { color: #1E1E1E; font-weight: 700; }
+.ap-tab-num { font-family: var(--font-mono); font-size: 11px; color: #D2452F; }
+.ap-tab-badge {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: #D2452F; color: #FBF9F4; font-size: 11px; line-height: 18px; text-align: center; font-weight: 700;
+}
+.ap-tab-indicador {
+  position: absolute; left: 0; bottom: -1px; height: 4px; width: 0; opacity: 0;
+  background: #F2A71B;
+  transition: transform 260ms var(--ease-out), width 260ms var(--ease-out), opacity 150ms linear;
+}
+
+/* Portada de módulo */
+.ap-portada {
+  display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; gap: 24px;
+  padding: 0 0 16px; border-bottom: 1px solid rgba(30, 30, 30, 0.14);
+}
+.ap-portada-titulo {
+  font-family: var(--font-display); font-size: 40px; line-height: 1.02; font-weight: 700;
+  letter-spacing: -0.02em; color: #1E1E1E; margin: 0;
+}
+.ap-portada-desc { margin-top: 12px; font-size: 15px; line-height: 1.5; color: rgba(30, 30, 30, 0.72); max-width: 54ch; }
+
+.ap-collage { position: relative; height: 180px; width: 320px; }
+.ap-numero {
+  position: absolute; right: 6px; top: -34px;
+  font-family: var(--font-display); font-weight: 700; font-size: 190px; line-height: 1;
+  color: #C4A43A; letter-spacing: -0.06em;
+  animation: ap-numero 520ms var(--ease-out) both;
+}
+.ap-bloque { position: absolute; display: block; animation: ap-bloque 440ms var(--ease-out) both; }
+.ap-bloque-1 {
+  left: 0; top: 40px; width: 60px; height: 132px; background: #F2A71B;
+  clip-path: polygon(10% 0, 100% 5%, 86% 100%, 0 96%);
+  animation-delay: 60ms;
+}
+.ap-bloque-2 {
+  left: 52px; top: 14px; width: 70px; height: 164px;
+  background:
+    radial-gradient(circle, #F1ECE2 2px, transparent 2.6px) top left / 10px 10px,
+    #3E8E4E;
+  clip-path: polygon(14% 0, 92% 4%, 100% 100%, 0 97%);
+  animation-delay: 120ms;
+}
+.ap-bloque-2::after {
+  content: ""; position: absolute; inset: 34% 0 0 0; background: #3E8E4E;
+}
+.ap-bloque-3 {
+  left: 114px; top: 0; width: 76px; height: 176px;
+  background:
+    radial-gradient(circle, #1E1E1E 1.6px, transparent 2px) bottom left / 9px 9px no-repeat,
+    #F2A71B;
+  clip-path: polygon(0 0, 100% 6%, 74% 100%, 16% 98%);
+  animation-delay: 180ms;
+}
+.ap-bloque-3::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 72%; background: #F2A71B;
+}
+.ap-recorte {
+  position: absolute; left: 4px; top: 30px; width: 190px; height: 140px; object-fit: contain;
+  filter: grayscale(1) contrast(1.25) drop-shadow(0 3px 3px rgba(30, 30, 30, 0.25));
+  animation: ap-recorte 420ms var(--ease-out) 220ms both;
+}
+.ap-sello {
+  position: absolute; right: 56px; bottom: -14px; width: 92px; height: 92px;
+  font-family: var(--font-display); fill: #1E1E1E;
+  animation: ap-sello 760ms var(--ease-out) 260ms both;
+}
+@keyframes ap-bloque { from { opacity: 0; transform: translateY(26px) rotate(-5deg); } to { opacity: 1; transform: none; } }
+@keyframes ap-recorte { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes ap-numero { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes ap-sello { from { opacity: 0; transform: rotate(-120deg); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 900px) {
+  .ap-portada { grid-template-columns: minmax(0, 1fr) 170px; gap: 12px; padding-bottom: 16px; }
+  .ap-collage { transform: scale(0.53); transform-origin: top left; margin: 0 -150px -85px 0; }
+  .ap-portada-titulo { font-size: 28px; }
+  .ap-portada-desc { font-size: 14px; }
+}
+
+/* Logo: el tejido se arma al cargar (las fibras horizontales y luego las verticales) */
+.ap-logo { flex: none; }
+.ap-logo-h { animation: ap-fibra-h 360ms var(--ease-out) both; }
+.ap-logo-v { animation: ap-fibra-v 380ms var(--ease-out) both; }
+@keyframes ap-fibra-h { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes ap-fibra-v { from { transform: translateY(-110%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Mi canasta: protagonista de la navegación */
+.ap-tab-canasta { color: #1E1E1E; font-weight: 600; }
+.ap-canasta-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: #F2A71B; color: #1E1E1E; margin: -6px 0;
+  transition: transform 160ms var(--ease-out);
+}
+.ap-tab-canasta:hover .ap-canasta-ico { transform: rotate(-8deg) scale(1.06); }
+
+.ap-bottomnav {
+  background-color: #F1ECE2;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border-top: 1px solid rgba(30, 30, 30, 0.16);
+}
+.ap-canasta-fab {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 58px; height: 58px; margin-top: -26px; margin-bottom: 2px; border-radius: 50%;
+  background: #F2A71B; color: #1E1E1E;
+  border: 3px solid #F1ECE2; box-shadow: 0 6px 14px -6px rgba(30, 30, 30, 0.45);
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+.ap-canasta-fab.is-on { background: #1E1E1E; color: #F2A71B; }
+button:active .ap-canasta-fab { transform: scale(0.94); }
+.ap-canasta-count {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  background: #D2452F; color: #FBF9F4; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center;
+  border: 2px solid #F1ECE2;
+}
+
+/* Franja de sector en móvil */
+.ap-sector-strip {
+  background-color: #F1ECE2;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border-bottom: 1px solid rgba(30, 30, 30, 0.16);
+}
+.ap-segmented.w-full button { padding-left: 6px; padding-right: 6px; }
+
+/* ---------- Tablas: el encabezado queda fijo al recorrer los productos ---------- */
+.overflow-x-auto:has(> table), .overflow-auto:has(> table) { max-height: min(72vh, 640px); overflow-y: auto; }
+/* La fila completa del encabezado queda fija como una sola barra */
+table thead { position: sticky; top: 0; z-index: 30; }
+table thead tr { background: transparent !important; border: 0 !important; }
+table thead th {
+  position: sticky; top: 0; z-index: 30 !important;
+  background-color: #F1ECE2 !important;
+  border-right-color: transparent !important;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  box-shadow: inset 0 -2px 0 #1E1E1E;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1E1E1E;
+}
+table thead th.sticky { z-index: 31 !important; }
+table thead th button { text-transform: inherit; letter-spacing: inherit; font-weight: inherit; color: inherit; }
+table thead th button:hover { color: #D2452F; }
+
+/* ---------- Botón de plegar / abrir ventana ---------- */
+.ap-plegar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(30, 30, 30, 0.28); background: transparent; color: #1E1E1E; cursor: pointer;
+}
+.ap-plegar svg { transform: rotate(180deg); transition: transform 220ms var(--ease-out); }
+.ap-plegar.is-closed svg { transform: none; }
+.ap-plegar:hover { background: #F2A71B; border-color: #F2A71B; }
+.ap-plegar.is-closed { background: #1E1E1E; border-color: #1E1E1E; color: #F2A71B; }
+.ap-plegar-todo {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E1E1E;
+  padding: 4px 0 3px; border-bottom: 2px solid #D2452F; cursor: pointer; white-space: nowrap;
+}
+.ap-plegar-todo:hover { color: #D2452F; }
+
+/* ---------- Ficha de producto: recorte sobre bloques ocre y verde ---------- */
+.ap-ficha {
+  background-color: #F1ECE2;
+  background-image: radial-gradient(rgba(30, 30, 30, 0.05) 1px, transparent 1px);
+  background-size: 3px 3px;
+  border: 1px solid rgba(30, 30, 30, 0.14);
+  isolation: isolate;
+}
+.ap-ficha::before, .ap-ficha::after { content: ""; position: absolute; z-index: -1; }
+.ap-ficha::before {
+  left: 14%; top: 10%; width: 34%; height: 90%; background: #F2A71B;
+  clip-path: polygon(10% 0, 100% 5%, 86% 100%, 0 96%);
+}
+.ap-ficha::after {
+  left: 44%; top: 0; width: 34%; height: 100%;
+  background:
+    radial-gradient(circle, #F1ECE2 1.4px, transparent 1.9px) top left / 7px 7px no-repeat,
+    #3E8E4E;
+  background:
+    linear-gradient(#3E8E4E, #3E8E4E) bottom / 100% 66% no-repeat,
+    radial-gradient(circle, #F1ECE2 1.4px, transparent 1.9px) top left / 7px 7px,
+    #3E8E4E;
+  clip-path: polygon(14% 0, 92% 4%, 100% 100%, 0 97%);
+}
+.ap-ficha-1::before { background: #3E8E4E; }
+.ap-ficha-1::after {
+  background:
+    linear-gradient(#F2A71B, #F2A71B) top / 100% 70% no-repeat,
+    radial-gradient(circle, #1E1E1E 1.2px, transparent 1.7px) top left / 7px 7px,
+    #F2A71B;
+}
+.ap-ficha-2::before { left: 10%; width: 40%; }
+.ap-ficha-2::after { left: 48%; width: 30%; }
+.ap-ficha-sm::after, .ap-ficha-md::after { background-size: 100% 66%, 5px 5px, auto; }
+.ap-ficha-img {
+  position: relative; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(30, 30, 30, 0.18));
+}
+.ap-ficha-lg .ap-ficha-img { padding: 6%; }
+.ap-ficha svg { position: relative; color: #1E1E1E !important; }
+.ap-ficha span { position: relative; }
+
+/* Barra de encabezado plegable: toda la franja responde al clic */
+[data-ap-zone="1"] { cursor: pointer; border-radius: 8px; transition: background-color 120ms var(--ease-out); }
+[data-ap-zone="1"]:hover { background-color: rgba(242, 167, 27, 0.08); }
+[data-ap-zone="1"]:hover .ap-plegar { border-color: #F2A71B; }
+
+/* ---------- Intro La Vache: el producto brota del logo ---------- */
+.ap-ramas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.ap-ramas.is-growing { visibility: visible; }
+.ap-rama {
+  fill: none; stroke: #F4E7D3; stroke-width: 5; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.ap-hoja { transform-box: fill-box; transform-origin: left center; transform: scale(0); }
+.ap-fruto { transform-box: fill-box; transform-origin: center bottom; opacity: 0; transform: scale(0.3); }
+.ap-ramas.is-growing .ap-rama { animation: ap-crece 1100ms var(--ease-out) forwards; }
+.ap-ramas.is-growing .ap-hoja { animation: ap-brota 340ms var(--ease-out) forwards; }
+.ap-ramas.is-growing .ap-fruto { animation: ap-fruto 480ms var(--ease-out) forwards; }
+@keyframes ap-crece { to { stroke-dashoffset: 0; } }
+@keyframes ap-brota { to { transform: scale(1); } }
+@keyframes ap-fruto { to { opacity: 1; transform: none; } }
+
+.ap-contacto { color: #1E1E1E; font-weight: 600; border-bottom: 1.5px solid #D2452F; padding-bottom: 1px; }
+.ap-contacto:hover { color: #D2452F; }
+
+/* Movimiento reducido: solo un fundido corto, sin desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  .ap-nav-active::before { animation: none; }
+  .ap-portada *, .ap-tab-indicador, .ap-logo * { animation: none !important; transition: none !important; }
+  .ap-ramas.is-growing .ap-rama, .ap-ramas.is-growing .ap-hoja, .ap-ramas.is-growing .ap-fruto { animation: ap-fade 200ms linear forwards !important; stroke-dashoffset: 0; transform: none; }
+  .animate-module-enter > * { animation: ap-fade 120ms linear both !important; animation-delay: 0ms !important; }
+  .ap-live { animation: none; }
+  button:active, [role="button"]:active, .rounded-xl.border.cursor-pointer:hover, .rounded-lg.border.cursor-pointer:hover { transform: none; }
+}
+@keyframes ap-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes flash-up {
+  0% {
+    background-color: rgba(196, 83, 47, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes flash-down {
+  0% {
+    background-color: rgba(34, 106, 57, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes module-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-flash-up {
+  animation: flash-up 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-flash-down {
+  animation: flash-down 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-module-enter {
+  animation: module-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flash-up,
+  .animate-flash-down,
+  .animate-module-enter {
+    animation: none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+button,
+a,
+select,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.ap-scroll { scrollbar-width: thin; scrollbar-color: #D3C4A8 transparent; }

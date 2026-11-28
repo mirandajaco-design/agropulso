@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="naranja-valencia">
+  <defs>
+    <radialGradient id="bg-naranja-valencia" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf3eb"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-naranja-valencia" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="orange" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </radialGradient>
+    <radialGradient id="orangeSlice" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="30%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="195" cy="226" rx="108" ry="20" fill="url(#shadow-naranja-valencia)"/>
+    <path d="M180 74 C212 52, 240 66, 224 94 C202 98, 188 90, 180 74 Z" fill="#15803d"/>
+    <circle cx="176" cy="148" r="66" fill="url(#orange)"/>
+    <ellipse cx="150" cy="116" rx="22" ry="13" transform="rotate(-25 150 116)" fill="#ffedd5" opacity="0.38"/>
+    <circle cx="178" cy="84" r="5" fill="#166534"/>
+    <circle cx="246" cy="178" r="54" fill="#ea580c"/>
+    <circle cx="246" cy="178" r="47" fill="#fff7ed"/>
+    <circle cx="246" cy="178" r="42" fill="url(#orangeSlice)"/>
+    <g stroke="#fff7ed" stroke-width="3">
+      <line x1="246" y1="136" x2="246" y2="220"/>
+      <line x1="204" y1="178" x2="288" y2="178"/>
+      <line x1="216" y1="148" x2="276" y2="208"/>
+      <line x1="276" y1="148" x2="216" y2="208"/>
+    </g>
+    <circle cx="246" cy="178" r="5" fill="#fff7ed"/>
+  
+</svg>

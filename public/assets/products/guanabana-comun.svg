@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="guanabana-comun">
+  <defs>
+    <radialGradient id="bg-guanabana-comun" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-guanabana-comun" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-guanabana-comun)"/>
+  
+    <path d="M196 66 C150 74, 134 128, 146 184 C156 226, 238 228, 250 184 C264 130, 242 74, 196 66 Z" fill="#4d7c0f"/>
+    <path d="M198 50 L196 72" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+    <g fill="#84cc16" opacity="0.65">
+      <circle cx="174" cy="112" r="5"/><circle cx="216" cy="114" r="5"/>
+      <circle cx="164" cy="148" r="5"/><circle cx="202" cy="145" r="5"/><circle cx="234" cy="150" r="5"/>
+      <circle cx="178" cy="184" r="5"/><circle cx="218" cy="186" r="5"/>
+    </g>
+</svg>

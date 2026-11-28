@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="brocoli-fresco">
+  <defs>
+    <radialGradient id="bg-brocoli-fresco" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#edf6ef"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-brocoli-fresco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+  </defs>
+  
+    <ellipse cx="200" cy="234" rx="92" ry="18" fill="url(#shadow-brocoli-fresco)"/>
+    <path d="M174 156 L226 156 L218 224 C216 230, 184 230, 182 224 Z" fill="#65a30d"/>
+    <path d="M188 158 L162 128" stroke="#4d7c0f" stroke-width="12" stroke-linecap="round"/>
+    <path d="M212 158 L238 128" stroke="#4d7c0f" stroke-width="12" stroke-linecap="round"/>
+    <g fill="#15803d">
+      <circle cx="152" cy="126" r="32"/><circle cx="248" cy="126" r="32"/>
+      <circle cx="200" cy="98" r="38"/><circle cx="172" cy="116" r="30"/><circle cx="228" cy="116" r="30"/>
+    </g>
+    <g fill="#22c55e" opacity="0.65">
+      <circle cx="192" cy="86" r="14"/><circle cx="150" cy="116" r="11"/><circle cx="244" cy="118" r="11"/>
+    </g>
+  
+</svg>

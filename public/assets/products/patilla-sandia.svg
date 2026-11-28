@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="patilla-sandia">
+  <defs>
+    <radialGradient id="bg-patilla-sandia" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-patilla-sandia" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-patilla-sandia)"/>
+  
+    <path d="M104 165 A96 86 0 0 0 296 165 Z" fill="#15803d"/>
+    <path d="M114 165 A86 76 0 0 0 286 165 Z" fill="#bbf7d0"/>
+    <path d="M122 165 A78 68 0 0 0 278 165 Z" fill="#e11d48"/>
+    <g fill="#1e293b">
+      <ellipse cx="165" cy="186" rx="3.5" ry="5.5" transform="rotate(-15 165 186)"/>
+      <ellipse cx="195" cy="198" rx="3.5" ry="5.5"/>
+      <ellipse cx="225" cy="188" rx="3.5" ry="5.5" transform="rotate(15 225 188)"/>
+      <ellipse cx="182" cy="178" rx="3" ry="5"/>
+      <ellipse cx="212" cy="178" rx="3" ry="5"/>
+    </g>
+</svg>

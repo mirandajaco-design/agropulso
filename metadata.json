@@ -1,0 +1,6 @@
+{
+  "name": "AgroPulso",
+  "description": "Plataforma de precios agrícolas mayoristas y consumidor final, comparación de tendencias históricas, alertas en tiempo real y calendario de cosechas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

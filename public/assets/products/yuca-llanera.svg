@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="yuca-llanera">
+  <defs>
+    <radialGradient id="bg-yuca-llanera" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f5f1ec"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-yuca-llanera" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="yucaSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a16207"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="130" ry="18" fill="url(#shadow-yuca-llanera)"/>
+    <path d="M78 156 C110 120, 210 112, 294 128 C312 132, 314 156, 292 162 C210 178, 114 176, 78 156 Z" fill="url(#yucaSkin)"/>
+    <path d="M108 188 C140 162, 224 156, 288 174 C302 180, 300 202, 278 206 C210 218, 138 210, 108 188 Z" fill="url(#yucaSkin)"/>
+    <ellipse cx="288" cy="188" rx="16" ry="20" fill="#fefce8" stroke="#78350f" stroke-width="3"/>
+  
+</svg>

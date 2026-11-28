@@ -1,0 +1,124 @@
+import type { MonthStage, SeasonStatus } from '../types/market.ts';
+
+export const MONTH_NAMES = [
+  'Ene',
+  'Feb',
+  'Mar',
+  'Abr',
+  'May',
+  'Jun',
+  'Jul',
+  'Ago',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dic',
+];
+
+export const CURRENT_MONTH_INDEX = 10; // Noviembre (0-indexed)
+
+export function formatCurrency(value: number): string {
+  return `$${Math.round(value).toLocaleString('es-CO')}`;
+}
+
+export function formatPct(value: number): string {
+  const sign = value > 0 ? '+' : '';
+  return `${sign}${value.toFixed(1)}%`;
+}
+
+export function formatSpreadPct(wholesale: number, retail: number): number {
+  if (wholesale <= 0) return 0;
+  return ((retail - wholesale) / wholesale) * 100;
+}
+
+/** En Colombia 1 libra equivale a 500 gramos (0.5 kg). */
+export function pricePerPound(pricePerKg: number): number {
+  return Math.round((pricePerKg * 0.5) / 10) * 10;
+}
+
+export function computeIndividualPrice(
+  pricePerKg: number,
+  unit: { avgGrams: number } | null | undefined
+): number | null {
+  if (!unit || unit.avgGrams <= 0) return null;
+  return Math.round((pricePerKg * (unit.avgGrams / 1000)) / 10) * 10;
+}
+
+export function formatTimeAgo(isoString: string): string {
+  const diffMs = Date.now() - new Date(isoString).getTime();
+  const diffSec = Math.max(0, Math.floor(diffMs / 1000));
+  if (diffSec < 15) return 'Justo ahora';
+  if (diffSec < 60) return `Hace ${diffSec} s`;
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `Hace ${diffMin} min`;
+  const diffHours = Math.floor(diffMin / 60);
+  if (diffHours < 24) return `Hace ${diffHours} h`;
+  const diffDays = Math.floor(diffHours / 24);
+  return `Hace ${diffDays} d`;
+}
+
+export const SEASON_STATUS_META: Record<
+  SeasonStatus,
+  {
+    label: string;
+    shortLabel: string;
+    textClass: string;
+    bgClass: string;
+    description: string;
+  }
+> = {
+  en_cosecha: {
+    label: 'En cosecha activa',
+    shortLabel: 'En cosecha',
+    textClass: 'text-emerald-700',
+    bgClass: 'bg-emerald-50',
+    description: 'Oferta abundante de temporada con precios competitivos.',
+  },
+  proxima_cosecha: {
+    label: 'Próxima cosecha',
+    shortLabel: 'Lo que viene',
+    textClass: 'text-amber-700',
+    bgClass: 'bg-amber-50',
+    description: 'Próximo inicio de corte en semanas; transición de precios.',
+  },
+  temporada_baja: {
+    label: 'Temporada baja',
+    shortLabel: 'Oferta baja',
+    textClass: 'text-rose-700',
+    bgClass: 'bg-rose-50',
+    description: 'Menor volumen disponible y presión alcista estacional.',
+  },
+  todo_el_ano: {
+    label: 'Disponible todo el año',
+    shortLabel: 'Todo el año',
+    textClass: 'text-slate-700',
+    bgClass: 'bg-slate-100',
+    description: 'Rotación continua entre regiones productoras.',
+  },
+};
+
+export const MONTH_STAGE_META: Record<
+  MonthStage,
+  { label: string; cellClass: string; textClass: string }
+> = {
+  pico: {
+    label: 'Pico de cosecha',
+    cellClass: 'bg-emerald-600 text-white',
+    textClass: 'text-emerald-700',
+  },
+  cosecha: {
+    label: 'Cosecha activa',
+    cellClass: 'bg-emerald-200 text-emerald-900',
+    textClass: 'text-emerald-700',
+  },
+  siembra: {
+    label: 'Siembra / Desarrollo',
+    cellClass: 'bg-amber-100 text-amber-900',
+    textClass: 'text-amber-800',
+  },
+  reposo: {
+    label: 'Fuera de temporada',
+    cellClass: 'bg-slate-100 text-slate-400',
+    textClass: 'text-slate-500',
+  },
+};

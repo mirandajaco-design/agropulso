@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="remolacha-roja">
+  <defs>
+    <radialGradient id="bg-remolacha-roja" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-remolacha-roja" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-remolacha-roja)"/>
+  
+    <path d="M192 98 Q174 68 156 64 M200 98 V56 M208 98 Q226 68 244 64" stroke="#16a34a" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M200 96 C152 96, 138 148, 160 186 C176 212, 198 220, 200 232 C202 220, 224 212, 240 186 C262 148, 248 96, 200 96 Z" fill="#881337"/>
+    <ellipse cx="180" cy="140" rx="14" ry="22" fill="#fb7185" opacity="0.35"/>
+</svg>

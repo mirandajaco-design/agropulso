@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Perfil privado del usuario autenticado con Google, sector elegido y preferencias de alertas de frescura.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID de Firebase Auth del propietario",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nombre visible obtenido de Google",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Correo electrónico verificado de Google",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL del avatar de Google",
+          "maxLength": 500
+        },
+        "sector": {
+          "type": "string",
+          "description": "Sector adaptado activo en AgroPulso",
+          "enum": ["mayorista", "tendero", "consumidor"]
+        },
+        "plannedDate": {
+          "type": "string",
+          "description": "Fecha planeada de mercado en formato YYYY-MM-DD",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "freshnessPrefs": {
+          "type": "object",
+          "description": "Configuración personalizada de alertas de frescura"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de última actualización en servidor"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "sector",
+        "plannedDate",
+        "freshnessPrefs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketListEntry": {
+      "title": "MarketListEntry",
+      "description": "Ítem de la lista de mercado del consumidor asociado a un producto agrícola.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID del propietario",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Identificador del producto agrícola",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "selected": {
+          "type": "boolean",
+          "description": "Indica si está marcado en la lista actual"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Cantidad seleccionada"
+        },
+        "unit": {
+          "type": "string",
+          "description": "Unidad de compra",
+          "enum": ["libra", "kg", "unidad"]
+        },
+        "purchasedAt": {
+          "type": "string",
+          "description": "Fecha de compra YYYY-MM-DD o vacío",
+          "maxLength": 10
+        },
+        "consumed": {
+          "type": "boolean",
+          "description": "Indica si el producto ya fue consumido"
+        },
+        "freshnessAlertSent": {
+          "type": "boolean",
+          "description": "Indica si ya se emitió alerta de frescura"
+        },
+        "freshnessAlertSentAt": {
+          "type": "string",
+          "description": "Timestamp ISO de alerta o vacío",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de actualización en servidor"
+        }
+      },
+      "required": [
+        "uid",
+        "productId",
+        "selected",
+        "quantity",
+        "unit",
+        "consumed",
+        "freshnessAlertSent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FavoriteRecipeEntry": {
+      "title": "FavoriteRecipeEntry",
+      "description": "Receta saludable guardada como favorita por el usuario.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID del propietario",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipeKey": {
+          "type": "string",
+          "description": "Clave única de la receta",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "productId": {
+          "type": "string",
+          "description": "ID del producto asociado",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "description": "Nombre del producto",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "title": {
+          "type": "string",
+          "description": "Título de la receta",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "benefit": {
+          "type": "string",
+          "description": "Beneficio nutricional resumido",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "prepTime": {
+          "type": "string",
+          "description": "Tiempo de preparación",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "caloriesApprox": {
+          "type": "string",
+          "description": "Calorías aproximadas",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "Lista de ingredientes (máximo 20)"
+        },
+        "steps": {
+          "type": "array",
+          "description": "Pasos de preparación (máximo 15)"
+        },
+        "savedAt": {
+          "type": "string",
+          "description": "Fecha de guardado ISO",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación en servidor"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de actualización en servidor"
+        }
+      },
+      "required": [
+        "uid",
+        "recipeKey",
+        "productId",
+        "productName",
+        "title",
+        "benefit",
+        "prepTime",
+        "caloriesApprox",
+        "ingredients",
+        "steps",
+        "savedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Perfil privado del usuario con su sector preferido y configuración de frescura."
+    },
+    "/users/{userId}/marketList/{productId}": {
+      "schema": {
+        "$ref": "#/entities/MarketListEntry"
+      },
+      "description": "Ítems persistentes de la lista de mercado del usuario."
+    },
+    "/users/{userId}/favoriteRecipes/{recipeId}": {
+      "schema": {
+        "$ref": "#/entities/FavoriteRecipeEntry"
+      },
+      "description": "Recetas saludables favoritas guardadas por el usuario."
+    }
+  }
+}

@@ -1,0 +1,459 @@
+import { useMemo, useState } from 'react';
+import {
+  Apple,
+  Calendar,
+  ChevronRight,
+  Clock,
+  MapPin,
+  Sprout,
+  Thermometer,
+} from 'lucide-react';
+import type {
+  AgriculturalProduct,
+  MarketSector,
+  SeasonStatus,
+} from '../types/market.ts';
+import {
+  CURRENT_MONTH_INDEX,
+  MONTH_NAMES,
+  MONTH_STAGE_META,
+  SEASON_STATUS_META,
+  computeIndividualPrice,
+  formatCurrency,
+  formatSpreadPct,
+  pricePerPound,
+} from '../utils/formatters.ts';
+import { SECTOR_THEME } from '../utils/sectorTheme.ts';
+import { ProduceVisual } from './ProduceVisual.tsx';
+import {
+  MinimizeWindowButton,
+  useWindowMinimized,
+} from './WindowControls.tsx';
+
+interface SeasonalHarvestViewProps {
+  sector?: MarketSector;
+  products: AgriculturalProduct[];
+  onInspectProduct: (product: AgriculturalProduct) => void;
+}
+
+type SeasonTab = 'all' | SeasonStatus;
+
+const TABS: Array<{ value: SeasonTab; label: string }> = [
+  { value: 'all', label: 'Todos los ciclos' },
+  { value: 'en_cosecha', label: 'En cosecha ahora' },
+  { value: 'proxima_cosecha', label: 'Lo que viene (Próximos)' },
+  { value: 'temporada_baja', label: 'Temporada baja' },
+  { value: 'todo_el_ano', label: 'Todo el año' },
+];
+
+export function SeasonalHarvestView({
+  sector = 'mayorista',
+  products,
+  onInspectProduct,
+}: SeasonalHarvestViewProps) {
+  const isConsumer = sector === 'consumidor';
+  const isTendero = sector === 'tendero';
+  const theme = SECTOR_THEME[sector];
+
+  const [activeTab, setActiveTab] = useState<SeasonTab>('all');
+  const [cardsMin, toggleCardsMin] = useWindowMinimized('seasons_cards');
+  const [matrixMin, toggleMatrixMin] = useWindowMinimized('seasons_matrix');
+
+  const counts = useMemo(() => {
+    return {
+      all: products.length,
+      en_cosecha: products.filter((p) => p.seasonStatus === 'en_cosecha').length,
+      proxima_cosecha: products.filter((p) => p.seasonStatus === 'proxima_cosecha')
+        .length,
+      temporada_baja: products.filter((p) => p.seasonStatus === 'temporada_baja')
+        .length,
+      todo_el_ano: products.filter((p) => p.seasonStatus === 'todo_el_ano').length,
+    };
+  }, [products]);
+
+  const filtered = useMemo(() => {
+    if (activeTab === 'all') return products;
+    return products.filter((p) => p.seasonStatus === activeTab);
+  }, [products, activeTab]);
+
+  return (
+    <div className="space-y-4 sm:space-y-6">
+      {/* Header summary & filter tabs */}
+      <section
+        className={`bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4 ${theme.sectionBorderClass}`}
+      >
+        <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-4">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 mb-1">
+              <span
+                className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-semibold rounded border ${theme.badgeClass}`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${theme.dotClass}`} />
+                Vista {theme.label}
+              </span>
+            </div>
+            <h2 className="text-base font-semibold text-slate-900">
+              {isConsumer
+                ? 'Alimentos en temporada · Frescura y mejor precio'
+                : isTendero
+                  ? 'Temporadas de cosecha para surtido de tienda'
+                  : 'Cosechas activas, próximos cortes y características'}
+            </h2>
+            <p className="text-xs text-slate-600 mt-1 max-w-2xl">
+              {isConsumer
+                ? 'Descubre qué alimentos están en su mejor momento de cosecha para llevar productos más frescos a casa y aprovechar mejores precios por libra.'
+                : isTendero
+                  ? 'Identifica los productos en pico de cosecha para conseguir mejor costo en plaza, revisa su vida en anaquel y planifica tu inventario.'
+                  : 'Consulta qué productos están en pico de cosecha, cuáles entran en producción próximamente y revisa sus parámetros de calidad, calibre, conservación y nutrición.'}
+            </p>
+          </div>
+          <div className="text-xs text-slate-500 font-mono tabular-nums">
+            Ciclo: Noviembre 2026
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg max-w-full min-w-0 overflow-x-auto no-scrollbar w-full sm:w-fit sm:flex-wrap">
+          {TABS.map((tab) => (
+            <button
+              key={tab.value}
+              type="button"
+              onClick={() => setActiveTab(tab.value)}
+              className={`px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === tab.value
+                  ? theme.activeButtonClass
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {tab.label} ({counts[tab.value]})
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Product Harvest & Characteristics Cards */}
+      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-2 ${cardsMin ? '' : 'border-b border-slate-200'}`}>
+          <div className="text-sm font-semibold text-slate-900">
+            Fichas de cosecha ({filtered.length} productos)
+          </div>
+          <MinimizeWindowButton
+            minimized={cardsMin}
+            onToggle={toggleCardsMin}
+            title="Fichas de cosecha"
+          />
+        </div>
+        {!cardsMin && (
+        <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 max-h-[620px] overflow-y-auto bg-slate-50/40">
+        {filtered.map((product) => {
+          const seasonMeta = SEASON_STATUS_META[product.seasonStatus];
+          const primaryQuality = product.characteristics.qualityMetrics[0];
+          const marginPct = formatSpreadPct(
+            product.wholesalePrice,
+            product.retailPrice
+          );
+          const indivPrice = product.individualUnit
+            ? computeIndividualPrice(product.retailPrice, product.individualUnit)
+            : null;
+
+          return (
+            <article
+              key={product.id}
+              onClick={() => onInspectProduct(product)}
+              className={`min-w-0 bg-white border border-slate-200 rounded-xl overflow-hidden transition-colors flex flex-col cursor-pointer ${theme.cardHoverClass}`}
+            >
+              {/* Image or botanical graphic header */}
+              <div className="p-4 pb-0">
+                <ProduceVisual product={product} size="lg" />
+              </div>
+
+              <div className="p-4 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  {/* Clean unboxed kicker line (zero pills!) */}
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className={`font-semibold ${seasonMeta.textClass}`}>
+                      {seasonMeta.label}
+                    </span>
+                    <span className="text-slate-300" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="text-slate-500">{product.category}</span>
+                  </div>
+
+                  <h3 className="text-base font-semibold text-slate-900 mt-1">
+                    {product.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    {product.variety} · {product.seasonWindow}
+                  </p>
+
+                  {product.upcomingEstimate && (
+                    <p className="text-xs font-medium text-amber-800 mt-2">
+                      {product.upcomingEstimate}
+                    </p>
+                  )}
+
+                  {/* Key Characteristics summary adapted by sector */}
+                  <div className="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+                    <div className="flex items-center justify-between gap-2 min-w-0">
+                      <span className="inline-flex items-center gap-1.5 text-slate-500 shrink-0">
+                        <MapPin className="w-3.5 h-3.5" />
+                        Origen
+                      </span>
+                      <span className="font-medium text-slate-800 min-w-0 flex-1 text-right truncate">
+                        {product.characteristics.originRegions.slice(0, 2).join(', ')}
+                      </span>
+                    </div>
+
+                    {sector === 'mayorista' && (
+                      <div className="flex items-center justify-between gap-2 min-w-0">
+                        <span className="inline-flex items-center gap-1.5 text-slate-500 shrink-0">
+                          <Sprout className="w-3.5 h-3.5" />
+                          {primaryQuality?.label ?? 'Calibre'}
+                        </span>
+                        <span className="font-mono font-medium text-slate-800 tabular-nums min-w-0 flex-1 text-right truncate">
+                          {primaryQuality?.value ?? product.characteristics.caliber}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between gap-2 min-w-0">
+                      <span className="inline-flex items-center gap-1.5 text-slate-500 shrink-0">
+                        {isConsumer ? (
+                          <Clock className="w-3.5 h-3.5" />
+                        ) : (
+                          <Thermometer className="w-3.5 h-3.5" />
+                        )}
+                        {isConsumer
+                          ? 'Duración en casa'
+                          : isTendero
+                            ? 'Vida en anaquel'
+                            : 'Conservación'}
+                      </span>
+                      <span className="font-mono text-slate-800 tabular-nums min-w-0 flex-1 text-right truncate">
+                        {isConsumer
+                          ? product.characteristics.shelfLife
+                          : isTendero
+                            ? product.characteristics.shelfLife
+                            : product.characteristics.storageTemp}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-slate-500">
+                        <Apple className="w-3.5 h-3.5" />
+                        Nutrición (100 g)
+                      </span>
+                      <span className="font-mono text-slate-800 tabular-nums">
+                        {product.nutrition.caloriesKcal} kcal ·{' '}
+                        {product.nutrition.proteinG.toFixed(1)} g prot
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bottom pricing + CTA adapted by sector */}
+                <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3">
+                  {isConsumer ? (
+                    <div className="flex items-center gap-4 text-xs">
+                      <div>
+                        <div className="text-xs text-slate-500">
+                          Precio estimado hogar
+                        </div>
+                        <div className={`font-mono font-semibold tabular-nums ${theme.textClass}`}>
+                          {formatCurrency(pricePerPound(product.retailPrice))}/lb
+                        </div>
+                        <div className="font-mono text-xs text-slate-500 tabular-nums">
+                          {formatCurrency(product.retailPrice)}/kg
+                          {indivPrice ? ` · ~${formatCurrency(indivPrice)}/ud` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  ) : isTendero ? (
+                    <div className="flex items-center gap-4 text-xs">
+                      <div>
+                        <div className="text-xs text-slate-500">Compra plaza</div>
+                        <div className={`font-mono font-semibold tabular-nums ${theme.textClass}`}>
+                          {formatCurrency(pricePerPound(product.wholesalePrice))}/lb
+                        </div>
+                        <div className="font-mono text-xs text-slate-500 tabular-nums">
+                          {formatCurrency(product.wholesalePrice)}/kg
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs text-slate-500">Venta público</div>
+                        <div className="font-mono font-semibold text-slate-900 tabular-nums">
+                          {formatCurrency(pricePerPound(product.retailPrice))}/lb
+                        </div>
+                        <div className={`font-mono text-xs font-semibold tabular-nums ${theme.textClass}`}>
+                          Margen +{marginPct.toFixed(1)}%
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-4 text-xs">
+                      <div>
+                        <div className="text-xs text-slate-500">Mayorista</div>
+                        <div className={`font-mono font-semibold tabular-nums ${theme.textClass}`}>
+                          {formatCurrency(product.wholesalePrice)}/kg
+                        </div>
+                        <div className="font-mono text-xs text-slate-500 tabular-nums">
+                          {formatCurrency(pricePerPound(product.wholesalePrice))}/lb · Emp{' '}
+                          {formatCurrency(product.wholesalePrice * product.wholesalePackKg)}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-xs text-slate-500">Consumidor</div>
+                        <div className="font-mono font-semibold text-slate-900 tabular-nums">
+                          {formatCurrency(product.retailPrice)}/kg
+                        </div>
+                        <div className="font-mono text-xs text-slate-500 tabular-nums">
+                          {formatCurrency(pricePerPound(product.retailPrice))}/lb
+                          {indivPrice ? ` · ~${formatCurrency(indivPrice)}/ud` : ''}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  <span
+                    className={`inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap shrink-0 ${theme.textClass}`}
+                  >
+                    {isConsumer
+                      ? 'Ver frescura y nutrición'
+                      : isTendero
+                        ? 'Ver ficha y márgenes'
+                        : 'Ficha y nutrición'}
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+        </div>
+        )}
+      </section>
+
+      {/* Full 12-Month Harvest Matrix */}
+      <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+        <div className={`px-4 sm:px-5 py-4 ${matrixMin ? '' : 'border-b border-slate-200'} flex flex-wrap items-center justify-between gap-3`}>
+          <div className="min-w-0 flex-1">
+            <h3 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
+              {isConsumer
+                ? '¿Cuándo comprar más fresco y económico? (Ene – Dic)'
+                : 'Matriz anual de cosechas y temporadas (Ene – Dic)'}
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              {isConsumer
+                ? 'Columna en negro corresponde al mes actual (Noviembre). En los meses de «Mejor época» suele haber mayor frescura y mejores precios.'
+                : 'Columna resaltada en negro corresponde al mes actual (Noviembre). Toca un producto para ver su ficha.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-600 min-w-0">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-4 rounded-sm bg-emerald-600 text-white font-mono text-xs font-semibold inline-flex items-center justify-center">
+                P
+              </span>
+              {isConsumer ? 'Pico (mejor época)' : 'Pico de cosecha'}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-4 rounded-sm bg-emerald-200 text-emerald-900 font-mono text-xs font-semibold inline-flex items-center justify-center">
+                C
+              </span>
+              {isConsumer ? 'Cosecha (disponible)' : 'Cosecha activa'}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-4 rounded-sm bg-amber-100 text-amber-900 border border-amber-300 font-mono text-xs font-semibold inline-flex items-center justify-center">
+                S
+              </span>
+              {isConsumer ? 'Siembra (próximo a salir)' : 'Siembra / Desarrollo'}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-4 h-4 rounded-sm bg-slate-100 text-slate-500 border border-slate-200 font-mono text-xs font-semibold inline-flex items-center justify-center">
+                ·
+              </span>
+              {isConsumer ? 'Menor oferta' : 'Reposo'}
+            </span>
+            <MinimizeWindowButton
+              minimized={matrixMin}
+              onToggle={toggleMatrixMin}
+              title="Matriz anual de cosechas"
+            />
+          </div>
+        </div>
+
+        {!matrixMin && (
+        <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
+                <th className="sticky left-0 z-10 bg-slate-50 py-2.5 pl-4 sm:pl-5 pr-3 min-w-[140px] sm:min-w-[180px] border-r border-slate-200/70">
+                  Producto
+                </th>
+                <th className="py-2.5 px-2 min-w-[100px]">Estado</th>
+                {MONTH_NAMES.map((m, idx) => (
+                  <th
+                    key={m}
+                    className={`py-2.5 px-1.5 text-center font-mono ${
+                      idx === CURRENT_MONTH_INDEX
+                        ? 'bg-slate-900 text-white font-semibold'
+                        : ''
+                    }`}
+                  >
+                    {m}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-xs">
+              {products.map((p) => {
+                const seasonMeta = SEASON_STATUS_META[p.seasonStatus];
+                return (
+                  <tr
+                    key={p.id}
+                    onClick={() => onInspectProduct(p)}
+                    className="hover:bg-slate-50/80 cursor-pointer transition-colors"
+                  >
+                    <td className="sticky left-0 z-10 bg-white py-2.5 pl-4 sm:pl-5 pr-3 font-medium text-slate-900 whitespace-nowrap border-r border-slate-100">
+                      {p.name}
+                    </td>
+                    <td className="py-2.5 px-2 whitespace-nowrap">
+                      <span className={`text-xs font-medium ${seasonMeta.textClass}`}>
+                        {seasonMeta.shortLabel}
+                      </span>
+                    </td>
+                    {p.monthlyCalendar.map((stage, idx) => {
+                      const stageMeta = MONTH_STAGE_META[stage];
+                      return (
+                        <td key={idx} className="p-1 text-center">
+                          <div
+                            title={`${p.name} — ${MONTH_NAMES[idx]}: ${stageMeta.label}`}
+                            className={`h-6 rounded flex items-center justify-center font-mono text-xs ${stageMeta.cellClass} ${
+                              idx === CURRENT_MONTH_INDEX
+                                ? 'ring-1 ring-slate-900'
+                                : ''
+                            }`}
+                          >
+                            {stage === 'pico'
+                              ? 'P'
+                              : stage === 'cosecha'
+                                ? 'C'
+                                : stage === 'siembra'
+                                  ? 'S'
+                                  : '·'}
+                          </div>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        )}
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="arveja-verde">
+  <defs>
+    <radialGradient id="bg-arveja-verde" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#eef7ef"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-arveja-verde" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="podG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="55%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <radialGradient id="peaG" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#dcfce7"/>
+      <stop offset="55%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="126" ry="18" fill="url(#shadow-arveja-verde)"/>
+    <path d="M88 158 C134 102, 236 92, 308 118 C276 168, 178 192, 88 158 Z" fill="url(#podG)"/>
+    <path d="M108 196 C158 152, 246 144, 314 166 C282 206, 186 224, 108 196 Z" fill="#15803d"/>
+    <circle cx="146" cy="182" r="14" fill="url(#peaG)"/><circle cx="178" cy="179" r="14" fill="url(#peaG)"/><circle cx="210" cy="176" r="14" fill="url(#peaG)"/><circle cx="242" cy="173" r="14" fill="url(#peaG)"/><circle cx="274" cy="170" r="14" fill="url(#peaG)"/>
+  
+</svg>

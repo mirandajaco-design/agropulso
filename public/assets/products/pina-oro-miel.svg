@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="pina-oro-miel">
+  <defs>
+    <radialGradient id="bg-pina-oro-miel" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fbf6ea"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-pina-oro-miel" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="pineBody" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="248" rx="90" ry="16" fill="url(#shadow-pina-oro-miel)"/>
+    <g fill="#15803d">
+      <path d="M200 38 C186 68, 184 96, 200 112 C216 96, 214 68, 200 38 Z"/>
+      <path d="M164 54 C172 82, 182 102, 200 112 C192 86, 182 68, 164 54 Z" fill="#166534"/>
+      <path d="M236 54 C228 82, 218 102, 200 112 C208 86, 218 68, 236 54 Z" fill="#166534"/>
+      <path d="M142 82 C164 94, 182 104, 200 114 C180 96, 164 86, 142 82 Z" fill="#22c55e"/>
+      <path d="M258 82 C236 94, 218 104, 200 114 C220 96, 236 86, 258 82 Z" fill="#22c55e"/>
+    </g>
+    <rect x="142" y="106" width="116" height="134" rx="52" fill="url(#pineBody)"/>
+    <g stroke="#78350f" stroke-width="2" opacity="0.45" fill="none">
+      <path d="M150 132 L250 198"/><path d="M144 162 L244 226"/><path d="M168 112 L254 168"/>
+      <path d="M250 132 L150 198"/><path d="M254 162 L156 226"/><path d="M232 112 L146 168"/>
+    </g>
+  
+</svg>

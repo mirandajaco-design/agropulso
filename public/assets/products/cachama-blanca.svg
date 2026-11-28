@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="cachama-blanca">
+  <defs>
+    <radialGradient id="bg-cachama-blanca" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#eef3f7"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-cachama-blanca" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="cachamaG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="228" rx="126" ry="18" fill="url(#shadow-cachama-blanca)"/>
+    <path d="M276 152 L334 114 L318 152 L334 190 Z" fill="#94a3b8"/>
+    <path d="M74 152 C112 88, 228 88, 286 152 C228 216, 112 216, 74 152 Z" fill="url(#cachamaG)" stroke="#94a3b8" stroke-width="1.5"/>
+    <path d="M128 112 C144 138, 144 166, 128 192" stroke="#64748b" stroke-width="2.5" fill="none"/>
+    <circle cx="104" cy="142" r="6" fill="#0f172a"/><circle cx="102" cy="140" r="2" fill="#ffffff"/>
+  
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="banano-uraba">
+  <defs>
+    <radialGradient id="bg-banano-uraba" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fcf9ea"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-banano-uraba" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="bananaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="205" cy="230" rx="120" ry="18" fill="url(#shadow-banano-uraba)"/>
+    <path d="M126 96 C158 176, 224 198, 294 160 C302 154, 298 142, 286 144 C224 164, 174 146, 146 88 Z" fill="#eab308"/>
+    <path d="M112 114 C146 196, 218 218, 298 180 C308 174, 304 160, 290 162 C222 186, 166 164, 134 104 Z" fill="url(#bananaGrad)"/>
+    <path d="M100 132 C136 218, 212 238, 302 198 C312 192, 308 176, 294 178 C220 206, 158 184, 124 120 Z" fill="url(#bananaGrad)"/>
+    <path d="M116 94 L144 84 L152 104 L122 114 Z" fill="#713f12"/>
+  
+</svg>

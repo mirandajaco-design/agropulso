@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="robalo-fresco">
+  <defs>
+    <radialGradient id="bg-robalo-fresco" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-robalo-fresco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="seabassG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="120" ry="18" fill="url(#shadow-robalo-fresco)"/>
+    <path d="M96 146 C128 100, 214 96, 280 124 C296 132, 292 162, 266 172 C200 192, 126 184, 96 146 Z" fill="#94a3b8"/>
+    <path d="M100 138 C132 94, 214 90, 278 118 C292 126, 288 154, 264 164 C198 184, 128 176, 100 138 Z" fill="url(#seabassG)"/>
+    <path d="M138 188 C168 152, 240 148, 296 172 C310 178, 306 204, 282 210 C226 226, 164 218, 138 188 Z" fill="url(#seabassG)" stroke="#cbd5e1" stroke-width="2"/>
+    <g stroke="#e2e8f0" stroke-width="2" opacity="0.9">
+      <line x1="146" y1="118" x2="174" y2="160"/><line x1="184" y1="110" x2="212" y2="156"/><line x1="222" y1="112" x2="246" y2="150"/>
+    </g>
+  
+</svg>

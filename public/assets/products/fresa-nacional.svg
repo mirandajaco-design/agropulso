@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="fresa-nacional">
+  <defs>
+    <radialGradient id="shadow-fresa-nacional" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    <radialGradient id="berry" cx="38%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="55%" stop-color="#d81b2c"/>
+      <stop offset="100%" stop-color="#7d0a16"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="232" rx="118" ry="18" fill="url(#shadow-fresa-nacional)"/>
+  <g>
+    <path d="M128 112 C150 100, 196 100, 214 114 C226 150, 196 214, 172 228 C146 214, 114 150, 128 112 Z" fill="url(#berry)"/>
+    <g fill="#ffe08a">
+      <ellipse cx="148" cy="134" rx="2.4" ry="3.4"/><ellipse cx="170" cy="128" rx="2.4" ry="3.4"/><ellipse cx="194" cy="134" rx="2.4" ry="3.4"/>
+      <ellipse cx="156" cy="160" rx="2.4" ry="3.4"/><ellipse cx="182" cy="158" rx="2.4" ry="3.4"/><ellipse cx="166" cy="186" rx="2.4" ry="3.4"/>
+      <ellipse cx="188" cy="184" rx="2.4" ry="3.4"/><ellipse cx="174" cy="208" rx="2.4" ry="3.4"/><ellipse cx="140" cy="158" rx="2.2" ry="3.2"/>
+    </g>
+    <path d="M132 112 L150 94 L162 108 L172 88 L182 108 L198 94 L212 114 C190 120, 152 120, 132 112 Z" fill="#2e7d32"/>
+    <path d="M172 92 L174 72" stroke="#3f6b22" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(96 22) rotate(12 200 160)">
+    <path d="M128 112 C150 100, 196 100, 214 114 C226 150, 196 214, 172 228 C146 214, 114 150, 128 112 Z" fill="url(#berry)"/>
+    <g fill="#ffe08a">
+      <ellipse cx="150" cy="136" rx="2.4" ry="3.4"/><ellipse cx="174" cy="130" rx="2.4" ry="3.4"/><ellipse cx="196" cy="138" rx="2.4" ry="3.4"/>
+      <ellipse cx="160" cy="164" rx="2.4" ry="3.4"/><ellipse cx="186" cy="162" rx="2.4" ry="3.4"/><ellipse cx="172" cy="192" rx="2.4" ry="3.4"/>
+    </g>
+    <path d="M132 112 L150 94 L162 108 L172 88 L182 108 L198 94 L212 114 C190 120, 152 120, 132 112 Z" fill="#33873a"/>
+  </g>
+</svg>

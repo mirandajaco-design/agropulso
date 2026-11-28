@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="maracuya-huilense">
+  <defs>
+    <radialGradient id="bg-maracuya-huilense" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fbf7ea"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-maracuya-huilense" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="maracuya" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </radialGradient>
+    <radialGradient id="maracuyaPulp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="75%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="112" ry="20" fill="url(#shadow-maracuya-huilense)"/>
+    <ellipse cx="164" cy="152" rx="58" ry="62" fill="url(#maracuya)"/>
+    <path d="M164 90 C166 76, 174 72, 180 76" stroke="#65a30d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <ellipse cx="140" cy="126" rx="16" ry="9" transform="rotate(-24 140 126)" fill="#ffffff" opacity="0.4"/>
+    <circle cx="246" cy="176" r="52" fill="#ca8a04"/>
+    <circle cx="246" cy="176" r="46" fill="#fefce8"/>
+    <circle cx="246" cy="176" r="40" fill="url(#maracuyaPulp)"/>
+    <g fill="#422006">
+      <ellipse cx="232" cy="158" rx="3" ry="4.5" transform="rotate(20 232 158)"/>
+      <ellipse cx="258" cy="155" rx="3" ry="4.5" transform="rotate(-15 258 155)"/>
+      <ellipse cx="246" cy="175" rx="3" ry="4.5"/>
+      <ellipse cx="228" cy="186" rx="3" ry="4.5" transform="rotate(35 228 186)"/>
+      <ellipse cx="262" cy="190" rx="3" ry="4.5" transform="rotate(-25 262 190)"/>
+      <ellipse cx="246" cy="198" rx="3" ry="4.5"/>
+    </g>
+  
+</svg>

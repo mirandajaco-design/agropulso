@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="papa-pastusa">
+  <defs>
+    <radialGradient id="bg-papa-pastusa" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f5f1ea"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-papa-pastusa" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="papa" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#e7d3b3"/>
+      <stop offset="60%" stop-color="#b48a5a"/>
+      <stop offset="100%" stop-color="#78542e"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="120" ry="20" fill="url(#shadow-papa-pastusa)"/>
+    <ellipse cx="176" cy="148" rx="76" ry="56" transform="rotate(-8 176 148)" fill="url(#papa)"/>
+    <ellipse cx="250" cy="182" rx="56" ry="42" transform="rotate(12 250 182)" fill="url(#papa)"/>
+    <g fill="#5c3d1e" opacity="0.5">
+      <circle cx="150" cy="134" r="2.5"/><circle cx="196" cy="128" r="2"/>
+      <circle cx="172" cy="164" r="2.2"/><circle cx="240" cy="178" r="2"/>
+      <circle cx="268" cy="190" r="2.5"/>
+    </g>
+  
+</svg>

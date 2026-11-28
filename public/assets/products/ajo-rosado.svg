@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="ajo-rosado">
+  <defs>
+    <radialGradient id="bg-ajo-rosado" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-ajo-rosado" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-ajo-rosado)"/>
+  
+    <path d="M200 66 C192 98, 144 120, 142 174 C140 208, 170 222, 200 220 C230 222, 260 208, 258 174 C256 120, 208 98, 200 66 Z" fill="#f5d0fe"/>
+    <path d="M200 68 C196 112, 180 156, 174 218 M200 68 C204 112, 220 156, 226 218" stroke="#be185d" stroke-width="2.5" fill="none" opacity="0.45"/>
+    <ellipse cx="200" cy="176" rx="28" ry="42" fill="#fce7f3" opacity="0.65"/>
+</svg>

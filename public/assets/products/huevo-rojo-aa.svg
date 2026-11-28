@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="huevo-rojo-aa">
+  <defs>
+    <radialGradient id="bg-huevo-rojo-aa" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fff7ed"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-huevo-rojo-aa" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-huevo-rojo-aa)"/>
+  
+    <ellipse cx="174" cy="152" rx="44" ry="58" fill="#c2410c" transform="rotate(-8 174 152)"/>
+    <ellipse cx="228" cy="162" rx="44" ry="58" fill="#ea580c" transform="rotate(10 228 162)"/>
+    <ellipse cx="162" cy="128" rx="10" ry="18" fill="#fed7aa" opacity="0.5" transform="rotate(-10 162 128)"/>
+    <ellipse cx="216" cy="138" rx="10" ry="18" fill="#fed7aa" opacity="0.5" transform="rotate(10 216 138)"/>
+</svg>

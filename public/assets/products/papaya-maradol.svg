@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="papaya-maradol">
+  <defs>
+    <radialGradient id="bg-papaya-maradol" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fcf4ec"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-papaya-maradol" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="papayaOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <radialGradient id="papayaFlesh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="70%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="226" rx="126" ry="18" fill="url(#shadow-papaya-maradol)"/>
+    <ellipse cx="176" cy="148" rx="92" ry="52" transform="rotate(-10 176 148)" fill="url(#papayaOuter)"/>
+    <ellipse cx="238" cy="182" rx="74" ry="42" transform="rotate(8 238 182)" fill="#ea580c"/>
+    <ellipse cx="238" cy="182" rx="66" ry="35" transform="rotate(8 238 182)" fill="url(#papayaFlesh)"/>
+    <ellipse cx="238" cy="182" rx="34" ry="16" transform="rotate(8 238 182)" fill="#78350f"/>
+    <g fill="#1c1917">
+      <circle cx="222" cy="178" r="3"/><circle cx="234" cy="175" r="3"/><circle cx="248" cy="178" r="3"/>
+      <circle cx="228" cy="186" r="3"/><circle cx="242" cy="186" r="3"/><circle cx="256" cy="185" r="3"/>
+    </g>
+  
+</svg>

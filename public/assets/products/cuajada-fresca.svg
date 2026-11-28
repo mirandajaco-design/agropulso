@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="cuajada-fresca">
+  <defs>
+    <radialGradient id="bg-cuajada-fresca" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-cuajada-fresca" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-cuajada-fresca)"/>
+  
+    <ellipse cx="200" cy="178" rx="76" ry="38" fill="#e2e8f0"/>
+    <path d="M132 162 C134 114, 266 114, 268 162 C268 188, 132 188, 132 162 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+    <ellipse cx="200" cy="136" rx="54" ry="14" fill="#f8fafc"/>
+</svg>

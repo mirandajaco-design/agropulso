@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="pepino-cohombro">
+  <defs>
+    <radialGradient id="bg-pepino-cohombro" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-pepino-cohombro" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-pepino-cohombro)"/>
+  
+    <rect x="108" y="132" width="184" height="58" rx="29" fill="#15803d" transform="rotate(-12 200 160)"/>
+    <path d="M132 152 Q200 134 268 134" stroke="#4ade80" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <circle cx="244" cy="196" r="28" fill="#86efac" stroke="#166534" stroke-width="6"/>
+    <circle cx="244" cy="196" r="14" fill="#dcfce7"/>
+</svg>

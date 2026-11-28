@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="lenteja-importada">
+  <defs>
+    <radialGradient id="bg-lenteja-importada" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f7f3ee"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-lenteja-importada" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="lentilG" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#d6b48c"/>
+      <stop offset="60%" stop-color="#926239"/>
+      <stop offset="100%" stop-color="#5c3d1e"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="228" rx="110" ry="18" fill="url(#shadow-lenteja-importada)"/>
+    <path d="M112 146 C146 90, 254 90, 288 146 Z" fill="#a16207"/>
+    <path d="M98 146 L302 146 C294 206, 254 224, 200 224 C146 224, 106 206, 98 146 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2"/>
+    <circle cx="158" cy="128" r="8" fill="url(#lentilG)"/><circle cx="184" cy="118" r="8" fill="url(#lentilG)"/><circle cx="212" cy="122" r="8" fill="url(#lentilG)"/><circle cx="238" cy="132" r="8" fill="url(#lentilG)"/><circle cx="144" cy="142" r="8" fill="url(#lentilG)"/><circle cx="172" cy="138" r="8" fill="url(#lentilG)"/><circle cx="200" cy="136" r="8" fill="url(#lentilG)"/><circle cx="228" cy="142" r="8" fill="url(#lentilG)"/><circle cx="254" cy="142" r="8" fill="url(#lentilG)"/><circle cx="152" cy="196" r="8" fill="url(#lentilG)"/><circle cx="244" cy="202" r="8" fill="url(#lentilG)"/>
+  
+</svg>

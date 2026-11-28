@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="platano-harton">
+  <defs>
+    <radialGradient id="bg-platano-harton" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f6f7ec"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-platano-harton" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="plantain1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="55%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="plantain2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="65%" stop-color="#65a30d"/>
+      <stop offset="100%" stop-color="#3f6212"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="205" cy="232" rx="125" ry="18" fill="url(#shadow-platano-harton)"/>
+    <path d="M108 114 C135 190, 215 218, 296 184 C308 178, 304 162, 290 164 C220 178, 160 156, 134 102 C126 94, 106 100, 108 114 Z" fill="url(#plantain2)"/>
+    <path d="M98 138 C126 214, 216 236, 304 198 C316 192, 312 174, 296 176 C224 196, 152 178, 122 124 C114 114, 96 124, 98 138 Z" fill="url(#plantain1)"/>
+    <path d="M114 134 C146 196, 222 214, 296 184" stroke="#fef08a" stroke-width="4" fill="none" opacity="0.45"/>
+    <path d="M100 124 L118 112" stroke="#422006" stroke-width="6" stroke-linecap="round"/>
+  
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="zanahoria-chantenay">
+  <defs>
+    <radialGradient id="bg-zanahoria-chantenay" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fdf3eb"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-zanahoria-chantenay" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="carrotG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="60%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="226" rx="130" ry="18" fill="url(#shadow-zanahoria-chantenay)"/>
+    <g stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M276 112 C300 92, 324 88, 344 96"/>
+      <path d="M276 116 C306 108, 328 112, 348 126"/>
+      <path d="M274 106 C294 80, 310 70, 326 68"/>
+    </g>
+    <path d="M84 174 C76 176, 76 184, 86 188 L268 148 C288 142, 294 114, 276 98 C260 88, 240 96, 232 108 L84 174 Z" fill="url(#carrotG)"/>
+    <path d="M112 204 C102 208, 102 216, 114 218 L286 178 C306 172, 310 144, 292 130 C276 120, 256 128, 248 140 L112 204 Z" fill="url(#carrotG)"/>
+    <g stroke="#9a3412" stroke-width="2" opacity="0.45">
+      <line x1="220" y1="118" x2="226" y2="138"/><line x1="184" y1="132" x2="188" y2="148"/>
+      <line x1="234" y1="152" x2="240" y2="170"/><line x1="192" y1="168" x2="196" y2="184"/>
+    </g>
+  
+</svg>

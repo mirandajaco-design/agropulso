@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="lulo-castilla">
+  <defs>
+    <radialGradient id="bg-lulo-castilla" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf5ec"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-lulo-castilla" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="luloOuter" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+    <radialGradient id="luloPulp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d9f99d"/>
+      <stop offset="70%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#3f6212"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="195" cy="224" rx="110" ry="20" fill="url(#shadow-lulo-castilla)"/>
+    <circle cx="164" cy="150" r="62" fill="url(#luloOuter)"/>
+    <path d="M150 92 L164 78 L178 92 L164 100 Z" fill="#15803d"/>
+    <ellipse cx="140" cy="124" rx="16" ry="9" transform="rotate(-24 140 124)" fill="#fef9c3" opacity="0.45"/>
+    <circle cx="248" cy="176" r="52" fill="#d97706"/>
+    <circle cx="248" cy="176" r="45" fill="#fef3c7"/>
+    <circle cx="248" cy="176" r="40" fill="url(#luloPulp)"/>
+    <g stroke="#ecfccb" stroke-width="3">
+      <line x1="248" y1="136" x2="248" y2="216"/>
+      <line x1="208" y1="176" x2="288" y2="176"/>
+    </g>
+    <g fill="#fef9c3" opacity="0.85">
+      <circle cx="232" cy="158" r="2.5"/><circle cx="264" cy="158" r="2.5"/>
+      <circle cx="232" cy="194" r="2.5"/><circle cx="264" cy="194" r="2.5"/>
+    </g>
+  
+</svg>

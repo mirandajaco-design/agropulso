@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="ahuyama-zapallo">
+  <defs>
+    <radialGradient id="bg-ahuyama-zapallo" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf4eb"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-ahuyama-zapallo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="squashG" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="50%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="226" rx="116" ry="20" fill="url(#shadow-ahuyama-zapallo)"/>
+    <path d="M192 84 C194 68, 206 66, 212 72 L208 98 L192 98 Z" fill="#3f6212"/>
+    <ellipse cx="180" cy="154" rx="76" ry="60" fill="url(#squashG)"/>
+    <ellipse cx="180" cy="154" rx="44" ry="59" fill="none" stroke="#9a3412" stroke-width="2.5" opacity="0.4"/>
+    <path d="M226 176 L306 148 L294 212 C272 222, 240 212, 226 176 Z" fill="#f97316" stroke="#166534" stroke-width="4"/>
+  
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="espinaca-fresca">
+  <defs>
+    <radialGradient id="bg-espinaca-fresca" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-espinaca-fresca" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-espinaca-fresca)"/>
+  
+    <g fill="#15803d">
+      <path d="M162 216 C126 164, 134 104, 176 82 C208 106, 206 166, 162 216 Z"/>
+      <path d="M234 216 C198 166, 200 108, 240 86 C276 112, 268 172, 234 216 Z" fill="#16a34a"/>
+      <path d="M198 224 C170 166, 176 102, 202 74 C232 104, 232 168, 198 224 Z" fill="#22c55e"/>
+    </g>
+    <path d="M200 226 V94 M164 216 L176 104 M234 216 L240 106" stroke="#bbf7d0" stroke-width="3" stroke-linecap="round"/>
+</svg>

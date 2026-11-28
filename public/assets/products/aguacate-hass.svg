@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="aguacate-hass">
+  <defs>
+    <radialGradient id="shadow-aguacate-hass" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    <radialGradient id="hassSkin" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#4d5a2a"/>
+      <stop offset="55%" stop-color="#2f3a1c"/>
+      <stop offset="100%" stop-color="#1a2010"/>
+    </radialGradient>
+    <radialGradient id="hassFlesh" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#f4f1b4"/>
+      <stop offset="60%" stop-color="#cfe08a"/>
+      <stop offset="100%" stop-color="#8db04a"/>
+    </radialGradient>
+    <radialGradient id="hassSeed" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#c58a52"/>
+      <stop offset="70%" stop-color="#8a5326"/>
+      <stop offset="100%" stop-color="#5e3616"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="232" rx="120" ry="18" fill="url(#shadow-aguacate-hass)"/>
+  <path d="M138 70 C160 62, 178 84, 180 112 C184 142, 200 158, 198 192 C196 226, 170 240, 142 238 C110 236, 92 212, 96 182 C100 152, 114 140, 116 112 C118 88, 122 74, 138 70 Z" fill="url(#hassSkin)"/>
+  <g fill="#5d6b34" opacity="0.5">
+    <circle cx="126" cy="150" r="2.4"/><circle cx="150" cy="176" r="2"/><circle cx="118" cy="198" r="2.2"/>
+    <circle cx="164" cy="208" r="2"/><circle cx="140" cy="120" r="1.8"/><circle cx="172" cy="150" r="1.6"/>
+  </g>
+  <path d="M136 66 C134 58, 140 52, 146 56" stroke="#4b3620" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M232 82 C256 76, 276 96, 280 124 C284 152, 300 166, 298 198 C296 230, 270 244, 242 242 C210 240, 192 216, 196 186 C200 156, 214 146, 216 120 C218 98, 214 86, 232 82 Z" fill="#2a3418"/>
+  <path d="M234 92 C254 88, 270 104, 272 128 C276 154, 290 168, 288 196 C286 224, 264 234, 244 232 C218 230, 204 212, 206 188 C210 160, 222 150, 224 124 C226 104, 220 96, 234 92 Z" fill="url(#hassFlesh)"/>
+  <ellipse cx="248" cy="186" rx="26" ry="30" fill="url(#hassSeed)"/>
+  <ellipse cx="240" cy="176" rx="8" ry="6" fill="#d9a56e" opacity="0.6"/>
+</svg>

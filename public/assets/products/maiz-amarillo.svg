@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="maiz-amarillo">
+  <defs>
+    <radialGradient id="bg-maiz-amarillo" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fcf8eb"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-maiz-amarillo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="cornGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="232" rx="115" ry="18" fill="url(#shadow-maiz-amarillo)"/>
+    <g transform="rotate(-22 200 154)">
+      <rect x="160" y="64" width="80" height="176" rx="38" fill="url(#cornGrad)"/>
+      <g stroke="#854d0e" stroke-width="1.5" opacity="0.35">
+        <line x1="176" y1="74" x2="176" y2="230"/><line x1="192" y1="68" x2="192" y2="236"/>
+        <line x1="208" y1="68" x2="208" y2="236"/><line x1="224" y1="74" x2="224" y2="230"/>
+        <line x1="164" y1="100" x2="236" y2="100"/><line x1="162" y1="125" x2="238" y2="125"/>
+        <line x1="162" y1="150" x2="238" y2="150"/><line x1="162" y1="175" x2="238" y2="175"/>
+      </g>
+      <path d="M156 150 C142 192, 160 238, 200 246 C184 212, 174 180, 156 150 Z" fill="#15803d"/>
+      <path d="M244 150 C258 192, 240 238, 200 246 C216 212, 226 180, 244 150 Z" fill="#16a34a"/>
+    </g>
+  
+</svg>

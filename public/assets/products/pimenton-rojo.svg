@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="pimenton-rojo">
+  <defs>
+    <radialGradient id="bg-pimenton-rojo" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fdf0ef"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-pimenton-rojo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="pepper" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="234" rx="102" ry="18" fill="url(#shadow-pimenton-rojo)"/>
+    <path d="M192 66 C192 50, 208 46, 214 54 L208 92 L192 92 Z" fill="#15803d"/>
+    <path d="M148 92 C116 94, 114 148, 126 192 C136 224, 166 228, 182 216 C194 226, 208 226, 220 216 C238 228, 266 224, 276 192 C288 148, 286 94, 254 92 C236 90, 218 96, 200 94 C182 96, 166 90, 148 92 Z" fill="url(#pepper)"/>
+    <path d="M164 100 C158 142, 162 184, 174 214" stroke="#7f1d1d" stroke-width="3" fill="none" opacity="0.35"/>
+    <path d="M236 100 C242 142, 238 184, 226 214" stroke="#7f1d1d" stroke-width="3" fill="none" opacity="0.35"/>
+    <ellipse cx="146" cy="126" rx="12" ry="26" transform="rotate(-10 146 126)" fill="#fecaca" opacity="0.35"/>
+  
+</svg>

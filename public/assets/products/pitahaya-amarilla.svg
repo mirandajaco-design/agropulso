@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="pitahaya-amarilla">
+  <defs>
+    <radialGradient id="bg-pitahaya-amarilla" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-pitahaya-amarilla" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-pitahaya-amarilla)"/>
+  
+    <ellipse cx="200" cy="152" rx="68" ry="60" fill="#eab308"/>
+    <g fill="#ca8a04">
+      <polygon points="154,108 164,90 176,104"/>
+      <polygon points="196,94 206,74 216,94"/>
+      <polygon points="232,110 246,94 250,114"/>
+      <polygon points="142,150 124,142 140,166"/>
+      <polygon points="258,150 276,142 260,166"/>
+    </g>
+    <ellipse cx="188" cy="138" rx="22" ry="12" fill="#fef08a" opacity="0.55"/>
+</svg>

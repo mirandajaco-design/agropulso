@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="name-espino">
+  <defs>
+    <radialGradient id="bg-name-espino" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-name-espino" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-name-espino)"/>
+  
+    <path d="M126 146 C122 110, 178 96, 232 110 C272 122, 286 164, 256 194 C222 222, 140 212, 126 146 Z" fill="#78350f"/>
+    <path d="M148 138 Q198 124 246 142 M156 174 Q202 186 244 170" stroke="#92400e" stroke-width="4" fill="none"/>
+    <ellipse cx="242" cy="176" rx="22" ry="18" fill="#fef3c7" stroke="#78350f" stroke-width="5"/>
+</svg>

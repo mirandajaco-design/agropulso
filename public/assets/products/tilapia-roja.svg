@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="tilapia-roja">
+  <defs>
+    <radialGradient id="bg-tilapia-roja" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fcf2ef"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-tilapia-roja" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="tilapiaG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fda4af"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="130" ry="18" fill="url(#shadow-tilapia-roja)"/>
+    <path d="M276 154 L334 116 L320 154 L334 192 Z" fill="#f43f5e"/>
+    <path d="M164 108 L236 86 L252 114 Z" fill="#fb7185"/>
+    <path d="M74 154 C114 102, 224 98, 286 154 C224 210, 114 206, 74 154 Z" fill="url(#tilapiaG)"/>
+    <path d="M130 116 C144 142, 144 166, 130 192" stroke="#ffe4e6" stroke-width="2.5" fill="none"/>
+    <circle cx="106" cy="144" r="6" fill="#0f172a"/><circle cx="104" cy="142" r="2" fill="#ffffff"/>
+  
+</svg>

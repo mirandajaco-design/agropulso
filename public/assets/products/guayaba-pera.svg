@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="guayaba-pera">
+  <defs>
+    <radialGradient id="bg-guayaba-pera" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f7f6ee"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-guayaba-pera" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="guavaOuter" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#4d7c0f"/>
+    </radialGradient>
+    <radialGradient id="guavaPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="80%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#fef9c3"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="228" rx="108" ry="18" fill="url(#shadow-guayaba-pera)"/>
+    <path d="M158 78 C176 78, 186 102, 198 122 C214 148, 212 204, 166 214 C122 208, 114 154, 134 120 C146 98, 146 78, 158 78 Z" fill="url(#guavaOuter)"/>
+    <circle cx="246" cy="176" r="50" fill="#84cc16"/>
+    <circle cx="246" cy="176" r="43" fill="#fefce8"/>
+    <circle cx="246" cy="176" r="36" fill="url(#guavaPink)"/>
+    <g fill="#fef08a">
+      <circle cx="238" cy="166" r="2"/><circle cx="254" cy="168" r="2"/>
+      <circle cx="246" cy="178" r="2"/><circle cx="236" cy="186" r="2"/><circle cx="256" cy="186" r="2"/>
+    </g>
+  
+</svg>

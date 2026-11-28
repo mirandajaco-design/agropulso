@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="frijol-cargamanto">
+  <defs>
+    <radialGradient id="bg-frijol-cargamanto" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf2f1"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-frijol-cargamanto" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="beanGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="65%" stop-color="#e7d3b3"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="228" rx="110" ry="18" fill="url(#shadow-frijol-cargamanto)"/>
+    <g>
+      
+        <g transform="translate(152 130) rotate(-20)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(214 120) rotate(15)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(256 154) rotate(-35)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(138 176) rotate(28)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(192 168) rotate(-8)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(242 196) rotate(18)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(172 202) rotate(40)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+        <g transform="translate(214 208) rotate(-22)">
+          <path d="M-24 -8 C-26 -20, 26 -20, 24 -4 C22 12, -22 12, -24 -8 Z" fill="url(#beanGrad)" stroke="#991b1b" stroke-width="1.5"/>
+          <path d="M-12 -10 C-4 -2, 6 -14, 14 -6" stroke="#991b1b" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="-6" cy="2" r="3" fill="#991b1b"/>
+          <circle cx="8" cy="3" r="2.5" fill="#991b1b"/>
+        </g>
+      
+    </g>
+  
+</svg>

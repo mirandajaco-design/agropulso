@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="arroz-blanco">
+  <defs>
+    <radialGradient id="bg-arroz-blanco" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f4f6f8"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-arroz-blanco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <linearGradient id="bowlG" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="232" rx="108" ry="18" fill="url(#shadow-arroz-blanco)"/>
+    <path d="M108 134 C138 78, 262 78, 292 134 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M98 134 L302 134 C294 204, 254 226, 200 226 C146 226, 106 204, 98 134 Z" fill="url(#bowlG)"/>
+    <g fill="#f1f5f9">
+      <ellipse cx="164" cy="112" rx="7" ry="3" transform="rotate(-15 164 112)"/>
+      <ellipse cx="198" cy="102" rx="7" ry="3" transform="rotate(20 198 102)"/>
+      <ellipse cx="232" cy="114" rx="7" ry="3" transform="rotate(-10 232 114)"/>
+      <ellipse cx="182" cy="122" rx="7" ry="3" transform="rotate(12 182 122)"/>
+      <ellipse cx="218" cy="122" rx="7" ry="3" transform="rotate(-24 218 122)"/>
+    </g>
+  
+</svg>

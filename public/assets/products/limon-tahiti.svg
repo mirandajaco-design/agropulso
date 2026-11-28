@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="limon-tahiti">
+  <defs>
+    <radialGradient id="bg-limon-tahiti" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f0f5ee"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-limon-tahiti" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="lime" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="55%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </radialGradient>
+    <radialGradient id="limePulp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ecfccb"/>
+      <stop offset="80%" stop-color="#bef264"/>
+      <stop offset="100%" stop-color="#4d7c0f"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="195" cy="222" rx="105" ry="20" fill="url(#shadow-limon-tahiti)"/>
+    <path d="M168 78 C196 58, 224 72, 214 98 C194 102, 174 96, 168 78 Z" fill="#15803d"/>
+    <path d="M170 80 C186 78, 200 84, 212 94" stroke="#bbf7d0" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M112 150 C112 104, 150 86, 182 86 C214 86, 246 106, 246 150 C246 196, 212 214, 180 214 C146 214, 112 196, 112 150 Z" fill="url(#lime)"/>
+    <ellipse cx="152" cy="122" rx="22" ry="12" transform="rotate(-24 152 122)" fill="#bef264" opacity="0.32"/>
+    <circle cx="242" cy="176" r="54" fill="#15803d"/>
+    <circle cx="242" cy="176" r="47" fill="url(#limePulp)"/>
+    <g stroke="#f7fee7" stroke-width="3.2" opacity="0.9">
+      <line x1="242" y1="130" x2="242" y2="222"/>
+      <line x1="196" y1="176" x2="288" y2="176"/>
+      <line x1="209" y1="143" x2="275" y2="209"/>
+      <line x1="275" y1="143" x2="209" y2="209"/>
+    </g>
+    <circle cx="242" cy="176" r="6" fill="#f7fee7"/>
+  
+</svg>

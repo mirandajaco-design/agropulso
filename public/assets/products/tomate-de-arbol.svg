@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="tomate-de-arbol">
+  <defs>
+    <radialGradient id="bg-tomate-de-arbol" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-tomate-de-arbol" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-tomate-de-arbol)"/>
+  
+    <ellipse cx="182" cy="156" rx="46" ry="60" fill="#dc2626" transform="rotate(-8 182 156)"/>
+    <ellipse cx="236" cy="164" rx="42" ry="54" fill="#b91c1c" transform="rotate(10 236 164)"/>
+    <path d="M174 96 Q178 76 190 72 M242 110 Q246 92 256 88" stroke="#15803d" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="166" cy="136" rx="10" ry="20" fill="#fca5a5" opacity="0.45" transform="rotate(-12 166 136)"/>
+</svg>

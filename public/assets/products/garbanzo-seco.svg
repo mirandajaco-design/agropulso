@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="garbanzo-seco">
+  <defs>
+    <radialGradient id="bg-garbanzo-seco" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-garbanzo-seco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-garbanzo-seco)"/>
+  
+    <g fill="#eab308" stroke="#ca8a04" stroke-width="2">
+      <circle cx="162" cy="152" r="22"/><circle cx="204" cy="138" r="23"/><circle cx="242" cy="156" r="21"/>
+      <circle cx="182" cy="182" r="22"/><circle cx="222" cy="184" r="22"/>
+    </g>
+</svg>

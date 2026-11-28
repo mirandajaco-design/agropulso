@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="mandarina-arrayana">
+  <defs>
+    <radialGradient id="bg-mandarina-arrayana" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#faf4ec"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-mandarina-arrayana" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+    
+    <radialGradient id="mand" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fcd34d"/>
+      <stop offset="45%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </radialGradient>
+  
+  </defs>
+  
+    <ellipse cx="200" cy="224" rx="115" ry="20" fill="url(#shadow-mandarina-arrayana)"/>
+    <path d="M168 88 C198 62, 232 76, 212 104 C190 108, 178 100, 168 88 Z" fill="#15803d"/>
+    <ellipse cx="164" cy="158" rx="64" ry="54" fill="url(#mand)"/>
+    <ellipse cx="138" cy="134" rx="20" ry="11" transform="rotate(-22 138 134)" fill="#fef3c7" opacity="0.4"/>
+    <circle cx="164" cy="108" r="5" fill="#166534"/>
+    <ellipse cx="248" cy="180" rx="50" ry="42" fill="url(#mand)"/>
+    <ellipse cx="230" cy="160" rx="15" ry="9" transform="rotate(-22 230 160)" fill="#fef3c7" opacity="0.38"/>
+    <circle cx="248" cy="141" r="4" fill="#166534"/>
+  
+</svg>

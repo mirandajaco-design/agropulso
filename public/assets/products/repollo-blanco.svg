@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="repollo-blanco">
+  <defs>
+    <radialGradient id="bg-repollo-blanco" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="65%" stop-color="#f7fee7"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </radialGradient>
+    <radialGradient id="shadow-repollo-blanco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(15,23,42,0.22)"/>
+      <stop offset="70%" stop-color="rgba(15,23,42,0.08)"/>
+      <stop offset="100%" stop-color="rgba(15,23,42,0)"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="200" cy="236" rx="92" ry="18" fill="url(#shadow-repollo-blanco)"/>
+  
+    <circle cx="200" cy="152" r="74" fill="#84cc16"/>
+    <circle cx="196" cy="148" r="62" fill="#bef264"/>
+    <path d="M150 120 Q196 150 242 120 M144 176 Q196 144 252 174 M198 84 Q174 150 198 218" stroke="#65a30d" stroke-width="4" fill="none"/>
+</svg>
