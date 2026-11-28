@@ -204,10 +204,9 @@ export function ConsumerMarketListSection({
         }
         return true;
       })
+      // Orden estable: marcar un producto no lo mueve de sitio. Solo cambian
+      // el check y el resaltado, así la persona no pierde la fila que está tocando.
       .sort((a, b) => {
-        if (a.item.selected !== b.item.selected) {
-          return a.item.selected ? -1 : 1;
-        }
         if (
           a.seasonEval.isRecommendedForDate !==
           b.seasonEval.isRecommendedForDate
@@ -217,6 +216,19 @@ export function ConsumerMarketListSection({
         return a.product.name.localeCompare(b.product.name);
       });
   }, [enrichedRows, filterTab, tableSearch]);
+
+  // Económicos en cosecha: fijos por precio (no cambian al marcar), para que
+  // la franja no mueva la tabla cuando la persona agrega uno.
+  const cheapInHarvest = useMemo(
+    () =>
+      enrichedRows
+        .filter(
+          (r) => r.seasonEval.status === 'cosecha' || r.seasonEval.status === 'pico'
+        )
+        .sort((a, b) => a.unitPrice - b.unitPrice)
+        .slice(0, 6),
+    [enrichedRows]
+  );
 
   const handleSuggestSeasonal = () => {
     const seasonalTop = enrichedRows
@@ -344,16 +356,20 @@ export function ConsumerMarketListSection({
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
                     Sugerir en temporada
                   </button>
-                  {summary.selectedCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={onClearList}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[34px] text-xs font-medium text-slate-600 hover:text-rose-700 bg-white border border-slate-200 rounded-lg cursor-pointer"
-                    >
-                      <Trash2 className="w-3 h-3 shrink-0" />
-                      Limpiar selección
-                    </button>
-                  )}
+                  {/* Siempre presente: si aparece/desaparece, la tabla de abajo se mueve. */}
+                  <button
+                    type="button"
+                    onClick={onClearList}
+                    disabled={summary.selectedCount === 0}
+                    aria-hidden={summary.selectedCount === 0}
+                    tabIndex={summary.selectedCount === 0 ? -1 : 0}
+                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-1 px-3 py-1.5 min-h-[34px] text-xs font-medium text-slate-600 hover:text-rose-700 bg-white border border-slate-200 rounded-lg cursor-pointer disabled:cursor-default ${
+                      summary.selectedCount === 0 ? 'invisible' : ''
+                    }`}
+                  >
+                    <Trash2 className="w-3 h-3 shrink-0" />
+                    Limpiar selección
+                  </button>
                 </div>
               </div>
             )}
@@ -512,6 +528,49 @@ export function ConsumerMarketListSection({
                 Enviar aviso por correo
               </a>
             )}
+          </div>
+        )}
+
+        {/* Consumo responsable: económicos en cosecha */}
+        {cheapInHarvest.length > 0 && (
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 sm:p-4">
+            <div className="text-xs font-bold uppercase tracking-wide text-emerald-800">
+              Consumo responsable con tu dinero
+            </div>
+            <p className="text-sm text-slate-700 mt-0.5">
+              Estos alimentos están en cosecha: cuestan menos y se conservan mejor. Toca uno para sumarlo a tu lista.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {cheapInHarvest.map((r) => (
+                <button
+                  key={r.product.id}
+                  type="button"
+                  onClick={() => onToggleSelect(r.product.id)}
+                  aria-pressed={r.item.selected}
+                  className={`inline-flex items-center gap-2 px-3 py-2 min-h-[40px] rounded-lg border text-left cursor-pointer transition-colors ${
+                    r.item.selected
+                      ? 'bg-emerald-700 border-emerald-700 text-white'
+                      : 'bg-white border-emerald-300 hover:border-emerald-600 text-slate-900'
+                  }`}
+                >
+                  <span className="text-sm font-semibold">{r.product.name}</span>
+                  <span
+                    className={`font-mono text-xs font-bold tabular-nums ${
+                      r.item.selected ? 'text-emerald-100' : 'text-emerald-800'
+                    }`}
+                  >
+                    {formatCurrency(r.unitPrice)}/lb
+                  </span>
+                  <span
+                    className={`text-xs font-semibold ${
+                      r.item.selected ? 'text-white' : 'text-emerald-700'
+                    }`}
+                  >
+                    {r.item.selected ? '✓ En tu lista' : '+ Agregar'}
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
