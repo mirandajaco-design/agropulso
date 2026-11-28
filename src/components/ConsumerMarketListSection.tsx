@@ -217,23 +217,20 @@ export function ConsumerMarketListSection({
       });
   }, [enrichedRows, filterTab, tableSearch]);
 
-  // Económicos en cosecha: fijos por precio (no cambian al marcar), para que
-  // la franja no mueva la tabla cuando la persona agrega uno.
+  // Económicos en pico: fijos por precio (no cambian al marcar), para que
+  // la franja no mueva la tabla cuando la persona agrega uno. Solo pico, porque
+  // lo que está en cosecha aún tarda en llegar a los mercados.
   const cheapInHarvest = useMemo(
     () =>
       enrichedRows
-        .filter(
-          (r) => r.seasonEval.status === 'cosecha' || r.seasonEval.status === 'pico'
-        )
-        .sort((a, b) => a.unitPrice - b.unitPrice)
-        .slice(0, 6),
+        .filter((r) => r.seasonEval.status === 'pico')
+        .sort((a, b) => a.unitPrice - b.unitPrice),
     [enrichedRows]
   );
 
   const handleSuggestSeasonal = () => {
     const seasonalTop = enrichedRows
-      .filter((r) => r.seasonEval.status === 'pico' || r.seasonEval.status === 'cosecha')
-      .slice(0, 6)
+      .filter((r) => r.seasonEval.status === 'pico')
       .map((r) => r.product.id);
     onAddSeasonalBasket(seasonalTop);
     setFilterTab('selected');
@@ -538,7 +535,7 @@ export function ConsumerMarketListSection({
               Consumo responsable con tu dinero
             </div>
             <p className="text-sm text-slate-700 mt-0.5">
-              Estos alimentos están en cosecha: cuestan menos y se conservan mejor. Toca uno para sumarlo a tu lista.
+              Estos alimentos están en pico: cuestan menos y tienen mejor frescura para esta fecha. Toca uno para sumarlo a tu lista.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               {cheapInHarvest.map((r) => (
