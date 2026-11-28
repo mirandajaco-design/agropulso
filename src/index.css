@@ -617,6 +617,16 @@ table thead th button:hover { color: #D2452F; }
 @keyframes ap-brota { to { transform: scale(1); } }
 @keyframes ap-fruto { to { opacity: 1; transform: none; } }
 
+/* Salida de la intro: las ramas se retraen hacia el ^ y la cortina sube */
+.ap-intro.is-leaving .ap-rama { animation: ap-retrae 420ms var(--ease-out) forwards; }
+.ap-intro.is-leaving .ap-hoja { animation: ap-hoja-sale 220ms ease-in forwards; }
+.ap-intro.is-leaving .ap-fruto { animation: ap-fruto-sale 260ms ease-in forwards; }
+.ap-intro.is-leaving { animation: ap-cortina 520ms var(--ease-out) 200ms forwards; }
+@keyframes ap-retrae { to { stroke-dashoffset: 1; } }
+@keyframes ap-hoja-sale { to { transform: scale(0); } }
+@keyframes ap-fruto-sale { to { opacity: 0; transform: scale(0.3); } }
+@keyframes ap-cortina { to { transform: translateY(-100%); } }
+
 .ap-contacto { color: #1E1E1E; font-weight: 600; border-bottom: 1.5px solid #D2452F; padding-bottom: 1px; }
 .ap-contacto:hover { color: #D2452F; }
 
@@ -625,6 +635,7 @@ table thead th button:hover { color: #D2452F; }
   .ap-nav-active::before { animation: none; }
   .ap-portada *, .ap-tab-indicador, .ap-logo * { animation: none !important; transition: none !important; }
   .ap-ramas.is-growing .ap-rama, .ap-ramas.is-growing .ap-hoja, .ap-ramas.is-growing .ap-fruto { animation: ap-fade 200ms linear forwards !important; stroke-dashoffset: 0; transform: none; }
+  .ap-intro.is-leaving, .ap-intro.is-leaving .ap-rama, .ap-intro.is-leaving .ap-hoja, .ap-intro.is-leaving .ap-fruto { animation: ap-fade 200ms linear forwards !important; }
   .animate-module-enter > * { animation: ap-fade 120ms linear both !important; animation-delay: 0ms !important; }
   .ap-live { animation: none; }
   button:active, [role="button"]:active, .rounded-xl.border.cursor-pointer:hover, .rounded-lg.border.cursor-pointer:hover { transform: none; }

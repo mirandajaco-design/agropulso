@@ -36,9 +36,10 @@ export function LaVacheIntro({ open, onFinish }: LaVacheIntroProps) {
     if (dismissedRef.current) return;
     dismissedRef.current = true;
     setFadingOut(true);
+    // Espera a que termine la salida animada (ramas que se retraen y cortina que sube)
     window.setTimeout(() => {
       onFinish();
-    }, 320);
+    }, 680);
   };
 
   useEffect(() => {
@@ -51,7 +52,7 @@ export function LaVacheIntro({ open, onFinish }: LaVacheIntroProps) {
 
     const safetyTimer = window.setTimeout(() => {
       triggerClose();
-    }, 13000);
+    }, 9000);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -63,6 +64,8 @@ export function LaVacheIntro({ open, onFinish }: LaVacheIntroProps) {
     const vid = videoRef.current;
     if (vid) {
       vid.currentTime = 0;
+      // Más rápido: el video completo dura unos 7,5 s en lugar de 12 s
+      vid.playbackRate = 1.6;
       const playPromise = vid.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
@@ -88,8 +91,8 @@ export function LaVacheIntro({ open, onFinish }: LaVacheIntroProps) {
       aria-modal="true"
       aria-label="Intro de AgroPulso desarrollado por La Vache"
       onClick={triggerClose}
-      className={`fixed inset-0 z-[100] bg-[#B34229] flex items-center justify-center overflow-hidden transition-opacity duration-300 cursor-pointer ${
-        fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      className={`ap-intro fixed inset-0 z-[100] bg-[#B34229] flex items-center justify-center overflow-hidden cursor-pointer ${
+        fadingOut ? 'is-leaving pointer-events-none' : ''
       }`}
     >
       <video
