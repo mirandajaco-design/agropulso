@@ -507,21 +507,26 @@ export function RegionalGapsView({
             </div>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 min-w-0">
-              <label className="sr-only" htmlFor="region-product-select">
-                Producto a comparar entre regiones
-              </label>
-            <select
-              id="region-product-select"
-              value={selectedProduct.id}
-              onChange={(e) => onSelectProduct(e.target.value)}
-              className={`w-full sm:w-auto min-w-0 max-w-full min-h-[40px] px-3 text-xs font-medium text-slate-900 bg-white border border-slate-200 rounded-lg sm:min-w-[220px] ${theme.borderFocusClass}`}
-            >
-              {products.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} · {p.category}
-                </option>
-              ))}
-            </select>
+              <div className="flex flex-col min-w-0">
+                <label
+                  htmlFor="region-product-select"
+                  className="text-xs font-semibold text-slate-700 mb-1"
+                >
+                  Elige otro producto para comparar ↓
+                </label>
+                <select
+                  id="region-product-select"
+                  value={selectedProduct.id}
+                  onChange={(e) => onSelectProduct(e.target.value)}
+                  className={`w-full sm:w-auto min-w-0 max-w-full min-h-[44px] px-3 text-sm font-semibold text-slate-900 bg-white border-2 border-slate-400 rounded-lg shadow-sm sm:min-w-[260px] cursor-pointer ${theme.borderFocusClass}`}
+                >
+                  {products.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name} · {p.category}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
             {!isConsumer && (
               <div className="grid grid-cols-2 sm:inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 gap-0.5 shrink-0">

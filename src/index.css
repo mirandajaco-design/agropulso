@@ -541,6 +541,13 @@ table thead th button:hover { color: #D2452F; }
 .ap-plegar.is-closed svg { transform: none; }
 .ap-plegar:hover { background: #F2A71B; border-color: #F2A71B; }
 .ap-plegar.is-closed { background: #1E1E1E; border-color: #1E1E1E; color: #F2A71B; }
+/* Versión con texto: que se note que la sección se despliega */
+.ap-plegar--texto {
+  width: auto; height: 32px; padding: 0 12px 0 10px; border-radius: 999px; gap: 6px;
+  border: 1.5px solid #1E1E1E; background: #FBF9F4; color: #1E1E1E;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap;
+}
+.ap-plegar--texto.is-closed { background: #F2A71B; border-color: #1E1E1E; color: #1E1E1E; }
 .ap-plegar-todo {
   font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #1E1E1E;
   padding: 4px 0 3px; border-bottom: 2px solid #D2452F; cursor: pointer; white-space: nowrap;

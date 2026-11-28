@@ -178,10 +178,14 @@ export function MinimizeWindowButton({
       title={ariaLabel}
       aria-label={ariaLabel}
       aria-expanded={!minimized}
-      className={`ap-plegar ${minimized ? 'is-closed' : ''}`}
+      className={`ap-plegar ${compact ? '' : 'ap-plegar--texto'} ${minimized ? 'is-closed' : ''}`}
     >
       <ChevronDown className="w-4 h-4 shrink-0" strokeWidth={2.25} />
-      {!compact && <span className="sr-only">{actionText}</span>}
+      {compact ? (
+        <span className="sr-only">{actionText}</span>
+      ) : (
+        <span>{minimized ? 'Desplegar' : 'Plegar'}</span>
+      )}
     </button>
   );
 }
