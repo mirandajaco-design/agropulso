@@ -124,13 +124,13 @@ export function HistoricalTrendsView({
       <section className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col xl:flex-row xl:items-end justify-between gap-3.5 sm:gap-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full xl:w-auto min-w-0">
           <div className="min-w-0">
-            <label className="block text-xs text-slate-500 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
               Producto principal
             </label>
             <select
               value={product.id}
               onChange={(e) => onSelectProduct(e.target.value)}
-              className={`w-full min-w-0 max-w-full min-h-[40px] px-3 py-1.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-900 ${theme.ringFocusClass}`}
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 text-sm font-semibold bg-white border-2 border-slate-400 shadow-sm rounded-lg text-slate-900 cursor-pointer hover:border-slate-600 ${theme.ringFocusClass}`}
             >
               {products.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -141,13 +141,13 @@ export function HistoricalTrendsView({
           </div>
 
           <div className="min-w-0">
-            <label className="block text-xs text-slate-500 mb-1">
+            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
               Comparar contra otro producto
             </label>
             <select
               value={compareId}
               onChange={(e) => setCompareId(e.target.value)}
-              className={`w-full min-w-0 max-w-full min-h-[40px] px-3 py-1.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-lg text-slate-900 ${theme.ringFocusClass}`}
+              className={`w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 text-sm font-semibold bg-white border-2 border-slate-400 shadow-sm rounded-lg text-slate-900 cursor-pointer hover:border-slate-600 ${theme.ringFocusClass}`}
             >
               <option value="">Sin comparación cruzada</option>
               {products
