@@ -68,32 +68,32 @@ export const SEASON_STATUS_META: Record<
   }
 > = {
   en_cosecha: {
-    label: 'En cosecha activa',
-    shortLabel: 'En cosecha',
+    label: 'Precio bajo de temporada',
+    shortLabel: 'Precio bajo',
     textClass: 'text-emerald-700',
     bgClass: 'bg-emerald-50',
-    description: 'Oferta abundante de temporada con precios competitivos.',
+    description: 'Según el SIPSA, en este mes el precio suele estar por debajo de su promedio del año.',
   },
   proxima_cosecha: {
-    label: 'Próxima cosecha',
-    shortLabel: 'Lo que viene',
+    label: 'Bajará pronto',
+    shortLabel: 'Baja pronto',
     textClass: 'text-amber-700',
     bgClass: 'bg-amber-50',
-    description: 'Próximo inicio de corte en semanas; transición de precios.',
+    description: 'Según el SIPSA, el precio suele bajar el próximo mes.',
   },
   temporada_baja: {
-    label: 'Temporada baja',
-    shortLabel: 'Oferta baja',
+    label: 'Precio alto de temporada',
+    shortLabel: 'Precio alto',
     textClass: 'text-rose-700',
     bgClass: 'bg-rose-50',
-    description: 'Menor volumen disponible y presión alcista estacional.',
+    description: 'Según el SIPSA, en este mes el precio suele estar por encima de su promedio del año.',
   },
   todo_el_ano: {
-    label: 'Disponible todo el año',
-    shortLabel: 'Todo el año',
+    label: 'Precio estable o sin dato',
+    shortLabel: 'Estable',
     textClass: 'text-slate-700',
     bgClass: 'bg-slate-100',
-    description: 'Rotación continua entre regiones productoras.',
+    description: 'El precio varía poco en el año, o el SIPSA no tiene serie mensual de este producto.',
   },
 };
 
@@ -102,24 +102,29 @@ export const MONTH_STAGE_META: Record<
   { label: string; cellClass: string; textClass: string }
 > = {
   pico: {
-    label: 'Pico de cosecha',
+    label: 'Precio más bajo',
     cellClass: 'bg-emerald-600 text-white',
     textClass: 'text-emerald-700',
   },
   cosecha: {
-    label: 'Cosecha activa',
+    label: 'Precio bajo',
     cellClass: 'bg-emerald-200 text-emerald-900',
     textClass: 'text-emerald-700',
   },
   siembra: {
-    label: 'Siembra / Desarrollo',
+    label: 'Precio alto',
     cellClass: 'bg-amber-100 text-amber-900',
     textClass: 'text-amber-800',
   },
   reposo: {
-    label: 'Fuera de temporada',
+    label: 'Precio más alto',
     cellClass: 'bg-slate-100 text-slate-400',
     textClass: 'text-slate-500',
+  },
+  sindato: {
+    label: 'Sin dato',
+    cellClass: 'bg-white text-slate-300 border border-dashed border-slate-300',
+    textClass: 'text-slate-400',
   },
 };
 

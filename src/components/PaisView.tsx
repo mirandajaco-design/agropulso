@@ -50,7 +50,7 @@ export function FuenteBanner({ total, verificados }: { total: number; verificado
       <p>
         Precios mayoristas oficiales del <strong>{SIPSA.fuente}</strong>, semana del {SIPSA.semana}.{' '}
         {verificados} de {total} productos tienen dato oficial; los demás llevan la marca «sin dato oficial». Huevos, aceite mezcla, jugo y vinagre no se incluyen porque el SIPSA los reporta por unidad o por litro.
-        Los productos sin ficha propia muestran solo el precio oficial. El historial mensual (enero 2025 – octubre 2026) también es del SIPSA en los productos que lo tienen. El precio al consumidor y los pronósticos son <strong>estimaciones</strong> de AgroPulso.{' '}
+        Los productos sin ficha propia muestran solo el precio oficial. El historial mensual (enero 2025 – octubre 2026) también es del SIPSA en los productos que lo tienen. El precio al consumidor es una <strong>estimación</strong> de AgroPulso. Nutrición: TCAC 2015 del ICBF. Temporada: meses de precio bajo según el SIPSA. Donde no hay fuente, la app dice «sin dato».{' '}
         <a href={SIPSA.url} target="_blank" rel="noreferrer">
           Ver fuente <ExternalLink className="inline w-3 h-3" />
         </a>

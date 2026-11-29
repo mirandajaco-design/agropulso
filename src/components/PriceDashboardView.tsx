@@ -74,10 +74,10 @@ const CATEGORIES: Array<'Todos' | ProductCategory> = [
 
 const SEASON_FILTERS: Array<{ value: 'all' | SeasonStatus; label: string }> = [
   { value: 'all', label: 'Todas las temporadas' },
-  { value: 'en_cosecha', label: 'En cosecha' },
-  { value: 'proxima_cosecha', label: 'Lo que viene' },
-  { value: 'temporada_baja', label: 'Oferta baja' },
-  { value: 'todo_el_ano', label: 'Todo el año' },
+  { value: 'en_cosecha', label: 'Precio bajo' },
+  { value: 'proxima_cosecha', label: 'Baja pronto' },
+  { value: 'temporada_baja', label: 'Precio alto' },
+  { value: 'todo_el_ano', label: 'Estable o sin dato' },
 ];
 
 export function PriceDashboardView({
@@ -300,7 +300,7 @@ export function PriceDashboardView({
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <div className={`bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4 ${theme.sectionBorderClass}`}>
           <div className="text-xs sm:text-xs text-slate-500 truncate">
-            {isConsumer ? 'Alimentos en temporada' : 'En cosecha activa'}
+            {'Precio bajo de temporada'}
           </div>
           <div className="mt-1 sm:mt-1.5 flex items-baseline justify-between gap-1">
             <span className="font-mono text-lg sm:text-2xl font-semibold text-slate-900 tabular-nums">
@@ -314,7 +314,7 @@ export function PriceDashboardView({
             </span>
           </div>
           <div className="text-xs sm:text-xs text-slate-500 mt-1 line-clamp-1">
-            {isConsumer ? 'Frescura y mejor precio' : 'Mayor oferta estacional'}
+            {'Según precios mensuales SIPSA'}
           </div>
         </div>
 
@@ -524,7 +524,7 @@ export function PriceDashboardView({
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5 sm:pb-0">
             <span className="text-xs text-slate-500 inline-flex items-center gap-1 mr-1 shrink-0">
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              Cosecha:
+              Temporada:
             </span>
             {SEASON_FILTERS.map((sf) => (
               <button
@@ -721,7 +721,7 @@ export function PriceDashboardView({
                             </div>
                             <div className="text-xs text-slate-500 truncate">
                               <span className={`font-medium ${seasonMeta.textClass}`}>
-                                {p.fichaBasica ? 'Sin calendario' : seasonMeta.shortLabel}
+                                {p.sinCalendario ? 'Sin dato' : seasonMeta.shortLabel}
                               </span>
                               <span className="mx-1 text-slate-300">·</span>
                               <span>
@@ -1130,7 +1130,7 @@ export function PriceDashboardView({
                               </div>
                               <div className="flex items-center gap-1.5 text-xs text-slate-500 truncate">
                                 <span className={seasonMeta.textClass}>
-                                  {p.fichaBasica ? 'Sin calendario' : seasonMeta.shortLabel}
+                                  {p.sinCalendario ? 'Sin dato' : seasonMeta.shortLabel}
                                 </span>
                                 <span aria-hidden="true">·</span>
                                 <span className="truncate">

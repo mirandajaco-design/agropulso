@@ -529,7 +529,7 @@ export function ProductDetailDrawer({
                   {product.variety}
                 </div>
               ) : (
-                <div className="pt-2 border-t border-slate-100">
+                <div className={`pt-2 border-t border-slate-100 ${product.supplyVolumeIndex < 0 ? 'hidden' : ''}`}>
                   <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
                     <span>
                       {isTendero
@@ -706,10 +706,10 @@ export function ProductDetailDrawer({
               <h3 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-slate-500" />
                 {isConsumer
-                  ? 'Mejores meses para comprar fresco'
+                  ? 'Meses en que suele estar más barato (SIPSA)'
                   : isTendero
-                    ? 'Calendario anual de abastecimiento'
-                    : 'Calendario anual de cosecha'}
+                    ? 'Calendario de precios (SIPSA)'
+                    : 'Calendario de precios (SIPSA)'}
               </h3>
               <span className="text-xs text-slate-500">Mes actual: Nov</span>
             </div>
@@ -767,19 +767,19 @@ export function ProductDetailDrawer({
               <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block" />
-                  Pico de cosecha
+                  Precio más bajo
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-emerald-200 inline-block" />
-                  Cosecha activa
+                  Precio bajo
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-amber-100 border border-amber-300 inline-block" />
-                  Siembra / Desarrollo
+                  Precio alto
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-200 inline-block" />
-                  Reposo
+                  Precio más alto
                 </span>
               </div>
             )}
@@ -802,7 +802,7 @@ export function ProductDetailDrawer({
                   {isConsumer ? '¿De dónde viene?' : 'Regiones de origen'}
                 </div>
                 <div className="font-medium text-slate-900 mt-1">
-                  {product.characteristics.originRegions.join(' · ')}
+                  {product.characteristics.originRegions.length ? product.characteristics.originRegions.join(' · ') : 'Sin dato (pendiente: procedencia SIPSA)'}
                 </div>
               </div>
               <div className="border border-slate-200 rounded-lg p-3">
@@ -815,11 +815,13 @@ export function ProductDetailDrawer({
                       : 'Conservación óptima'}
                 </div>
                 <div className="font-medium text-slate-900 mt-1 font-mono tabular-nums">
-                  {isConsumer
-                    ? `${product.characteristics.shelfLife} (${product.characteristics.storageTemp})`
-                    : isTendero
-                      ? `${product.characteristics.storageTemp} · ${product.characteristics.shelfLife}`
-                      : `${product.characteristics.storageTemp} · ${product.characteristics.humidity}`}
+                  {product.characteristics.storageTemp === 'Sin dato'
+                    ? 'Sin dato'
+                    : isConsumer
+                      ? `${product.characteristics.shelfLife} (${product.characteristics.storageTemp})`
+                      : isTendero
+                        ? `${product.characteristics.storageTemp} · ${product.characteristics.shelfLife}`
+                        : `${product.characteristics.storageTemp} · ${product.characteristics.humidity}`}
                 </div>
               </div>
             </div>
@@ -881,7 +883,7 @@ export function ProductDetailDrawer({
           )}
 
           {/* Buyer advice adapted per sector */}
-          {isConsumer ? (
+          {!product.characteristics.buyerTipWholesale && !product.characteristics.buyerTipRetail ? null : isConsumer ? (
             <div className="border-t border-slate-200 pt-5 text-xs">
               <div className={`border rounded-lg p-4 ${theme.softCardClass}`}>
                 <div className={`font-semibold ${theme.textDarkClass} flex items-center gap-1.5 mb-1.5`}>

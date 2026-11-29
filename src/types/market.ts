@@ -14,7 +14,7 @@ export type SeasonStatus =
   | 'temporada_baja'
   | 'todo_el_ano';
 
-export type MonthStage = 'pico' | 'cosecha' | 'siembra' | 'reposo';
+export type MonthStage = 'pico' | 'cosecha' | 'siembra' | 'reposo' | 'sindato';
 
 export interface HistoricalPoint {
   date: string;
@@ -127,6 +127,7 @@ export interface AgriculturalProduct {
   sipsaName?: string | null;
   realHistory?: boolean;
   fichaBasica?: boolean;
+  sinCalendario?: boolean;
   historyCity?: string | null;
 }
 
