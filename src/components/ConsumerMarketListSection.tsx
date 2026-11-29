@@ -223,14 +223,22 @@ export function ConsumerMarketListSection({
   const cheapInHarvest = useMemo(
     () =>
       enrichedRows
-        .filter((r) => r.seasonEval.status === 'pico')
+        .filter(
+          (r) =>
+            r.seasonEval.status === 'pico' &&
+            r.product.category !== 'Carnes y Pollo'
+        )
         .sort((a, b) => a.unitPrice - b.unitPrice),
     [enrichedRows]
   );
 
   const handleSuggestSeasonal = () => {
     const seasonalTop = enrichedRows
-      .filter((r) => r.seasonEval.status === 'pico')
+      .filter(
+        (r) =>
+          r.seasonEval.status === 'pico' &&
+          r.product.category !== 'Carnes y Pollo'
+      )
       .map((r) => r.product.id);
     onAddSeasonalBasket(seasonalTop);
     setFilterTab('selected');
