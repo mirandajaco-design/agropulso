@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import TiendasComparador from './TiendasComparador';
 import {
   X,
   BellPlus,
@@ -675,6 +676,8 @@ export function ProductDetailDrawer({
                     <p className="mt-2 text-slate-500 font-sans">Fuente: DANE – SIPSA, boletín diario de precios mayoristas. Precio de la calidad más común, por kilo.</p>
                   </details>
                 )}
+                <TiendasComparador productId={product.id} referenciaConsumidor={product.retailPrice} mayoristaHoy={product.verified ? product.wholesalePrice : null} />
+
                 {/* Valor promedio individual */}
                 <div className="border border-slate-200 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div>
