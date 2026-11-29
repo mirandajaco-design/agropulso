@@ -48,7 +48,7 @@ export function FuenteBanner({ total, verificados }: { total: number; verificado
       <p>
         Precios mayoristas oficiales del <strong>{SIPSA.fuente}</strong>, semana del {SIPSA.semana}.{' '}
         {verificados} de {total} productos tienen dato oficial; los demás llevan la marca «sin dato oficial».
-        El precio al consumidor, el historial y los pronósticos son <strong>estimaciones</strong> de AgroPulso.{' '}
+        El historial mensual (enero 2025 – octubre 2026) también es del SIPSA en los productos que lo tienen. El precio al consumidor y los pronósticos son <strong>estimaciones</strong> de AgroPulso.{' '}
         <a href={SIPSA.url} target="_blank" rel="noreferrer">
           Ver fuente <ExternalLink className="inline w-3 h-3" />
         </a>

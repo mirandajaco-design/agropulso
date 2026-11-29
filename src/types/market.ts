@@ -122,6 +122,8 @@ export interface AgriculturalProduct {
   verified?: boolean;
   source?: string | null;
   sipsaName?: string | null;
+  realHistory?: boolean;
+  historyCity?: string | null;
 }
 
 export type MarketSector = 'mayorista' | 'tendero' | 'consumidor';
