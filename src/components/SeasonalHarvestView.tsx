@@ -4,6 +4,13 @@ import FAO_CAL from '../data/fao-calendario.json';
 type FaoCal = { cultivo: string; region: string; participacion: string | null; siembra: number[]; cosecha: number[]; todoElAno: boolean; fuente?: string; url?: string; nota?: string; pico?: number[] };
 const FAO = (FAO_CAL as unknown as { productos: Record<string, FaoCal> }).productos;
 const FAO_URL = 'https://cropcalendar.apps.fao.org/#/home?id=CO&lang=es';
+import OFERTA_JSON from '../data/oferta-centrales.json';
+type Oferta = { ali: string; anos: number[]; alta: number[]; baja: number[]; estable: boolean; indice: number[]; origenMes: Record<string, string> };
+const OFERTA = (OFERTA_JSON as unknown as { productos: Record<string, Oferta> }).productos;
+const OFERTA_URL = 'https://microdatos.dane.gov.co/index.php/catalog/697/get-microdata';
+// Si hay dato DANE reciente, reemplaza las fuentes bibliográficas de frutas (mango, mora, lulo, aguacate).
+const calFao = (id: string): FaoCal | undefined => (FAO[id] && !(FAO[id].nota && OFERTA[id]) ? FAO[id] : undefined);
+const SIN_COSECHA = new Set(['Carnes y Pollo', 'Pescados', 'Huevos y Lácteos', 'Procesados']);
 import {
   Apple,
   Calendar,
@@ -86,11 +93,9 @@ export function SeasonalHarvestView({
   const sinDato = useMemo(() => filteredAll.filter((p) => p.sinCalendario), [filteredAll]);
   const conCalendario = useMemo(() => products.filter((p) => !p.sinCalendario), [products]);
   const sinCalendarioTodos = useMemo(() => products.filter((p) => p.sinCalendario), [products]);
-  const conCampo = useMemo(
-    () => products.filter((p) => FAO[p.id]).sort((a, b) => FAO[a.id].cultivo.localeCompare(FAO[b.id].cultivo, 'es') || a.name.localeCompare(b.name, 'es')),
-    [products]
-  );
-  const sinCampo = useMemo(() => products.filter((p) => !FAO[p.id]), [products]);
+  const tieneCampo = (p: AgriculturalProduct) => Boolean(calFao(p.id)) || (Boolean(OFERTA[p.id]) && !SIN_COSECHA.has(p.category));
+  const conCampo = useMemo(() => products.filter(tieneCampo).sort((a, b) => a.name.localeCompare(b.name, 'es')), [products]);
+  const sinCampo = useMemo(() => products.filter((p) => !tieneCampo(p)), [products]);
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -393,7 +398,8 @@ export function SeasonalHarvestView({
               <>
                 <span className="inline-flex items-center gap-1.5"><span className="w-4 h-4 rounded-sm bg-lime-200 border border-lime-400 text-lime-900 text-[10px] font-semibold inline-flex items-center justify-center">S</span>Siembra</span>
                 <span className="inline-flex items-center gap-1.5"><span className="w-4 h-4 rounded-sm bg-amber-700 text-white text-[10px] font-semibold inline-flex items-center justify-center">C</span>Cosecha</span>
-                <span className="inline-flex items-center gap-1.5"><span className="w-4 h-4 rounded-sm bg-amber-900 text-amber-100 text-[10px] font-semibold inline-flex items-center justify-center">★</span>Pico: cosecha y precio más bajo</span>
+                <span className="inline-flex items-center gap-1.5"><span className="w-4 h-4 rounded-sm bg-amber-900 text-amber-100 text-[10px] font-semibold inline-flex items-center justify-center">★</span>Pico</span>
+                <span className="inline-flex items-center gap-1.5"><span className="w-4 h-4 rounded-sm bg-slate-100 text-slate-400 text-[10px] font-semibold inline-flex items-center justify-center">–</span>Poca oferta</span>
               </>
             ) : (<>
             <span className="inline-flex items-center gap-1.5">
@@ -432,11 +438,12 @@ export function SeasonalHarvestView({
         {!matrixMin && vista === 'campo' && (
           <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
             <p className="px-4 sm:px-5 py-2 text-xs text-slate-500 border-b border-slate-100">
-              Hortalizas, tubérculos y granos: meses de siembra y cosecha en la región que más produce cada cultivo, según el calendario de cultivos de la FAO
-              para Colombia (actualizado el 19/03/2025;{' '}
-              <a href={FAO_URL} target="_blank" rel="noreferrer" className="underline">ver fuente</a>). Frutas: cada fila cita su fuente. El pico marca los
-              meses de cosecha en que el precio mayorista suele estar más bajo (SIPSA 2023–2026), salvo el aguacate Hass, cuyo pico es el que reporta el
-              Ministerio de Agricultura.
+              Con siembra (S): calendario de cultivos de la FAO para Colombia (19/03/2025;{' '}
+              <a href={FAO_URL} target="_blank" rel="noreferrer" className="underline">ver fuente</a>), región que más produce; su pico es el mes de cosecha con
+              precio SIPSA más bajo. Filas «Llegada a centrales»: meses en que llega al menos 10 % más que el promedio del año a las 32 centrales mayoristas del
+              país, igual en 2023, 2024 y 2025 (DANE, abastecimiento SIPSA;{' '}
+              <a href={OFERTA_URL} target="_blank" rel="noreferrer" className="underline">microdatos</a>); el pico es el mes de mayor llegada. Indica la
+              temporada de cosecha, aunque diciembre también sube por demanda. Pasa el cursor por un mes para ver de qué departamento viene.
             </p>
             <table className="w-full text-left border-collapse">
               <thead>
@@ -450,23 +457,55 @@ export function SeasonalHarvestView({
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
                 {conCampo.map((p) => {
-                  const f = FAO[p.id];
+                  const f = calFao(p.id);
+                  const o = OFERTA[p.id];
+                  const maxMes = o && o.alta.length ? o.indice.indexOf(Math.max(...o.indice)) + 1 : null;
                   return (
                     <tr key={p.id} onClick={() => onInspectProduct(p)} className="hover:bg-slate-50/80 cursor-pointer transition-colors">
                       <td className="sticky left-0 z-10 bg-white py-2.5 pl-4 sm:pl-5 pr-3 font-medium text-slate-900 whitespace-nowrap border-r border-slate-100">{p.name}</td>
-                      <td className="py-2.5 px-2 whitespace-nowrap text-slate-600" title={f.participacion ?? undefined}>
-                        {f.cultivo} · {f.region.replace('Región ', '').replace('Zona ', '')}
-                        {f.nota ? (
-                          <span className="block text-[10px] text-slate-400 whitespace-normal max-w-[220px]">
-                            {f.nota} ·{' '}
-                            <a href={f.url} target="_blank" rel="noreferrer" className="underline" onClick={(e) => e.stopPropagation()} title={f.fuente}>fuente</a>
-                          </span>
+                      <td className="py-2.5 px-2 whitespace-nowrap text-slate-600" title={f?.participacion ?? undefined}>
+                        {f ? (
+                          <>
+                            {f.cultivo} · {f.region.replace('Región ', '').replace('Zona ', '')}
+                            {f.nota ? (
+                              <span className="block text-[10px] text-slate-400 whitespace-normal max-w-[220px]">
+                                {f.nota} ·{' '}
+                                <a href={f.url} target="_blank" rel="noreferrer" className="underline" onClick={(e) => e.stopPropagation()} title={f.fuente}>fuente</a>
+                              </span>
+                            ) : (
+                              f.todoElAno && <span className="block text-[10px] text-slate-400">se siembra todo el año; meses de mayor actividad</span>
+                            )}
+                          </>
                         ) : (
-                          f.todoElAno && <span className="block text-[10px] text-slate-400">se siembra todo el año; meses de mayor actividad</span>
+                          <>
+                            Llegada a centrales · DANE
+                            <span className="block text-[10px] text-slate-400 whitespace-normal max-w-[220px]">
+                              {o.estable && !o.alta.length ? 'Llega parejo todo el año' : `Promedio ${o.anos[0]}–${o.anos[o.anos.length - 1]}`}
+                            </span>
+                          </>
                         )}
                       </td>
                       {MONTH_NAMES.map((m, idx) => {
                         const mes = idx + 1;
+                        const origen = o?.origenMes[String(mes)];
+                        if (!f) {
+                          const alta = o.alta.includes(mes);
+                          const baja = o.baja.includes(mes);
+                          const pico = mes === maxMes;
+                          const cls = pico ? 'bg-amber-900 text-amber-100' : alta ? 'bg-amber-600 text-white' : baja ? 'bg-slate-100 text-slate-400' : 'bg-slate-50 text-slate-300';
+                          const txt = pico ? '★' : alta ? 'C' : baja ? '–' : '';
+                          const pct = Math.round((o.indice[idx] - 1) * 100);
+                          return (
+                            <td key={m} className="p-1 text-center">
+                              <div
+                                title={`${p.name} — ${m}: llega ${pct >= 0 ? '+' : ''}${pct} % frente al promedio del año${origen ? `; viene sobre todo de ${origen}` : ''}`}
+                                className={`h-6 rounded flex items-center justify-center text-[10px] font-semibold ${cls} ${idx === CURRENT_MONTH_INDEX ? 'ring-1 ring-slate-900' : ''}`}
+                              >
+                                {txt}
+                              </div>
+                            </td>
+                          );
+                        }
                         const sie = f.siembra.includes(mes);
                         const cos = f.cosecha.includes(mes);
                         const pico = f.pico ? f.pico.includes(mes) : cos && p.monthlyCalendar[idx] === 'pico';
@@ -478,10 +517,10 @@ export function SeasonalHarvestView({
                               ? 'bg-lime-200 text-lime-900 border border-lime-400'
                               : 'bg-slate-50 text-slate-300';
                         const txt = pico ? '★' : cos && sie ? 'S·C' : cos ? 'C' : sie ? 'S' : '';
-                        const label = [sie && 'siembra', cos && 'cosecha', pico && 'pico (precio más bajo)'].filter(Boolean).join(', ') || 'sin actividad principal';
+                        const label = [sie && 'siembra', cos && 'cosecha', pico && 'pico'].filter(Boolean).join(', ') || 'sin actividad principal';
                         return (
                           <td key={m} className="p-1 text-center">
-                            <div title={`${p.name} — ${m}: ${label}`} className={`h-6 rounded flex items-center justify-center text-[10px] font-semibold ${cls} ${idx === CURRENT_MONTH_INDEX ? 'ring-1 ring-slate-900' : ''}`}>
+                            <div title={`${p.name} — ${m}: ${label}${origen ? `; a las centrales llega sobre todo de ${origen}` : ''}`} className={`h-6 rounded flex items-center justify-center text-[10px] font-semibold ${cls} ${idx === CURRENT_MONTH_INDEX ? 'ring-1 ring-slate-900' : ''}`}>
                               {txt}
                             </div>
                           </td>
@@ -497,8 +536,8 @@ export function SeasonalHarvestView({
         {!matrixMin && vista === 'campo' && sinCampo.length > 0 && (
           <details className="ap-acordeon border-t border-slate-200">
             <summary>
-              <span>Productos sin calendario de siembra y cosecha</span>
-              <small>{sinCampo.length} productos sin calendario publicado con fuente (varias frutas, carnes, procesados…). Ver «Precio».</small>
+              <span>Productos sin calendario de cosecha</span>
+              <small>{sinCampo.length} productos: carnes, pescados, lácteos, procesados (no tienen cosecha) y los que el DANE no registra en las centrales. Ver «Precio».</small>
             </summary>
             <div className="ap-acordeon-lista">
               {sinCampo.map((p) => (
