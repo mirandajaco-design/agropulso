@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import {
   Bell,
   CalendarDays,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import type {
   AgriculturalProduct,
+  ProductCategory,
   ConsumerListItem,
   ConsumerListUnit,
   FreshnessNotificationPrefs,
@@ -57,6 +58,13 @@ interface ConsumerMarketListSectionProps {
   onOpenSettings?: () => void;
 }
 
+const CAT_ORDER: ProductCategory[] = ['Frutas', 'Hortalizas', 'Tubérculos y Raíces', 'Granos y Legumbres', 'Huevos y Lácteos', 'Carnes y Pollo', 'Pescados', 'Procesados'];
+const catIdx = (c: ProductCategory) => {
+  const i = CAT_ORDER.indexOf(c);
+  return i === -1 ? 99 : i;
+};
+const unidadTxt = (u: ConsumerListUnit) => (u === 'libra' ? 'lb' : u === 'kg' ? 'kg' : 'ud');
+
 type ListFilterTab =
   | 'selected'
   | 'in_season'
@@ -85,6 +93,7 @@ export function ConsumerMarketListSection({
 
   const [filterTab, setFilterTab] = useState<ListFilterTab>('all');
   const [tableSearch, setTableSearch] = useState('');
+  const [catFilter, setCatFilter] = useState<ProductCategory | 'todas'>('todas');
   const [expandedRecipeProductId, setExpandedRecipeProductId] = useState<
     string | null
   >(null);
@@ -225,11 +234,14 @@ export function ConsumerMarketListSection({
         ) {
           return false;
         }
+        if (catFilter !== 'todas' && r.product.category !== catFilter) return false;
         return true;
       })
       // Orden estable: marcar un producto no lo mueve de sitio. Solo cambian
       // el check y el resaltado, así la persona no pierde la fila que está tocando.
       .sort((a, b) => {
+        const dc = catIdx(a.product.category) - catIdx(b.product.category);
+        if (dc !== 0) return dc;
         if (
           a.seasonEval.isRecommendedForDate !==
           b.seasonEval.isRecommendedForDate
@@ -238,7 +250,104 @@ export function ConsumerMarketListSection({
         }
         return a.product.name.localeCompare(b.product.name);
       });
+  }, [enrichedRows, filterTab, tableSearch, catFilter]);
+
+  // Filas agrupadas por tipo de alimento (frutas, hortalizas…), en el orden de CAT_ORDER.
+  const grupos = useMemo(() => {
+    const out: { cat: ProductCategory; rows: typeof visibleRows }[] = [];
+    for (const r of visibleRows) {
+      const last = out[out.length - 1];
+      if (last && last.cat === r.product.category) last.rows.push(r);
+      else out.push({ cat: r.product.category, rows: [r] });
+    }
+    return out;
+  }, [visibleRows]);
+
+  // Conteo por tipo dentro de la pestaña actual (sin aplicar el filtro de tipo).
+  const conteoCat = useMemo(() => {
+    const q = tableSearch.trim().toLowerCase();
+    const m = new Map<ProductCategory, number>();
+    for (const r of enrichedRows) {
+      if (filterTab === 'selected' && !r.item.selected) continue;
+      if (filterTab === 'in_season' && !r.seasonEval.isRecommendedForDate) continue;
+      if (filterTab === 'arriving' && !r.seasonEval.isArrivingForDate) continue;
+      if (filterTab === 'pantry' && (!r.item.purchasedAt || r.item.consumed)) continue;
+      if (q && !r.product.name.toLowerCase().includes(q)) continue;
+      m.set(r.product.category, (m.get(r.product.category) ?? 0) + 1);
+    }
+    return CAT_ORDER.filter((c) => m.get(c)).map((c) => ({ cat: c, n: m.get(c) as number }));
   }, [enrichedRows, filterTab, tableSearch]);
+
+  // Lista para exportar: lo marcado, agrupado por tipo, con precios.
+  const exportRows = useMemo(
+    () =>
+      enrichedRows
+        .filter((r) => r.item.selected)
+        .sort((a, b) => catIdx(a.product.category) - catIdx(b.product.category) || a.product.name.localeCompare(b.product.name, 'es')),
+    [enrichedRows]
+  );
+  const precioTienda = (p: AgriculturalProduct, t: string): string => {
+    const x = (p.tiendas ?? []).find((y) => y.tienda === t);
+    if (!x) return '';
+    if (x.porKg) return `${formatCurrency(x.porKg)}/kg`;
+    return `${formatCurrency(x.unidades && x.unidades > 1 ? x.precio / x.unidades : x.precio)} c/u`;
+  };
+
+  const exportarCsv = () => {
+    const sep = ';';
+    const num = (n: number | null) => (n === null ? '' : String(Math.round(n)));
+    const lineas: string[] = [];
+    lineas.push(['AgroPulso – Lista de mercado', `Fecha del mercado: ${plannedDate}`].join(sep));
+    lineas.push('');
+    lineas.push(['Tipo', 'Alimento', 'Cantidad', 'Unidad', 'Precio ref. por unidad (COP, estimado)', 'Subtotal (COP, estimado)', 'D1 (precio web)', 'Éxito (precio web)', 'Temporada'].join(sep));
+    let total = 0;
+    for (const c of CAT_ORDER) {
+      const rs = exportRows.filter((r) => r.product.category === c);
+      if (!rs.length) continue;
+      let sub = 0;
+      for (const r of rs) {
+        sub += r.lineTotal;
+        lineas.push([c, `"${r.product.name.replace(/"/g, "'")}"`, String(r.item.quantity).replace('.', ','), unidadTxt(r.item.unit), num(r.unitPrice), num(r.lineTotal), precioTienda(r.product, 'D1'), precioTienda(r.product, 'Éxito'), r.seasonEval.shortLabel].join(sep));
+      }
+      lineas.push([`Subtotal ${c}`, '', '', '', '', num(sub)].join(sep));
+      lineas.push('');
+      total += sub;
+    }
+    lineas.push(['TOTAL ESTIMADO', '', '', '', '', num(total)].join(sep));
+    lineas.push('');
+    lineas.push('Precio de referencia: estimación de AgroPulso a partir del precio mayorista DANE–SIPSA. D1 y Éxito: precio publicado en su web (29 nov 2026).');
+    const blob = new Blob(['\ufeff' + lineas.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `lista-mercado-${plannedDate}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const imprimirLista = () => {
+    const esc = (t: string) => t.replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[ch] as string);
+    const fm = (n: number | null) => (n === null ? '—' : formatCurrency(n));
+    let total = 0;
+    const bloques = CAT_ORDER.map((c) => {
+      const rs = exportRows.filter((r) => r.product.category === c);
+      if (!rs.length) return '';
+      const sub = rs.reduce((acc, r) => acc + r.lineTotal, 0);
+      total += sub;
+      const filas = rs
+        .map((r) => `<tr><td class="ck">☐</td><td>${esc(r.product.name)}</td><td class="n">${r.item.quantity} ${unidadTxt(r.item.unit)}</td><td class="n">${fm(r.unitPrice)}</td><td class="n">${fm(r.lineTotal)}</td><td class="n">${precioTienda(r.product, 'D1') || '—'}</td><td class="n">${precioTienda(r.product, 'Éxito') || '—'}</td></tr>`)
+        .join('');
+      return `<h2>${esc(c)} <small>${rs.length} · ${fm(sub)}</small></h2><table><thead><tr><th></th><th>Alimento</th><th class="n">Cantidad</th><th class="n">Precio ref.</th><th class="n">Subtotal</th><th class="n">D1</th><th class="n">Éxito</th></tr></thead><tbody>${filas}</tbody></table>`;
+    }).join('');
+    const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Lista de mercado ${plannedDate}</title><style>body{font:13px/1.4 system-ui,sans-serif;margin:24px;color:#1c1917}h1{font-size:18px;margin:0}h2{font-size:14px;margin:18px 0 4px;border-bottom:1px solid #d6d3d1;padding-bottom:2px}h2 small{font-weight:normal;color:#57534e}table{width:100%;border-collapse:collapse}td,th{padding:3px 6px;border-bottom:1px solid #f0efed;text-align:left}th{font-size:11px;color:#57534e;font-weight:600}.n{text-align:right;font-variant-numeric:tabular-nums}.ck{width:18px}.tot{margin-top:14px;font-size:15px;font-weight:700}p{color:#57534e;font-size:11px}</style></head><body><h1>Lista de mercado · ${esc(plannedDate)}</h1><div class="tot">Total estimado: ${fm(total)}</div>${bloques}<p>Precio de referencia: estimación de AgroPulso a partir del precio mayorista DANE–SIPSA. D1 y Éxito: precio publicado en su web (29 nov 2026); puede variar en tienda.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
+    const w = window.open('', '_blank');
+    if (!w) return;
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  };
 
   // Económicos en pico: fijos por precio (no cambian al marcar), para que
   // la franja no mueva la tabla cuando la persona agrega uno. Solo pico, porque
@@ -664,6 +773,45 @@ export function ConsumerMarketListSection({
             className={`w-full sm:w-56 min-h-[36px] px-3 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 ${theme.ringFocusClass}`}
           />
         </div>
+
+        {/* Tipo de alimento + exportar */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar" role="group" aria-label="Filtrar por tipo de alimento">
+            {[{ cat: 'todas' as const, n: conteoCat.reduce((a, b) => a + b.n, 0) }, ...conteoCat].map(({ cat, n }) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCatFilter(cat)}
+                aria-pressed={catFilter === cat}
+                className={`px-2.5 py-1 min-h-[30px] text-xs font-medium rounded-full border whitespace-nowrap shrink-0 cursor-pointer ${
+                  catFilter === cat ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                }`}
+              >
+                {cat === 'todas' ? 'Todos los tipos' : cat} <span className="opacity-70">{n}</span>
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={exportarCsv}
+              disabled={exportRows.length === 0}
+              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[32px] text-xs font-medium bg-white border border-slate-300 rounded-lg hover:border-slate-500 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+              title={exportRows.length === 0 ? 'Marca productos para exportar tu lista' : 'Descarga tu lista con precios, por tipo, para abrir en Excel o Google Sheets'}
+            >
+              Exportar Excel (CSV)
+            </button>
+            <button
+              type="button"
+              onClick={imprimirLista}
+              disabled={exportRows.length === 0}
+              className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[32px] text-xs font-medium bg-white border border-slate-300 rounded-lg hover:border-slate-500 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+              title={exportRows.length === 0 ? 'Marca productos para exportar tu lista' : 'Abre tu lista lista para imprimir o guardar como PDF'}
+            >
+              Imprimir / PDF
+            </button>
+          </div>
+        </div>
           </>
         )}
       </div>
@@ -745,7 +893,12 @@ export function ConsumerMarketListSection({
         <>
           {/* Mobile Cards */}
           <div className="md:hidden divide-y divide-slate-100 max-h-[440px] overflow-y-auto">
-            {visibleRows.map(
+            {grupos.map((g) => (
+              <Fragment key={g.cat}>
+                <div className="px-3.5 py-1.5 bg-slate-50 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                  {g.cat} <span className="font-normal normal-case text-slate-400">· {g.rows.length}</span>
+                </div>
+            {g.rows.map(
               ({
                 product,
                 item,
@@ -944,6 +1097,8 @@ export function ConsumerMarketListSection({
                 );
               }
             )}
+              </Fragment>
+            ))}
           </div>
 
           {/* Desktop High-Density Table */}
@@ -960,8 +1115,14 @@ export function ConsumerMarketListSection({
                   <th className="py-2.5 pl-2 pr-4 text-right">Receta</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs">
-                {visibleRows.map(
+              {grupos.map((g) => (
+              <tbody key={g.cat} className="divide-y divide-slate-100 text-xs">
+                <tr className="bg-slate-50/80">
+                  <td colSpan={7} className="py-1.5 pl-4 pr-4 text-[11px] font-semibold uppercase tracking-wide text-slate-600">
+                    {g.cat} <span className="font-normal normal-case text-slate-400">· {g.rows.length}</span>
+                  </td>
+                </tr>
+                {g.rows.map(
                   ({
                     product,
                     item,
@@ -1204,6 +1365,7 @@ export function ConsumerMarketListSection({
                   )
                 )}
               </tbody>
+              ))}
             </table>
           </div>
         </>
