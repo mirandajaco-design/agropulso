@@ -1,0 +1,1586 @@
+{
+"fuente": "FAO – Crop Calendar Colombia (19/03/2025); frutas: MADR, SENA–UNAL y literatura técnica citada por producto",
+"url": "https://cropcalendar.apps.fao.org/#/home?id=CO&lang=es",
+"productos": {
+"papa-pastusa": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"papa-criolla": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"papa-sabanera": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-capira": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-criolla-sucia": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-ica-huila": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-morasurco": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-nevada": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-purace": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-rubi": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-superior": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-suprema": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-tocarrena": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-papa-unica": {
+"cultivo": "Patata",
+"region": "Región Andina",
+"participacion": "~90 % del área (Cundinamarca, Boyacá, Nariño, Antioquia)",
+"siembra": [
+1,
+2,
+3,
+7,
+8
+],
+"cosecha": [
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"arroz-blanco": {
+"cultivo": "Arroz",
+"region": "Orinoquia",
+"participacion": null,
+"siembra": [
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+8,
+9,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-arroz-de-segunda": {
+"cultivo": "Arroz",
+"region": "Orinoquia",
+"participacion": null,
+"siembra": [
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+8,
+9,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-arroz-excelso": {
+"cultivo": "Arroz",
+"region": "Orinoquia",
+"participacion": null,
+"siembra": [
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+8,
+9,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-arroz-sopa-cristal": {
+"cultivo": "Arroz",
+"region": "Orinoquia",
+"participacion": null,
+"siembra": [
+4,
+5,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+8,
+9,
+11,
+12
+],
+"todoElAno": false
+},
+"maiz-amarillo": {
+"cultivo": "Maíz",
+"region": "Zona Caribe",
+"participacion": "42 % del área nacional",
+"siembra": [
+4,
+5,
+6,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+8,
+9,
+10,
+12
+],
+"todoElAno": false
+},
+"sipsa-maiz-amarillo-cascara": {
+"cultivo": "Maíz",
+"region": "Zona Caribe",
+"participacion": "42 % del área nacional",
+"siembra": [
+4,
+5,
+6,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+8,
+9,
+10,
+12
+],
+"todoElAno": false
+},
+"sipsa-maiz-blanco-cascara": {
+"cultivo": "Maíz",
+"region": "Zona Caribe",
+"participacion": "42 % del área nacional",
+"siembra": [
+4,
+5,
+6,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+8,
+9,
+10,
+12
+],
+"todoElAno": false
+},
+"sipsa-maiz-blanco-retrillado": {
+"cultivo": "Maíz",
+"region": "Zona Caribe",
+"participacion": "42 % del área nacional",
+"siembra": [
+4,
+5,
+6,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+8,
+9,
+10,
+12
+],
+"todoElAno": false
+},
+"sipsa-maiz-blanco-trillado": {
+"cultivo": "Maíz",
+"region": "Zona Caribe",
+"participacion": "42 % del área nacional",
+"siembra": [
+4,
+5,
+6,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+8,
+9,
+10,
+12
+],
+"todoElAno": false
+},
+"arveja-verde": {
+"cultivo": "Arveja",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+3,
+4,
+5,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+3,
+6,
+7,
+8,
+9,
+12
+],
+"todoElAno": false
+},
+"sipsa-arveja-verde-en-vaina-pastusa": {
+"cultivo": "Arveja",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+3,
+4,
+5,
+8,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+3,
+6,
+7,
+8,
+9,
+12
+],
+"todoElAno": false
+},
+"sipsa-haba-verde": {
+"cultivo": "Haba",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+3,
+4,
+7,
+8,
+9
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+10,
+11
+],
+"todoElAno": false
+},
+"cebolla-cabezona": {
+"cultivo": "Cebolla de bulbo",
+"region": "Región Andina",
+"participacion": "89 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+2,
+3,
+8,
+9
+],
+"todoElAno": false
+},
+"sipsa-cebolla-cabezona-blanca-bogotana": {
+"cultivo": "Cebolla de bulbo",
+"region": "Región Andina",
+"participacion": "89 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+2,
+3,
+8,
+9
+],
+"todoElAno": false
+},
+"sipsa-cebolla-cabezona-blanca-pastusa": {
+"cultivo": "Cebolla de bulbo",
+"region": "Región Andina",
+"participacion": "89 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+2,
+3,
+8,
+9
+],
+"todoElAno": false
+},
+"sipsa-cebolla-cabezona-roja": {
+"cultivo": "Cebolla de bulbo",
+"region": "Región Andina",
+"participacion": "89 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+2,
+3,
+8,
+9
+],
+"todoElAno": false
+},
+"sipsa-cebolla-cabezona-roja-ocanera": {
+"cultivo": "Cebolla de bulbo",
+"region": "Región Andina",
+"participacion": "89 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+2,
+3,
+8,
+9
+],
+"todoElAno": false
+},
+"sipsa-cebolla-cabezona-roja-peruana": {
+"cultivo": "Cebolla de bulbo",
+"region": "Región Andina",
+"participacion": "89 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+2,
+3,
+8,
+9
+],
+"todoElAno": false
+},
+"ajo-rosado": {
+"cultivo": "Ajo",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+7,
+8,
+9
+],
+"todoElAno": false
+},
+"sipsa-acelga": {
+"cultivo": "Acelga",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+5,
+6,
+11,
+12
+],
+"todoElAno": true
+},
+"brocoli-fresco": {
+"cultivo": "Brócoli",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+5,
+6,
+7,
+8,
+12
+],
+"todoElAno": false
+},
+"repollo-blanco": {
+"cultivo": "Repollo",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-repollo-blanco-bogotano": {
+"cultivo": "Repollo",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-repollo-morado": {
+"cultivo": "Repollo",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-repollo-verde": {
+"cultivo": "Repollo",
+"region": "Región Andina",
+"participacion": null,
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false
+},
+"patilla-sandia": {
+"cultivo": "Sandía",
+"region": "Zona Caribe",
+"participacion": "58 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+6,
+7,
+12
+],
+"todoElAno": false
+},
+"sipsa-patilla-baby": {
+"cultivo": "Sandía",
+"region": "Zona Caribe",
+"participacion": "58 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+6,
+7,
+12
+],
+"todoElAno": false
+},
+"melon-cantalupo": {
+"cultivo": "Melón",
+"region": "Zona Caribe",
+"participacion": "68 % del área nacional",
+"siembra": [
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+6,
+7,
+12
+],
+"todoElAno": false
+},
+"pepino-cohombro": {
+"cultivo": "Pepino",
+"region": "Región Andina",
+"participacion": "58 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false
+},
+"ahuyama-zapallo": {
+"cultivo": "Ahuyama",
+"region": "Zona Caribe",
+"participacion": "66 % del área nacional",
+"siembra": [
+4,
+9
+],
+"cosecha": [
+1,
+8
+],
+"todoElAno": false
+},
+"zanahoria-chantenay": {
+"cultivo": "Zanahoria",
+"region": "Región Andina",
+"participacion": "94 % del área nacional",
+"siembra": [
+1,
+2,
+3,
+4,
+5,
+8,
+9,
+10,
+11
+],
+"cosecha": [
+2,
+3,
+4,
+5,
+6,
+10,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-zanahoria-bogotana": {
+"cultivo": "Zanahoria",
+"region": "Región Andina",
+"participacion": "94 % del área nacional",
+"siembra": [
+1,
+2,
+3,
+4,
+5,
+8,
+9,
+10,
+11
+],
+"cosecha": [
+2,
+3,
+4,
+5,
+6,
+10,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-zanahoria-larga-vida": {
+"cultivo": "Zanahoria",
+"region": "Región Andina",
+"participacion": "94 % del área nacional",
+"siembra": [
+1,
+2,
+3,
+4,
+5,
+8,
+9,
+10,
+11
+],
+"cosecha": [
+2,
+3,
+4,
+5,
+6,
+10,
+11,
+12
+],
+"todoElAno": true
+},
+"lechuga-batavia": {
+"cultivo": "Lechuga",
+"region": "Región Andina",
+"participacion": "49 % en Cundinamarca",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10,
+11
+],
+"cosecha": [
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"todoElAno": true
+},
+"sipsa-lechuga-crespa-verde": {
+"cultivo": "Lechuga",
+"region": "Región Andina",
+"participacion": "49 % en Cundinamarca",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10,
+11
+],
+"cosecha": [
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"todoElAno": true
+},
+"tomate-chonto": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-tomate-chonto-regional": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-tomate-larga-vida": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-tomate-rinon": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-tomate-rinon-valluno": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-tomate-riogrande": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-tomate-riogrande-bumangues": {
+"cultivo": "Tomate",
+"region": "Región Andina",
+"participacion": "75 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+8,
+9,
+10
+],
+"cosecha": [
+5,
+6,
+7,
+8,
+11,
+12
+],
+"todoElAno": false
+},
+"sipsa-berenjena": {
+"cultivo": "Berenjena",
+"region": "Zona Caribe",
+"participacion": "93 % del área nacional",
+"siembra": [
+4,
+5,
+9,
+10
+],
+"cosecha": [
+1,
+7,
+8,
+12
+],
+"todoElAno": false
+},
+"espinaca-fresca": {
+"cultivo": "Espinaca",
+"region": "Región Andina",
+"participacion": "94 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+6,
+7,
+8
+],
+"cosecha": [
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11
+],
+"todoElAno": false
+},
+"yuca-llanera": {
+"cultivo": "Yuca",
+"region": "Zona Caribe",
+"participacion": "56 % del área nacional",
+"siembra": [
+4,
+5,
+10,
+11
+],
+"cosecha": [
+1,
+2,
+3,
+5,
+6,
+7,
+8,
+9,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-yuca-chirosa": {
+"cultivo": "Yuca",
+"region": "Zona Caribe",
+"participacion": "56 % del área nacional",
+"siembra": [
+4,
+5,
+10,
+11
+],
+"cosecha": [
+1,
+2,
+3,
+5,
+6,
+7,
+8,
+9,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-yuca-criolla": {
+"cultivo": "Yuca",
+"region": "Zona Caribe",
+"participacion": "56 % del área nacional",
+"siembra": [
+4,
+5,
+10,
+11
+],
+"cosecha": [
+1,
+2,
+3,
+5,
+6,
+7,
+8,
+9,
+11,
+12
+],
+"todoElAno": true
+},
+"sipsa-yuca-ica": {
+"cultivo": "Yuca",
+"region": "Zona Caribe",
+"participacion": "56 % del área nacional",
+"siembra": [
+4,
+5,
+10,
+11
+],
+"cosecha": [
+1,
+2,
+3,
+5,
+6,
+7,
+8,
+9,
+11,
+12
+],
+"todoElAno": true
+},
+"banano-uraba": {
+"cultivo": "Banano",
+"region": "Región Andina",
+"participacion": "48 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+12
+],
+"todoElAno": false
+},
+"sipsa-banano-bocadillo": {
+"cultivo": "Banano",
+"region": "Región Andina",
+"participacion": "48 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+12
+],
+"todoElAno": false
+},
+"sipsa-banano-criollo": {
+"cultivo": "Banano",
+"region": "Región Andina",
+"participacion": "48 % del área nacional",
+"siembra": [
+2,
+3,
+4,
+9,
+10
+],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+12
+],
+"todoElAno": false
+},
+"mango-tommy": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-comun": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-de-azucar": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-manzano": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-reina": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-yulima": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"aguacate-hass": {
+"cultivo": "Aguacate Hass",
+"region": "Antioquia, Caldas y Eje Cafetero",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"todoElAno": true,
+"fuente": "Ministerio de Agricultura (MADR), cadena del aguacate, con datos EVA–Asohofrucol",
+"url": "https://imgcdn.larepublica.co/cms/2018/09/26180443/Aguacate.pdf?w=auto",
+"nota": "Hay fruta todo el año; el pico de cosecha va de octubre a enero",
+"pico": [
+10,
+11,
+12,
+1
+]
+},
+"mora-castilla": {
+"cultivo": "Mora",
+"region": "Andina",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"todoElAno": true,
+"fuente": "Revista Colombiana de Ciencias Hortícolas (UPTC)",
+"url": "https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/4457/pdf/12323",
+"nota": "Cosecha semanal continua, con épocas de mayor producción"
+},
+"lulo-castilla": {
+"cultivo": "Lulo",
+"region": "Andina",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"todoElAno": true,
+"fuente": "Trabajo de grado sobre producción de lulo en Colombia (core.ac.uk)",
+"url": "https://core.ac.uk/download/334811861.pdf",
+"nota": "Cosecha continua hasta por tres años desde que empieza"
+}
+}
+}
