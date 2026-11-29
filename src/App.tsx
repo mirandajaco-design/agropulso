@@ -37,6 +37,7 @@ import {
 } from './utils/freshness.ts';
 import { SECTOR_THEME } from './utils/sectorTheme.ts';
 import { Portada } from './components/Portada.tsx';
+import { FuenteBanner, PaisView, SelectorPais, type PaisId } from './components/PaisView.tsx';
 import { LogoFique } from './components/LogoFique.tsx';
 import type { HealthyRecipe } from './data/healthyRecipes.ts';
 import {
@@ -371,6 +372,7 @@ function GoogleBadgeIcon() {
 export default function App() {
   const [showIntro, setShowIntro] = useState(true);
   const [activeTab, setActiveTab] = useState<NavTab>('dashboard');
+  const [pais, setPais] = useState<PaisId>('CO');
   const [mobileSectorMin, toggleMobileSectorMin] = useWindowMinimized('mobile_sector_bar');
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -1605,7 +1607,7 @@ export default function App() {
                     ? 'Precios del día activos'
                     : 'Actualizando precios...'
                   : streamConnected
-                    ? 'Flujo de precios en vivo'
+                    ? 'Precios oficiales SIPSA · semana 21–27 nov'
                     : 'Reconectando flujo...'}
               </span>
             </div>
@@ -1671,7 +1673,7 @@ export default function App() {
               </div>
               <span className="hidden xl:inline-flex items-center gap-1.5 text-xs text-slate-600 whitespace-nowrap">
                 <span className={`w-2 h-2 rounded-full ${streamConnected ? 'bg-emerald-600 ap-live' : 'bg-amber-500'}`} aria-hidden="true" />
-                {streamConnected ? 'Precios en vivo' : 'Conectando…'}
+                {streamConnected ? 'SIPSA-DANE · 27 nov' : 'Cargando…'}
               </span>
             </div>
 
@@ -2016,7 +2018,17 @@ export default function App() {
                 imageAlt=""
               />
 
-              {activeTab === 'dashboard' && (
+              <SelectorPais pais={pais} onPais={setPais} />
+              {pais === 'CO' ? (
+                <FuenteBanner
+                  total={products.length}
+                  verificados={products.filter((p) => p.verified).length}
+                />
+              ) : (
+                <PaisView pais={pais} />
+              )}
+
+              {pais === 'CO' && activeTab === 'dashboard' && (
                 <PriceDashboardView
                   sector={sector}
                   products={products}
@@ -2037,7 +2049,7 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'trends' && (
+              {pais === 'CO' && activeTab === 'trends' && (
                 <HistoricalTrendsView
                   sector={sector}
                   products={products}
@@ -2051,7 +2063,7 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'regions' && (
+              {pais === 'CO' && activeTab === 'regions' && (
                 <RegionalGapsView
                   sector={sector}
                   products={products}
@@ -2061,7 +2073,7 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'seasons' && (
+              {pais === 'CO' && activeTab === 'seasons' && (
                 <SeasonalHarvestView
                   sector={sector}
                   products={products}
@@ -2069,7 +2081,7 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'alerts' && (
+              {pais === 'CO' && activeTab === 'alerts' && (
                 <RealtimeAlertsView
                   sector={sector}
                   products={products}
@@ -2084,7 +2096,7 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'glossary' && (
+              {pais === 'CO' && activeTab === 'glossary' && (
                 <GlossaryView
                   sector={sector}
                   products={products}
@@ -2092,7 +2104,7 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'marketList' && (
+              {pais === 'CO' && activeTab === 'marketList' && (
                 <MarketListView
                   sector={sector}
                   products={products}
@@ -2161,7 +2173,7 @@ export default function App() {
                 aria-hidden="true"
               />
               <span>
-                {streamConnected ? 'En vivo' : 'Reconectando'}
+                {streamConnected ? 'SIPSA · 27 nov' : 'Cargando'}
                 {lastSyncTime ? ` · ${lastSyncTime}` : ''}
               </span>
             </div>

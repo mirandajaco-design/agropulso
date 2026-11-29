@@ -69,6 +69,11 @@ export interface RegionalPriceEntry {
   supplyLevel: 'Alta' | 'Media' | 'Baja';
   isOriginHub: boolean;
   factor: number;
+  verified?: boolean;
+  sipsaMarket?: string;
+  sipsaMin?: number;
+  sipsaMax?: number;
+  sipsaTend?: string;
 }
 
 export interface NutritionalInfo {
@@ -114,6 +119,9 @@ export interface AgriculturalProduct {
   dailyHistory: HistoricalPoint[]; // last 30 days
   monthlyHistory: HistoricalPoint[]; // last 36 months
   lastUpdated: string;
+  verified?: boolean;
+  source?: string | null;
+  sipsaName?: string | null;
 }
 
 export type MarketSector = 'mayorista' | 'tendero' | 'consumidor';
