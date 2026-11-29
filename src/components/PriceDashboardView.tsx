@@ -70,6 +70,7 @@ const CATEGORIES: Array<'Todos' | ProductCategory> = [
   'Huevos y Lácteos',
   'Carnes y Pollo',
   'Pescados',
+  'Procesados',
 ];
 
 const SEASON_FILTERS: Array<{ value: 'all' | SeasonStatus; label: string }> = [
@@ -721,7 +722,7 @@ export function PriceDashboardView({
                             </div>
                             <div className="text-xs text-slate-500 truncate">
                               <span className={`font-medium ${seasonMeta.textClass}`}>
-                                {seasonMeta.shortLabel}
+                                {p.fichaBasica ? 'Sin calendario' : seasonMeta.shortLabel}
                               </span>
                               <span className="mx-1 text-slate-300">·</span>
                               <span>
@@ -1136,7 +1137,7 @@ export function PriceDashboardView({
                               </div>
                               <div className="flex items-center gap-1.5 text-xs text-slate-500 truncate">
                                 <span className={seasonMeta.textClass}>
-                                  {seasonMeta.shortLabel}
+                                  {p.fichaBasica ? 'Sin calendario' : seasonMeta.shortLabel}
                                 </span>
                                 <span aria-hidden="true">·</span>
                                 <span className="truncate">
