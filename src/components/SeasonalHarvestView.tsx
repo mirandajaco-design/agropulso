@@ -71,10 +71,15 @@ export function SeasonalHarvestView({
     };
   }, [products]);
 
-  const filtered = useMemo(() => {
+  const filteredAll = useMemo(() => {
     if (activeTab === 'all') return products;
     return products.filter((p) => p.seasonStatus === activeTab);
   }, [products, activeTab]);
+  // Los productos sin serie de precios del SIPSA van aparte, en un acordeón.
+  const filtered = useMemo(() => filteredAll.filter((p) => !p.sinCalendario), [filteredAll]);
+  const sinDato = useMemo(() => filteredAll.filter((p) => p.sinCalendario), [filteredAll]);
+  const conCalendario = useMemo(() => products.filter((p) => !p.sinCalendario), [products]);
+  const sinCalendarioTodos = useMemo(() => products.filter((p) => p.sinCalendario), [products]);
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -134,12 +139,12 @@ export function SeasonalHarvestView({
       <section className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className={`px-4 sm:px-5 py-3 flex items-center justify-between gap-2 ${cardsMin ? '' : 'border-b border-slate-200'}`}>
           <div className="text-sm font-semibold text-slate-900">
-            Fichas de cosecha ({filtered.length} productos)
+            Fichas de temporada · con datos del SIPSA ({filtered.length} productos)
           </div>
           <MinimizeWindowButton
             minimized={cardsMin}
             onToggle={toggleCardsMin}
-            title="Fichas de cosecha"
+            title="Fichas de temporada"
           />
         </div>
         {!cardsMin && (
@@ -200,11 +205,11 @@ export function SeasonalHarvestView({
                         Origen
                       </span>
                       <span className="font-medium text-slate-800 min-w-0 flex-1 text-right truncate">
-                        {product.characteristics.originRegions.slice(0, 2).join(', ')}
+                        {product.characteristics.originRegions.length ? product.characteristics.originRegions.slice(0, 2).join(', ') : 'Sin dato'}
                       </span>
                     </div>
 
-                    {sector === 'mayorista' && (
+                    {sector === 'mayorista' && product.characteristics.caliber !== 'Sin dato' && (
                       <div className="flex items-center justify-between gap-2 min-w-0">
                         <span className="inline-flex items-center gap-1.5 text-slate-500 shrink-0">
                           <Sprout className="w-3.5 h-3.5" />
@@ -216,7 +221,7 @@ export function SeasonalHarvestView({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between gap-2 min-w-0">
+                    <div className={`flex items-center justify-between gap-2 min-w-0 ${product.characteristics.storageTemp === 'Sin dato' ? 'hidden' : ''}`}>
                       <span className="inline-flex items-center gap-1.5 text-slate-500 shrink-0">
                         {isConsumer ? (
                           <Clock className="w-3.5 h-3.5" />
@@ -332,6 +337,21 @@ export function SeasonalHarvestView({
         })}
         </div>
         )}
+        {!cardsMin && sinDato.length > 0 && (
+          <details className="ap-acordeon border-t border-slate-200">
+            <summary>
+              <span>Sin dato de temporada</span>
+              <small>{sinDato.length} productos · el SIPSA no tiene serie mensual de precios suficiente</small>
+            </summary>
+            <div className="ap-acordeon-lista">
+              {sinDato.map((p) => (
+                <button key={p.id} type="button" onClick={() => onInspectProduct(p)}>
+                  {p.name}
+                </button>
+              ))}
+            </div>
+          </details>
+        )}
       </section>
 
       {/* Full 12-Month Harvest Matrix */}
@@ -342,7 +362,7 @@ export function SeasonalHarvestView({
               <Calendar className="w-4 h-4 text-slate-500 shrink-0" />
               {isConsumer
                 ? '¿Cuándo comprar más fresco y económico? (Ene – Dic)'
-                : 'Matriz anual de cosechas y temporadas (Ene – Dic)'}
+                : 'Matriz anual de precios (SIPSA) y temporadas (Ene – Dic)'}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               {isConsumer
@@ -354,32 +374,32 @@ export function SeasonalHarvestView({
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-600 min-w-0">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-emerald-600 text-white font-mono text-xs font-semibold inline-flex items-center justify-center">
-                P
+                ▼
               </span>
               {'Precio más bajo'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-emerald-200 text-emerald-900 font-mono text-xs font-semibold inline-flex items-center justify-center">
-                C
+                ↓
               </span>
               {'Precio bajo'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-amber-100 text-amber-900 border border-amber-300 font-mono text-xs font-semibold inline-flex items-center justify-center">
-                S
+                ↑
               </span>
               {'Precio alto'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-slate-100 text-slate-500 border border-slate-200 font-mono text-xs font-semibold inline-flex items-center justify-center">
-                ·
+                ▲
               </span>
               {'Precio más alto'}
             </span>
             <MinimizeWindowButton
               minimized={matrixMin}
               onToggle={toggleMatrixMin}
-              title="Matriz anual de cosechas"
+              title="Matriz anual de precios"
             />
           </div>
         </div>
@@ -408,7 +428,7 @@ export function SeasonalHarvestView({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs">
-              {products.map((p) => {
+              {conCalendario.map((p) => {
                 const seasonMeta = SEASON_STATUS_META[p.seasonStatus];
                 return (
                   <tr
@@ -437,12 +457,14 @@ export function SeasonalHarvestView({
                             }`}
                           >
                             {stage === 'pico'
-                              ? 'P'
+                              ? '▼'
                               : stage === 'cosecha'
-                                ? 'C'
+                                ? '↓'
                                 : stage === 'siembra'
-                                  ? 'S'
-                                  : '·'}
+                                  ? '↑'
+                                  : stage === 'reposo'
+                                    ? '▲'
+                                    : '·'}
                           </div>
                         </td>
                       );
@@ -453,6 +475,21 @@ export function SeasonalHarvestView({
             </tbody>
           </table>
         </div>
+        )}
+        {!matrixMin && sinCalendarioTodos.length > 0 && (
+          <details className="ap-acordeon border-t border-slate-200">
+            <summary>
+              <span>Productos sin calendario de precios</span>
+              <small>{sinCalendarioTodos.length} productos sin serie mensual en el SIPSA</small>
+            </summary>
+            <div className="ap-acordeon-lista">
+              {sinCalendarioTodos.map((p) => (
+                <button key={p.id} type="button" onClick={() => onInspectProduct(p)}>
+                  {p.name}
+                </button>
+              ))}
+            </div>
+          </details>
         )}
       </section>
     </div>
