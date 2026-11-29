@@ -29,7 +29,7 @@ import {
   formatTimeAgo,
   pricePerPound,
   etiquetaFuente,
-  lineaCorabastos, lineaSipsaDiario,
+  lineaCorabastos, lineaSipsaDiario, lineaTiendas,
 } from '../utils/formatters.ts';
 import { ProduceVisual } from './ProduceVisual.tsx';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
@@ -611,7 +611,7 @@ export function ProductDetailDrawer({
                       {formatCurrency(product.wholesalePrice)}
                       <span className="text-xs font-normal text-slate-500">/kg</span>
                     </div>
-                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(product)}{lineaCorabastos(product.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(product.corabastos)}</span>}{lineaSipsaDiario(product.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(product.sipsaDiario)}</span>}</div>
+                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(product)}{lineaCorabastos(product.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(product.corabastos)}</span>}{lineaSipsaDiario(product.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(product.sipsaDiario)}</span>}{lineaTiendas(product.tiendas) && <span className="block text-[11px] text-sky-800">Supermercado: {lineaTiendas(product.tiendas)}</span>}</div>
                     <div className={`text-xs font-mono font-medium ${theme.textDarkClass} tabular-nums mt-0.5`}>
                       {formatCurrency(wholesalePound)}
                       <span className="text-xs font-normal text-slate-500">
@@ -676,7 +676,7 @@ export function ProductDetailDrawer({
                     <p className="mt-2 text-slate-500 font-sans">Fuente: DANE – SIPSA, boletín diario de precios mayoristas. Precio de la calidad más común, por kilo.</p>
                   </details>
                 )}
-                <TiendasComparador productId={product.id} referenciaConsumidor={product.retailPrice} mayoristaHoy={product.verified ? product.wholesalePrice : null} />
+                <TiendasComparador productId={product.id} referenciaConsumidor={product.retailPrice} mayoristaHoy={product.verified ? product.wholesalePrice : null} publicados={product.tiendas ?? []} />
 
                 {/* Valor promedio individual */}
                 <div className="border border-slate-200 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">

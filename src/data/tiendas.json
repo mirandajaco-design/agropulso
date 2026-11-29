@@ -1,0 +1,247 @@
+{
+"fecha": "29 nov 2026",
+"fuente": "d1.com.co, categoría Frutas y verduras (precio publicado en la web)",
+"url": "https://www.d1.com.co/frutas-y-verduras",
+"productos": {
+"sipsa-arandano": [
+{
+"tienda": "D1",
+"nombre": "Arándanos 125 g",
+"empaque": "125 g",
+"precio": 6500,
+"porKg": 52000,
+"unidades": null
+}
+],
+"tomate-chonto": [
+{
+"tienda": "D1",
+"nombre": "Tomate chonto x 1000 g",
+"empaque": "1000 g",
+"precio": 4700,
+"porKg": 4700,
+"unidades": null
+}
+],
+"limon-tahiti": [
+{
+"tienda": "D1",
+"nombre": "Limón Tahití x 1000 g",
+"empaque": "1000 g",
+"precio": 4400,
+"porKg": 4400,
+"unidades": null
+}
+],
+"cebolla-cabezona": [
+{
+"tienda": "D1",
+"nombre": "Cebolla cabezona x 1000 g",
+"empaque": "1000 g",
+"precio": 3700,
+"porKg": 3700,
+"unidades": null
+}
+],
+"platano-harton": [
+{
+"tienda": "D1",
+"nombre": "Plátano x 1000 g",
+"empaque": "1000 g",
+"precio": 3650,
+"porKg": 3650,
+"unidades": null
+}
+],
+"zanahoria-chantenay": [
+{
+"tienda": "D1",
+"nombre": "Zanahoria x 1000 g",
+"empaque": "1000 g",
+"precio": 2990,
+"porKg": 2990,
+"unidades": null
+}
+],
+"sipsa-manzana-royal-gala-importada": [
+{
+"tienda": "D1",
+"nombre": "Manzana Royal Gala 1000 g",
+"empaque": "1000 g",
+"precio": 10500,
+"porKg": 10500,
+"unidades": null
+}
+],
+"sipsa-manzana-verde-importada": [
+{
+"tienda": "D1",
+"nombre": "Manzana verde 850 g",
+"empaque": "850 g",
+"precio": 10100,
+"porKg": 11882,
+"unidades": null
+}
+],
+"cilantro-fresco": [
+{
+"tienda": "D1",
+"nombre": "Cilantro 100 g",
+"empaque": "100 g",
+"precio": 2900,
+"porKg": 29000,
+"unidades": null
+}
+],
+"espinaca-fresca": [
+{
+"tienda": "D1",
+"nombre": "Espinaca x 200 g",
+"empaque": "200 g",
+"precio": 3800,
+"porKg": 19000,
+"unidades": null
+}
+],
+"papa-criolla": [
+{
+"tienda": "D1",
+"nombre": "Papa criolla 1000 g",
+"empaque": "1000 g",
+"precio": 7900,
+"porKg": 7900,
+"unidades": null
+}
+],
+"sipsa-cebolla-cabezona-roja": [
+{
+"tienda": "D1",
+"nombre": "Cebolla roja x 1000 g",
+"empaque": "1000 g",
+"precio": 3990,
+"porKg": 3990,
+"unidades": null
+}
+],
+"sipsa-kiwi": [
+{
+"tienda": "D1",
+"nombre": "Kiwi estuche x 400 g",
+"empaque": "400 g",
+"precio": 7990,
+"porKg": 19975,
+"unidades": null
+}
+],
+"sipsa-pera-importada": [
+{
+"tienda": "D1",
+"nombre": "Pera verde importada x 1000 g",
+"empaque": "1000 g",
+"precio": 9800,
+"porKg": 9800,
+"unidades": null
+}
+],
+"fresa-nacional": [
+{
+"tienda": "D1",
+"nombre": "Fresa 250 g",
+"empaque": "250 g",
+"precio": 4700,
+"porKg": 18800,
+"unidades": null
+}
+],
+"naranja-valencia": [
+{
+"tienda": "D1",
+"nombre": "Naranja x 2000 g",
+"empaque": "2000 g",
+"precio": 7300,
+"porKg": 3650,
+"unidades": null
+}
+],
+"papa-pastusa": [
+{
+"tienda": "D1",
+"nombre": "Papa pastusa x 2500 g",
+"empaque": "2500 g",
+"precio": 12800,
+"porKg": 5120,
+"unidades": null
+}
+],
+"aguacate-hass": [
+{
+"tienda": "D1",
+"nombre": "Aguacate Hass unidad",
+"empaque": "unidad",
+"precio": 1400,
+"porKg": null,
+"unidades": 1
+}
+],
+"pina-oro-miel": [
+{
+"tienda": "D1",
+"nombre": "Piña Golden",
+"empaque": "unidad",
+"precio": 7400,
+"porKg": null,
+"unidades": 1
+}
+],
+"brocoli-fresco": [
+{
+"tienda": "D1",
+"nombre": "Brócoli",
+"empaque": "unidad",
+"precio": 6990,
+"porKg": null,
+"unidades": 1
+}
+],
+"patilla-sandia": [
+{
+"tienda": "D1",
+"nombre": "Sandía baby",
+"empaque": "unidad",
+"precio": 6500,
+"porKg": null,
+"unidades": 1
+}
+],
+"ahuyama-zapallo": [
+{
+"tienda": "D1",
+"nombre": "Ahuyama",
+"empaque": "unidad",
+"precio": 4200,
+"porKg": null,
+"unidades": 1
+}
+],
+"name-espino": [
+{
+"tienda": "D1",
+"nombre": "Ñame unidad",
+"empaque": "unidad",
+"precio": 12200,
+"porKg": null,
+"unidades": 1
+}
+],
+"ajo-rosado": [
+{
+"tienda": "D1",
+"nombre": "Ajo malla 3 unidades",
+"empaque": "malla x 3",
+"precio": 1100,
+"porKg": null,
+"unidades": 3
+}
+]
+}
+}
