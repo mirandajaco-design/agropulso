@@ -484,7 +484,7 @@ export function ProductDetailDrawer({
               )}
             </div>
             <h2 className="text-base sm:text-lg font-semibold text-slate-900 truncate mt-0.5">
-              {product.name}
+              {product.name}{product.verified ? <span className="ap-sindato is-ok">SIPSA · {product.sipsaName}</span> : <span className="ap-sindato">sin dato oficial</span>}
             </h2>
           </div>
           <button
@@ -550,7 +550,7 @@ export function ProductDetailDrawer({
                 ? 'Precio de referencia para tu hogar'
                 : isTendero
                   ? 'Precios de surtido, venta sugerida y margen'
-                  : 'Comparativa de precios en tiempo real (kg, libra y unidad)'}
+                  : 'Comparativa de precios (kg, libra y unidad)'}
             </h3>
 
             {isConsumer ? (

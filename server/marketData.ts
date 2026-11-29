@@ -14,6 +14,13 @@ import {
   EXTRA_RAW_PRODUCT_DEFS,
   type RawProductDef,
 } from './extraProducts.ts';
+import SIPSA from '../src/data/sipsa.json';
+
+type SipsaHub = { market: string; min: number; max: number; med: number; tend: string; sipsaName: string };
+const SIPSA_PRODUCTS = (SIPSA as { productos: Record<string, Record<string, SipsaHub>> }).productos;
+const SIPSA_DATE_ISO = '2026-11-27T12:00:00-05:00';
+const tendToPct = (t: string) => (t.startsWith('+') ? 1 : t.startsWith('-') ? -1 : 0) * t.length;
+
 
 const MONTH_LABELS = [
   'Ene',
@@ -3968,7 +3975,26 @@ function createInitialProducts(): AgriculturalProduct[] {
     ...EXTRA_RAW_PRODUCT_DEFS,
   ];
 
-  return rawDefs.map((def) => {
+  return rawDefs.map((rawDef) => {
+    const sip = SIPSA_PRODUCTS[rawDef.id];
+    let def = rawDef;
+    if (sip) {
+      const hubs = Object.values(sip);
+      const base = sip.bogota?.med ?? Math.round(hubs.reduce((a, h) => a + h.med, 0) / hubs.length);
+      const k = base / rawDef.wholesalePrice;
+      const ref = sip.bogota ?? hubs[0];
+      def = {
+        ...rawDef,
+        wholesalePrice: base,
+        retailPrice: roundCop(rawDef.retailPrice * k),
+        historicalAvgWholesale: roundCop(rawDef.historicalAvgWholesale * k),
+        historicalAvgRetail: roundCop(rawDef.historicalAvgRetail * k),
+        change24hWholesale: tendToPct(ref.tend),
+        change24hRetail: tendToPct(ref.tend),
+        change30dWholesale: 0,
+        change30dRetail: 0,
+      };
+    }
     const extra = PRODUCT_EXTRA_DATA[def.id];
     const dailyHistory = buildDailyHistory(
       def.wholesalePrice,
@@ -4028,7 +4054,25 @@ function createInitialProducts(): AgriculturalProduct[] {
         highlightNutrients: [],
         nutritionalSummary: 'Alimento fresco de la canasta colombiana.',
       },
-      regionalPrices: buildRegionalPrices(def),
+      regionalPrices: buildRegionalPrices(def).map((reg) => {
+        const h = sip?.[reg.regionId];
+        if (!h) return { ...reg, verified: false };
+        const ratio = def.retailPrice / def.wholesalePrice;
+        return {
+          ...reg,
+          wholesalePrice: h.med,
+          retailPrice: roundCop(h.med * Math.max(1.16, ratio)),
+          factor: Number((h.med / def.wholesalePrice).toFixed(4)),
+          verified: true,
+          sipsaMarket: h.market,
+          sipsaMin: h.min,
+          sipsaMax: h.max,
+          sipsaTend: h.tend,
+        };
+      }),
+      verified: Boolean(sip),
+      source: sip ? 'DANE – SIPSA' : null,
+      sipsaName: sip ? (sip.bogota ?? Object.values(sip)[0]).sipsaName : null,
       change24hWholesale: def.change24hWholesale,
       change24hRetail: def.change24hRetail,
       change30dWholesale: def.change30dWholesale,
@@ -4049,7 +4093,7 @@ function createInitialProducts(): AgriculturalProduct[] {
         def.retailPrice / def.wholesalePrice,
         def.seed
       ),
-      lastUpdated: initialUpdatedIso,
+      lastUpdated: sip ? SIPSA_DATE_ISO : initialUpdatedIso,
     };
   });
 }
@@ -4099,53 +4143,8 @@ export class MarketEngine {
       },
     ];
 
-    this.alerts = [
-      {
-        id: 'evt-init-1',
-        productId: 'limon-tahiti',
-        productName: 'Limón Tahití',
-        channel: 'mayorista',
-        severity: 'warning',
-        title: 'Repunte estacional en Corabastos y Santander',
-        message:
-          'Menor ingreso desde Lebrija eleva el precio mayorista +3.8% en 24h por transición climática.',
-        oldPrice: 4720,
-        newPrice: 4900,
-        deltaPct: 3.8,
-        timestamp: new Date(now - 1000 * 60 * 18).toISOString(),
-        acknowledged: false,
-      },
-      {
-        id: 'evt-init-2',
-        productId: 'tomate-chonto',
-        productName: 'Tomate Chonto',
-        channel: 'mayorista',
-        severity: 'info',
-        title: 'Entrada de cosecha en Boyacá presiona precios a la baja',
-        message:
-          'Mayor volumen de corte en Villa de Leyva reduce cotización mayorista -3.2%; se proyecta traslado a plazas y supermercados.',
-        oldPrice: 2740,
-        newPrice: 2650,
-        deltaPct: -3.2,
-        timestamp: new Date(now - 1000 * 60 * 47).toISOString(),
-        acknowledged: false,
-      },
-      {
-        id: 'evt-init-3',
-        productId: 'papa-pastusa',
-        productName: 'Papa Pastusa Suprema',
-        channel: 'consumidor',
-        severity: 'info',
-        title: 'Descuento por cosecha pico en Altiplano Cundiboyacense',
-        message:
-          'Alto ingreso de bultos desde Ventaquemada y Zipaquirá mantiene el precio al consumidor 15% debajo del promedio histórico.',
-        oldPrice: 3500,
-        newPrice: 3450,
-        deltaPct: -1.4,
-        timestamp: new Date(now - 1000 * 60 * 115).toISOString(),
-        acknowledged: true,
-      },
-    ];
+    // Sin alertas inventadas: solo las que dispare el usuario con sus reglas.
+    this.alerts = [];
   }
 
   public start() {
@@ -4177,6 +4176,8 @@ export class MarketEngine {
 
   private stepMarket() {
     this.tickCounter++;
+    // Precios oficiales: no se simulan movimientos.
+    if (this.tickCounter > 0) return;
     const count = 2;
     for (let k = 0; k < count; k++) {
       const idx = (this.tickCounter * 3 + k * 7) % this.products.length;

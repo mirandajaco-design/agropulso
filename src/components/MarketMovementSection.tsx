@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Activity, ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import type { AgriculturalProduct, MarketSector } from '../types/market.ts';
-import { formatCurrency, formatPct, formatTimeAgo } from '../utils/formatters.ts';
+import { formatCurrency, formatPct, formatTend, formatTimeAgo } from '../utils/formatters.ts';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
 import {
   MinimizeWindowButton,
@@ -87,15 +87,15 @@ export function MarketMovementSection({
               {isConsumer
                 ? 'Variaciones de hoy · Tiendas y supermercados de Colombia'
                 : isTendero
-                  ? 'Movimientos 24h · Costo de reposición y precio al público'
+                  ? 'Movimientos de la semana · Costo de reposición y precio al público'
                   : 'Dinámica intradía · Centrales mayoristas de Colombia'}
             </div>
             <h2 className="text-base font-semibold text-slate-900 mt-0.5">
               {isConsumer
                 ? 'Alimentos que subieron o bajaron hoy'
                 : isTendero
-                  ? 'Cambios recientes para tu inventario (24h)'
-                  : 'Movimiento del mercado (24h y pulsos en vivo)'}
+                  ? 'Cambios de la semana para tu inventario'
+                  : 'Movimiento frente a la semana anterior (SIPSA)'}
             </h2>
           </div>
           <div className="lg:hidden shrink-0">
@@ -141,7 +141,7 @@ export function MarketMovementSection({
                       : 'text-slate-700'
                 }`}
               >
-                {formatPct(summary.avgChange)}
+                {formatTend(summary.avgChange)}
               </span>
             </div>
           )}
@@ -192,7 +192,7 @@ export function MarketMovementSection({
                     </div>
                     <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-emerald-700 tabular-nums shrink-0">
                       <ArrowDownRight className="w-3.5 h-3.5" />
-                      {formatPct(p.change24hRetail)}
+                      {formatTend(p.change24hRetail)}
                     </span>
                   </button>
                 </li>
@@ -205,7 +205,7 @@ export function MarketMovementSection({
         <div className="min-w-0 border border-slate-200 rounded-lg overflow-hidden">
           <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-900">
-              {isConsumer ? 'Subieron de precio hoy' : 'Mayores alzas (24h)'}
+              {isConsumer ? 'Suben esta semana' : 'Suben esta semana'}
             </span>
             <span className="text-xs text-rose-700 font-medium">
               {isConsumer ? 'Menor oferta' : 'Presión alcista'}
@@ -233,9 +233,7 @@ export function MarketMovementSection({
                   </div>
                   <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-rose-700 tabular-nums shrink-0">
                     <ArrowUpRight className="w-3.5 h-3.5" />
-                    {formatPct(
-                      isConsumer ? p.change24hRetail : p.change24hWholesale
-                    )}
+                    {formatTend(isConsumer ? p.change24hRetail : p.change24hWholesale)}
                   </span>
                 </button>
               </li>
@@ -248,7 +246,7 @@ export function MarketMovementSection({
           <div className="min-w-0 border border-slate-200 rounded-lg overflow-hidden">
             <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-900">
-                Mayores bajas (24h)
+                Bajan esta semana
               </span>
               <span className="text-xs text-emerald-700 font-medium">
                 {isTendero ? 'Oportunidad para surtir' : 'Mayor oferta'}
@@ -274,7 +272,7 @@ export function MarketMovementSection({
                     </div>
                     <span className="inline-flex items-center gap-0.5 font-mono font-semibold text-emerald-700 tabular-nums shrink-0">
                       <ArrowDownRight className="w-3.5 h-3.5" />
-                      {formatPct(p.change24hWholesale)}
+                      {formatTend(p.change24hWholesale)}
                     </span>
                   </button>
                 </li>
@@ -290,7 +288,7 @@ export function MarketMovementSection({
               <span className="text-xs font-semibold text-slate-900">
                 {isTendero
                   ? 'Últimos ajustes de central'
-                  : 'Últimos movimientos en vivo'}
+                  : 'Últimos movimientos'}
               </span>
               {!isTendero && (
                 <span className="text-xs text-slate-500 font-mono">
@@ -300,7 +298,7 @@ export function MarketMovementSection({
             </div>
             {recentMovements.length === 0 ? (
               <div className="p-6 text-center text-xs text-slate-500">
-                Esperando siguientes actualizaciones de cotización en vivo...
+                Los precios se actualizan cada semana con el boletín del SIPSA-DANE.
               </div>
             ) : (
               <ul className="divide-y divide-slate-100 text-xs max-h-[210px] overflow-y-auto">

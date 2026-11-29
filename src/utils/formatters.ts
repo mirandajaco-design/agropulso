@@ -122,3 +122,15 @@ export const MONTH_STAGE_META: Record<
     textClass: 'text-slate-500',
   },
 };
+
+/** Tendencia semanal SIPSA codificada como -3..3 (signos del anexo: +, ++, +++, -, --, ---, =). */
+export function formatTend(value: number): string {
+  const v = Math.round(value);
+  if (v >= 3) return '▲ Sube mucho';
+  if (v === 2) return '▲ Sube';
+  if (v === 1) return '▲ Sube poco';
+  if (v <= -3) return '▼ Baja mucho';
+  if (v === -2) return '▼ Baja';
+  if (v === -1) return '▼ Baja poco';
+  return '= Estable';
+}

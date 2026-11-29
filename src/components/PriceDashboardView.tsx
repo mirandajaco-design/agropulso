@@ -22,6 +22,7 @@ import {
   computeIndividualPrice,
   formatCurrency,
   formatPct,
+  formatTend,
   formatSpreadPct,
   formatTimeAgo,
   pricePerPound,
@@ -232,10 +233,10 @@ export function PriceDashboardView({
       products.reduce((acc, p) => acc + p.retailPrice, 0) /
       Math.max(1, products.length);
     const biggestDrop = [...products].sort(
-      (a, b) => a.change30dWholesale - b.change30dWholesale
+      (a, b) => a.change24hWholesale - b.change24hWholesale
     )[0];
     const biggestRetailDrop = [...products].sort(
-      (a, b) => a.change30dRetail - b.change30dRetail
+      (a, b) => a.change24hRetail - b.change24hRetail
     )[0];
 
     return {
@@ -348,7 +349,7 @@ export function PriceDashboardView({
               </span>
             </div>
             <div className="text-xs sm:text-xs text-slate-500 mt-1 line-clamp-1">
-              {isTendero ? 'Compra en plaza vs venta' : 'Central vs punto final'}
+              {isTendero ? 'Compra en plaza vs venta (estimado)' : 'Central vs punto final (estimado)'}
             </div>
           </div>
         )}
@@ -356,10 +357,10 @@ export function PriceDashboardView({
         <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4">
           <div className="text-xs sm:text-xs text-slate-500 truncate">
             {isConsumer
-              ? 'Mayor ahorro del mes'
+              ? 'Baja esta semana'
               : isTendero
-                ? 'Oportunidad de surtido (30d)'
-                : 'Mayor baja (30d)'}
+                ? 'Oportunidad de surtido (semana)'
+                : 'Mayor baja (semana)'}
           </div>
           <div className="mt-1 sm:mt-1.5 flex items-baseline justify-between gap-1.5">
             <span className="font-display text-sm sm:text-lg font-semibold text-slate-900 truncate">
@@ -370,10 +371,10 @@ export function PriceDashboardView({
             <span className="font-mono text-xs sm:text-sm font-semibold text-emerald-700 tabular-nums shrink-0">
               {isConsumer
                 ? kpis.biggestRetailDrop
-                  ? formatPct(kpis.biggestRetailDrop.change30dRetail)
+                  ? formatTend(kpis.biggestRetailDrop.change24hRetail)
                   : '0%'
                 : kpis.biggestDrop
-                  ? formatPct(kpis.biggestDrop.change30dWholesale)
+                  ? formatTend(kpis.biggestDrop.change24hWholesale)
                   : '0%'}
             </span>
           </div>
@@ -705,7 +706,7 @@ export function PriceDashboardView({
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <span className="text-sm font-semibold text-slate-900 truncate">
-                                {p.name}
+                                {p.name}{!p.verified && <span className="ap-sindato">sin dato oficial</span>}
                               </span>
                               {isPrimary && (
                                 <span className={`font-mono text-xs font-semibold ${theme.textClass} shrink-0`}>
@@ -745,7 +746,7 @@ export function PriceDashboardView({
                             ) : isDown ? (
                               <ArrowDownRight className="w-3.5 h-3.5" />
                             ) : null}
-                            {formatPct(activeChange)}
+                            {formatTend(activeChange)}
                           </span>
                           {!isConsumer && (
                             <div className="text-xs font-mono text-slate-500 tabular-nums">
@@ -1035,7 +1036,7 @@ export function PriceDashboardView({
                         onClick={() => handleSort('change')}
                         className="hover:text-slate-900 cursor-pointer whitespace-nowrap"
                       >
-                        {isConsumer ? 'Cambio hoy' : 'Var. 24h'}
+                        {isConsumer ? 'Tendencia' : 'Tendencia'}
                       </button>
                     </th>
                     {isMayorista && (
@@ -1120,7 +1121,7 @@ export function PriceDashboardView({
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
                                 <span className="font-medium text-slate-900 truncate">
-                                  {p.name}
+                                  {p.name}{!p.verified && <span className="ap-sindato">sin dato oficial</span>}
                                 </span>
                                 {isPrimary && (
                                   <span className={`font-mono text-xs font-semibold ${theme.textClass} shrink-0`}>
@@ -1232,7 +1233,7 @@ export function PriceDashboardView({
                             ) : isDown ? (
                               <ArrowDownRight className="w-3.5 h-3.5" />
                             ) : null}
-                            {formatPct(activeChange)}
+                            {formatTend(activeChange)}
                           </span>
                         </td>
 
@@ -1241,7 +1242,7 @@ export function PriceDashboardView({
                             <div className="flex justify-center">
                               <PriceSparkline
                                 points={p.dailyHistory}
-                                positiveTrend={p.change30dWholesale > 0}
+                                positiveTrend={p.change24hWholesale > 0}
                               />
                             </div>
                           </td>
@@ -1778,7 +1779,7 @@ export function PriceDashboardView({
                       .filter((p) => p.id !== selectedProduct.id)
                       .map((p) => (
                         <option key={p.id} value={p.id}>
-                          {p.name}
+                          {p.name}{!p.verified && <span className="ap-sindato">sin dato oficial</span>}
                         </option>
                       ))}
                   </select>

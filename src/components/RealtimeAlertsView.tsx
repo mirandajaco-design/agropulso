@@ -157,7 +157,7 @@ export function RealtimeAlertsView({
                 ? 'Alertas de precio para tu hogar'
                 : isTendero
                   ? 'Alertas de surtido y precio al público'
-                  : 'Alertas de cambios de precio en tiempo real'}
+                  : 'Alertas de cambios de precio'}
             </h2>
             <span
               className={`inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-semibold rounded border ${theme.badgeClass}`}
@@ -209,7 +209,7 @@ export function RealtimeAlertsView({
           <div className={`px-5 py-3.5 ${feedMin ? '' : 'border-b border-slate-200'} flex items-center justify-between gap-2`}>
             <h3 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-2">
               <Bell className={`w-4 h-4 ${theme.textClass}`} />
-              {isConsumer ? 'Avisos recientes de precios' : 'Historial de eventos en tiempo real'}
+              {isConsumer ? 'Avisos recientes de precios' : 'Historial de alertas'}
             </h3>
             <div className="flex items-center gap-2.5 shrink-0">
               <span className="font-mono text-xs text-slate-500 tabular-nums">
@@ -227,7 +227,7 @@ export function RealtimeAlertsView({
             <div className="p-10 text-center text-xs text-slate-500">
               {isConsumer
                 ? 'Aún no hay avisos recientes para comprador final. Crea una alerta a la derecha para recibir notificación cuando baje un alimento.'
-                : 'No hay alertas registradas todavía. Crea una regla o simula un movimiento de mercado para ver el flujo en tiempo real.'}
+                : 'No hay alertas registradas todavía. Crea una regla: te avisaremos cuando el boletín semanal del SIPSA la active.'}
             </div>
           ) : (
             <ul className="divide-y divide-slate-100 max-h-[520px] overflow-y-auto">
@@ -499,7 +499,7 @@ export function RealtimeAlertsView({
                   ? 'Guardando...'
                   : isConsumer
                     ? 'Activar aviso de precio'
-                    : 'Activar regla en tiempo real'}
+                    : 'Activar regla'}
               </button>
             </form>
             )}

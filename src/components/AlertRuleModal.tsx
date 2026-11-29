@@ -112,7 +112,7 @@ export function AlertRuleModal({
             <BellPlus className={`w-4 h-4 ${theme.textClass}`} />
             {isConsumer
               ? 'Nuevo aviso de precio para el hogar'
-              : 'Nueva alerta de precio en tiempo real'}
+              : 'Nueva alerta de precio'}
           </h3>
           <button
             type="button"

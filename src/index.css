@@ -717,3 +717,18 @@ input {
 
 
 .ap-scroll { scrollbar-width: thin; scrollbar-color: #D3C4A8 transparent; }
+
+/* ---------- Fuente oficial y países ---------- */
+.ap-fuente{display:flex;gap:.9rem;align-items:flex-start;background:#F7F2E6;border-left:4px solid #3E8E4E;padding:.8rem 1rem;border-radius:4px;font-size:13px;line-height:1.5;color:#2b2b2b}
+.ap-fuente p{margin:0}
+.ap-fuente a{color:#B5432A;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.ap-paises{display:flex;flex-wrap:wrap;gap:.4rem}
+.ap-pais{display:flex;flex-direction:column;align-items:flex-start;padding:.45rem .8rem;border:1.5px solid #1E1E1E;border-radius:3px;background:#FBF9F4;cursor:pointer;transition:background 150ms,transform 150ms;line-height:1.15}
+.ap-pais span{font-weight:600;font-size:13px}
+.ap-pais small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.ap-pais:hover{background:#F2E3BF}
+.ap-pais.is-on{background:#1E1E1E;color:#FBF9F4}
+.ap-pais.is-on small{color:#F2A71B;opacity:1}
+.ap-pais-pendiente{background:#FBF9F4;border:1.5px dashed #8a8170;border-radius:6px;padding:1.4rem 1.5rem}
+.ap-sindato{display:inline-block;margin-left:.45rem;vertical-align:middle;font-family:ui-sans-serif,system-ui;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 5px;border:1px solid #B5432A;color:#B5432A;border-radius:2px;white-space:nowrap}
+.ap-sindato.is-ok{border-color:#3E8E4E;color:#2f6e3c}
