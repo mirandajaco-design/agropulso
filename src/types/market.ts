@@ -5,7 +5,8 @@ export type ProductCategory =
   | 'Tubérculos y Raíces'
   | 'Huevos y Lácteos'
   | 'Carnes y Pollo'
-  | 'Pescados';
+  | 'Pescados'
+  | 'Procesados';
 
 export type SeasonStatus =
   | 'en_cosecha'
@@ -123,6 +124,7 @@ export interface AgriculturalProduct {
   source?: string | null;
   sipsaName?: string | null;
   realHistory?: boolean;
+  fichaBasica?: boolean;
   historyCity?: string | null;
 }
 

@@ -180,7 +180,11 @@ export function ProductDetailDrawer({
     product.individualUnit
   );
 
-  const nutritionBlock = (
+  const nutritionBlock = product.fichaBasica ? (
+    <div className="border-t border-slate-200 pt-5 text-sm text-slate-600">
+      Este producto viene del catálogo del SIPSA y aún no tiene ficha nutricional ni de cultivo. El precio mayorista es oficial; el precio al consumidor es una estimación.
+    </div>
+  ) : (
     <div className="border-t border-slate-200 pt-5 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-slate-900 inline-flex items-center gap-1.5">

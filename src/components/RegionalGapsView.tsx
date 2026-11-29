@@ -48,6 +48,7 @@ const CATEGORIES: Array<'Todas' | ProductCategory> = [
   'Huevos y Lácteos',
   'Carnes y Pollo',
   'Pescados',
+  'Procesados',
 ];
 
 /**

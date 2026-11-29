@@ -16,6 +16,48 @@ import {
 } from './extraProducts.ts';
 import SIPSA from '../src/data/sipsa.json';
 import SIPSA_MENSUAL from '../src/data/sipsa-mensual.json';
+import SIPSA_EXTRA from '../src/data/sipsa-extra.json';
+
+const SIN_FICHA = 'Ficha técnica en preparación.';
+/** Productos del anexo SIPSA sin ficha propia: precio oficial, sin datos de cultivo. */
+const EXTRA_DEFS: RawProductDef[] = (SIPSA_EXTRA as { id: string; name: string; category: string; base: number; mercados: number }[]).map((e, i) => ({
+  id: e.id,
+  name: e.name,
+  variety: `SIPSA · ${e.mercados} ${e.mercados === 1 ? 'mercado' : 'mercados'}`,
+  category: e.category as RawProductDef['category'],
+  imageUrl: '',
+  accentHex: '#6B7280',
+  wholesalePrice: e.base,
+  retailPrice: Math.round((e.base * 1.45) / 10) * 10,
+  wholesaleMinUnit: 'kg',
+  wholesalePackKg: 1,
+  retailUnit: 'kg',
+  change24hWholesale: 0,
+  change24hRetail: 0,
+  change30dWholesale: 0,
+  change30dRetail: 0,
+  historicalAvgWholesale: e.base,
+  historicalAvgRetail: Math.round((e.base * 1.45) / 10) * 10,
+  seasonStatus: 'todo_el_ano',
+  seasonWindow: 'Sin calendario de cosecha',
+  upcomingEstimate: null,
+  supplyVolumeIndex: 50,
+  monthlyCalendar: Array(12).fill('cosecha'),
+  characteristics: {
+    botanicalName: '',
+    originRegions: [],
+    caliber: SIN_FICHA,
+    qualityMetrics: [],
+    storageTemp: '—',
+    humidity: '—',
+    shelfLife: '—',
+    flavorProfile: SIN_FICHA,
+    buyerTipWholesale: 'Precio mayorista oficial del SIPSA-DANE para la semana del 21 al 27 de noviembre de 2026.',
+    buyerTipRetail: 'El precio al consumidor es una estimación de AgroPulso.',
+  },
+  seed: 100 + i,
+}));
+const EXTRA_IDS = new Set(EXTRA_DEFS.map((d) => d.id));
 
 type SipsaHub = { market: string; min: number; max: number; med: number; tend: string; sipsaName: string };
 const SIPSA_PRODUCTS = (SIPSA as { productos: Record<string, Record<string, SipsaHub>> }).productos;
@@ -4005,6 +4047,7 @@ function createInitialProducts(): AgriculturalProduct[] {
       seed: 45,
     },
     ...EXTRA_RAW_PRODUCT_DEFS,
+    ...EXTRA_DEFS,
   ];
 
   return rawDefs.map((rawDef) => {
@@ -4119,11 +4162,12 @@ function createInitialProducts(): AgriculturalProduct[] {
           sipsaTend: h.tend,
         };
       }),
-      verified: Boolean(sip) || Boolean(soloMensual),
-      source: sip ? 'DANE – SIPSA' : soloMensual ? 'DANE – SIPSA mensual (oct 2026)' : null,
+      verified: Boolean(sip) || Boolean(soloMensual) || EXTRA_IDS.has(def.id),
+      fichaBasica: EXTRA_IDS.has(def.id),
+      source: sip || EXTRA_IDS.has(def.id) ? 'DANE – SIPSA' : soloMensual ? 'DANE – SIPSA mensual (oct 2026)' : null,
       realHistory: Boolean(serie),
       historyCity: serie?.ciudad ?? null,
-      sipsaName: sip ? (sip.bogota ?? Object.values(sip)[0]).sipsaName : soloMensual ? MENSUAL[def.id].nombre : null,
+      sipsaName: EXTRA_IDS.has(def.id) ? def.name : sip ? (sip.bogota ?? Object.values(sip)[0]).sipsaName : soloMensual ? MENSUAL[def.id].nombre : null,
       change24hWholesale: def.change24hWholesale,
       change24hRetail: def.change24hRetail,
       change30dWholesale: def.change30dWholesale,
@@ -4146,7 +4190,7 @@ function createInitialProducts(): AgriculturalProduct[] {
         def.retailPrice / def.wholesalePrice,
         def.seed
       ),
-      lastUpdated: sip ? SIPSA_DATE_ISO : soloMensual ? '2026-10-31T12:00:00-05:00' : initialUpdatedIso,
+      lastUpdated: sip || EXTRA_IDS.has(def.id) ? SIPSA_DATE_ISO : soloMensual ? '2026-10-31T12:00:00-05:00' : initialUpdatedIso,
     };
   });
 }
