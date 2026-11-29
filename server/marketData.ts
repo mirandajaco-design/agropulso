@@ -19,6 +19,8 @@ import SIPSA from '../src/data/sipsa.json';
 import SIPSA_MENSUAL from '../src/data/sipsa-mensual.json';
 import SIPSA_EXTRA from '../src/data/sipsa-extra.json';
 import TCAC from '../src/data/tcac.json';
+import ORIGEN from '../src/data/origen.json';
+const ORIGEN_ROWS = ORIGEN as unknown as Record<string, { ali: string; top: [string, number][]; t: number }>;
 
 type TcacRow = { codigo: number; nombre: string; kcal?: number; prot?: number; carb?: number; fibra?: number; grasa?: number; potasio?: number; calcio?: number; hierro?: number; vitC?: number; vitA?: number; magnesio?: number; zinc?: number; folatos?: number };
 const TCAC_ROWS = TCAC as Record<string, TcacRow>;
@@ -1397,7 +1399,10 @@ function aplicarFichaOficial(p: AgriculturalProduct): AgriculturalProduct {
     characteristics: {
       ...p.characteristics,
       botanicalName: '',
-      originRegions: [],
+      originRegions: ORIGEN_ROWS[p.id] ? ORIGEN_ROWS[p.id].top.map(([d, pct]) => `${d} ${pct} %`) : [],
+      origenNota: ORIGEN_ROWS[p.id]
+        ? `DANE – SIPSA abastecimiento, ene–sep 2026 · «${ORIGEN_ROWS[p.id].ali}» · ${ORIGEN_ROWS[p.id].t.toLocaleString('es-CO')} t`
+        : undefined,
       caliber: SIN_DATO,
       qualityMetrics: [],
       storageTemp: SIN_DATO,
