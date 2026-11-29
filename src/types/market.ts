@@ -82,10 +82,12 @@ export interface NutritionalInfo {
   caloriesKcal: number;
   proteinG: number;
   carbsG: number;
-  fiberG: number;
+  fiberG: number | null;
   fatG: number;
   highlightNutrients: HighlightNutrient[];
   nutritionalSummary: string;
+  sinDato?: boolean;
+  fuente?: string;
 }
 
 export interface AgriculturalProduct {

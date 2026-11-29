@@ -180,9 +180,13 @@ export function ProductDetailDrawer({
     product.individualUnit
   );
 
-  const nutritionBlock = product.fichaBasica ? (
-    <div className="border-t border-slate-200 pt-5 text-sm text-slate-600">
-      Este producto viene del catálogo del SIPSA y aún no tiene ficha nutricional ni de cultivo. El precio mayorista es oficial; el precio al consumidor es una estimación.
+  const nutritionBlock = product.nutrition.sinDato ? (
+    <div className="ap-sin-dato-bloque">
+      <strong>Sin dato nutricional</strong>
+      <span>
+        Este producto no aparece en la Tabla de Composición de Alimentos Colombianos 2015 del ICBF, o solo aparece
+        cocido o procesado. Preferimos no mostrar valores de otro alimento.
+      </span>
     </div>
   ) : (
     <div className="border-t border-slate-200 pt-5 space-y-3.5">
@@ -221,7 +225,7 @@ export function ProductDetailDrawer({
         <div className="border border-slate-200 rounded-lg p-2.5 text-center">
           <div className="text-xs text-slate-500">Fibra</div>
           <div className="font-mono text-sm font-semibold text-slate-900 tabular-nums mt-0.5">
-            {product.nutrition.fiberG.toFixed(1)} g
+            {product.nutrition.fiberG == null ? 'sin dato' : `${product.nutrition.fiberG.toFixed(1)} g`}
           </div>
           <div className="text-xs text-slate-400">dietaria</div>
         </div>

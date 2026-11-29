@@ -805,10 +805,10 @@ export function PriceDashboardView({
                               Nutrición (100 g)
                             </div>
                             <div className="font-mono font-semibold text-slate-800 tabular-nums truncate">
-                              {p.nutrition.caloriesKcal} kcal
+                              {p.nutrition.sinDato ? 'Sin dato' : `${p.nutrition.caloriesKcal} kcal`}
                             </div>
                             <div className="font-mono text-xs text-slate-500 tabular-nums truncate">
-                              {p.nutrition.proteinG.toFixed(1)} g prot
+                              {p.nutrition.sinDato ? 'TCAC-ICBF' : `${p.nutrition.proteinG.toFixed(1)} g prot`}
                             </div>
                           </div>
                         </div>
@@ -1186,9 +1186,9 @@ export function PriceDashboardView({
 
                         {isConsumer ? (
                           <td className="py-3 px-2 text-right font-mono text-slate-700 tabular-nums whitespace-nowrap">
-                            <div>{p.nutrition.caloriesKcal} kcal</div>
+                            <div>{p.nutrition.sinDato ? 'Sin dato' : `${p.nutrition.caloriesKcal} kcal`}</div>
                             <div className="text-xs text-slate-400">
-                              {p.nutrition.proteinG.toFixed(1)} g prot
+                              {p.nutrition.sinDato ? 'TCAC-ICBF' : `${p.nutrition.proteinG.toFixed(1)} g prot`}
                             </div>
                           </td>
                         ) : (
@@ -1707,10 +1707,9 @@ export function PriceDashboardView({
                       Nutrición ({selectedProduct.nutrition.servingBasis})
                     </div>
                     <div className="mt-0.5 font-mono text-slate-800 tabular-nums">
-                      {selectedProduct.nutrition.caloriesKcal} kcal ·{' '}
-                      {selectedProduct.nutrition.proteinG}g prot ·{' '}
-                      {selectedProduct.nutrition.carbsG}g carb ·{' '}
-                      {selectedProduct.nutrition.fatG}g grasa
+                      {selectedProduct.nutrition.sinDato
+                        ? 'Sin dato en la TCAC 2015 (ICBF)'
+                        : `${selectedProduct.nutrition.caloriesKcal} kcal · ${selectedProduct.nutrition.proteinG}g prot · ${selectedProduct.nutrition.carbsG}g carb · ${selectedProduct.nutrition.fatG}g grasa`}
                     </div>
                   </div>
                 </div>
