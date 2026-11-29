@@ -165,3 +165,11 @@ export function lineaSipsaDiario(d: { fecha: string; ciudades: { ciudad: string;
   const v = bog.var === null ? '' : bog.var === 0 ? ' (= día anterior)' : ` (${bog.var > 0 ? '▲ +' : '▼ '}${bog.var.toLocaleString('es-CO')} %)`;
   return `SIPSA diario 27 nov: $${bog.precio.toLocaleString('es-CO')}/kg${v}`;
 }
+
+export function lineaTiendas(t: { tienda: string; precio: number; porKg: number | null; unidades: number | null; empaque: string }[] | null | undefined): string | null {
+  if (!t || !t.length) return null;
+  const f = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
+  return t
+    .map((x) => (x.porKg ? `${x.tienda} ${f(x.porKg)}/kg` : `${x.tienda} ${f(x.precio)} ${x.unidades && x.unidades > 1 ? x.empaque : 'c/u'}`))
+    .join(' · ');
+}

@@ -38,10 +38,12 @@ export default function TiendasComparador({
   productId,
   referenciaConsumidor,
   mayoristaHoy,
+  publicados = [],
 }: {
   productId: string;
   referenciaConsumidor: number;
   mayoristaHoy: number | null;
+  publicados?: { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha: string; url: string; promo?: boolean }[];
 }) {
   const [todo, setTodo] = useState<Record<string, Registro[]>>({});
   const [tienda, setTienda] = useState('D1');
@@ -52,10 +54,14 @@ export default function TiendasComparador({
   const [cerca, setCerca] = useState(false);
 
   useEffect(() => setTodo(leer()), []);
-  const lista = useMemo(
-    () => (todo[productId] || []).map((r) => ({ ...r, kg: porKg(r) })).sort((a, b) => a.kg - b.kg),
-    [todo, productId]
-  );
+  const lista = useMemo(() => {
+    const propios = (todo[productId] || []).map((r) => ({ ...r, kg: porKg(r), web: null as null | { nombre: string; url: string } }));
+    const web = publicados
+      .filter((t) => t.porKg && !propios.some((r) => r.tienda === t.tienda))
+      .map((t) => ({ tienda: t.tienda, precio: t.precio, cantidad: 1, unidad: 'kg' as Unidad, cerca: false, fecha: t.fecha, kg: t.porKg as number, web: { nombre: t.nombre + (t.promo ? ' (precio con descuento)' : ''), url: t.url } }));
+    return [...propios, ...web].sort((a, b) => a.kg - b.kg);
+  }, [todo, productId, publicados]);
+  const porUnidad = publicados.filter((t) => !t.porKg);
   const mejor = lista[0];
   const mejorCerca = lista.find((r) => r.cerca);
 
@@ -81,8 +87,8 @@ export default function TiendasComparador({
       <div>
         <div className="font-medium text-slate-800 text-sm">¿Dónde te sale mejor?</div>
         <p className="text-slate-500 mt-0.5">
-          Anota el precio que viste en cada tienda. AgroPulso no consulta los supermercados automáticamente: estos precios son los
-          que tú registras y se guardan solo en este dispositivo.
+          Anota el precio que viste en cada tienda; se guarda solo en este dispositivo. Donde el supermercado publica precios en
+          su web (por ahora D1 y Éxito), AgroPulso los muestra con la fecha de consulta: pueden cambiar en tienda, según la ciudad o cuando termine una promoción.
         </p>
       </div>
 
@@ -125,6 +131,11 @@ export default function TiendasComparador({
         </button>
       </div>
 
+      {porUnidad.length > 0 && (
+        <p className="text-slate-600">
+          {porUnidad.map((t) => `${t.tienda} lo vende por ${t.empaque}: $${t.precio.toLocaleString('es-CO')} (${t.nombre}, web ${t.fecha})`).join(' · ')}. No se pasa a $/kg porque no informa el peso.
+        </p>
+      )}
       {lista.length > 0 && (
         <>
           <div className="grid sm:grid-cols-2 gap-2">
@@ -161,16 +172,24 @@ export default function TiendasComparador({
                     <td className="font-sans py-1">
                       {r.tienda}
                       {r.cerca && <span className="ml-1 text-sky-700">· cerca</span>}
-                      <span className="block text-[10px] text-slate-400">{r.fecha}</span>
+                      <span className="block text-[10px] text-slate-400">
+                        {r.web ? (
+                          <a href={r.web.url} target="_blank" rel="noreferrer" className="underline">
+                            Precio publicado en su web · {r.web.nombre} · {r.fecha}
+                          </a>
+                        ) : (
+                          `Registrado por ti · ${r.fecha}`
+                        )}
+                      </span>
                     </td>
                     <td className="text-right">{fmt(r.kg)}</td>
                     <td className={`text-right ${dif !== null && dif > 0 ? 'text-rose-700' : 'text-emerald-700'}`}>
                       {dif === null ? '—' : `${dif > 0 ? '+' : ''}${Math.round(dif)} %`}
                     </td>
                     <td className="text-right">
-                      <button onClick={() => quitar(r.tienda)} className="text-slate-400 hover:text-rose-700 font-sans" aria-label={`Quitar ${r.tienda}`}>
+                      {!r.web && <button onClick={() => quitar(r.tienda)} className="text-slate-400 hover:text-rose-700 font-sans" aria-label={`Quitar ${r.tienda}`}>
                         ✕
-                      </button>
+                      </button>}
                     </td>
                   </tr>
                 );
