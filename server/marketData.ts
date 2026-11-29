@@ -6,6 +6,7 @@ import type {
   IndividualUnitSpec,
   MarketAlertEvent,
   MonthStage,
+  SeasonStatus,
   NutritionalInfo,
   RegionalPriceEntry,
 } from '../src/types/market.ts';
@@ -222,6 +223,7 @@ function buildMonthlyHistory(
     cosecha: 0.94,
     siembra: 1.12,
     reposo: 1.24,
+    sindato: 1,
   };
 
   const currentStageFactor = stageMultiplier[monthlyCalendar[endMonth]];
@@ -1334,6 +1336,81 @@ function buildRegionalPrices(def: {
 }
 
 function createInitialProducts(): AgriculturalProduct[] {
+  return crearProductosBase().map(aplicarFichaOficial);
+}
+
+
+const SIN_DATO = 'Sin dato';
+const MESES_CORTO = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+/**
+ * Ficha solo con datos con fuente. El calendario sale de los precios mensuales del SIPSA
+ * (meses en que el precio suele estar por debajo o por encima de su promedio), no de un
+ * calendario agronómico. Lo que no tiene fuente queda como «Sin dato».
+ */
+function aplicarFichaOficial(p: AgriculturalProduct): AgriculturalProduct {
+  const porMes: number[][] = Array.from({ length: 12 }, () => []);
+  if (p.realHistory) for (const h of p.monthlyHistory) porMes[Number(h.date.slice(5, 7)) - 1].push(h.wholesale);
+  const medias = porMes.map((v) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : NaN));
+  const conDato = medias.filter((m) => !Number.isNaN(m));
+  let calendario: MonthStage[] = Array(12).fill('sindato');
+  let estado: SeasonStatus = 'todo_el_ano';
+  let ventana = 'Sin dato de temporada en el SIPSA';
+  let sinCalendario = true;
+  if (conDato.length >= 10) {
+    sinCalendario = false;
+    const prom = conDato.reduce((a, b) => a + b, 0) / conDato.length;
+    const amplitud = (Math.max(...conDato) - Math.min(...conDato)) / prom;
+    if (amplitud < 0.12) {
+      calendario = medias.map((m) => (Number.isNaN(m) ? 'sindato' : 'cosecha'));
+      ventana = 'Precio estable durante el año (variación menor al 12 %)';
+    } else {
+      const orden = medias
+        .map((m, i) => [m, i] as const)
+        .filter(([m]) => !Number.isNaN(m))
+        .sort((a, b) => a[0] - b[0])
+        .map(([, i]) => i);
+      const q = orden.length / 4;
+      orden.forEach((mes, rank) => {
+        calendario[mes] = rank < q ? 'pico' : rank < 2 * q ? 'cosecha' : rank < 3 * q ? 'siembra' : 'reposo';
+      });
+      const baratos = orden.slice(0, 3).sort((a, b) => a - b).map((i) => MESES_CORTO[i]);
+      ventana = `Más barato en ${baratos.join(', ')} (promedio SIPSA)`;
+      const ahora = calendario[10];
+      const siguiente = calendario[11];
+      estado =
+        ahora === 'pico' || ahora === 'cosecha'
+          ? 'en_cosecha'
+          : siguiente === 'pico' || siguiente === 'cosecha'
+            ? 'proxima_cosecha'
+            : 'temporada_baja';
+    }
+  }
+  return {
+    ...p,
+    monthlyCalendar: calendario,
+    seasonStatus: estado,
+    seasonWindow: ventana,
+    upcomingEstimate: null,
+    supplyVolumeIndex: -1,
+    sinCalendario,
+    individualUnit: null,
+    characteristics: {
+      ...p.characteristics,
+      botanicalName: '',
+      originRegions: [],
+      caliber: SIN_DATO,
+      qualityMetrics: [],
+      storageTemp: SIN_DATO,
+      humidity: SIN_DATO,
+      shelfLife: SIN_DATO,
+      flavorProfile: SIN_DATO,
+      buyerTipWholesale: '',
+      buyerTipRetail: '',
+    },
+  };
+}
+
+function crearProductosBase(): AgriculturalProduct[] {
   const nowIso = new Date().toISOString();
 
   const rawDefs: RawProductDef[] = [

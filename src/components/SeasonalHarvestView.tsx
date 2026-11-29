@@ -39,11 +39,11 @@ interface SeasonalHarvestViewProps {
 type SeasonTab = 'all' | SeasonStatus;
 
 const TABS: Array<{ value: SeasonTab; label: string }> = [
-  { value: 'all', label: 'Todos los ciclos' },
-  { value: 'en_cosecha', label: 'En cosecha ahora' },
-  { value: 'proxima_cosecha', label: 'Lo que viene (Próximos)' },
-  { value: 'temporada_baja', label: 'Temporada baja' },
-  { value: 'todo_el_ano', label: 'Todo el año' },
+  { value: 'all', label: 'Todos' },
+  { value: 'en_cosecha', label: 'Precio bajo ahora' },
+  { value: 'proxima_cosecha', label: 'Baja pronto' },
+  { value: 'temporada_baja', label: 'Precio alto ahora' },
+  { value: 'todo_el_ano', label: 'Estable o sin dato' },
 ];
 
 export function SeasonalHarvestView({
@@ -356,25 +356,25 @@ export function SeasonalHarvestView({
               <span className="w-4 h-4 rounded-sm bg-emerald-600 text-white font-mono text-xs font-semibold inline-flex items-center justify-center">
                 P
               </span>
-              {isConsumer ? 'Pico (mejor época)' : 'Pico de cosecha'}
+              {'Precio más bajo'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-emerald-200 text-emerald-900 font-mono text-xs font-semibold inline-flex items-center justify-center">
                 C
               </span>
-              {isConsumer ? 'Cosecha (disponible)' : 'Cosecha activa'}
+              {'Precio bajo'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-amber-100 text-amber-900 border border-amber-300 font-mono text-xs font-semibold inline-flex items-center justify-center">
                 S
               </span>
-              {isConsumer ? 'Siembra (próximo a salir)' : 'Siembra / Desarrollo'}
+              {'Precio alto'}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-4 h-4 rounded-sm bg-slate-100 text-slate-500 border border-slate-200 font-mono text-xs font-semibold inline-flex items-center justify-center">
                 ·
               </span>
-              {isConsumer ? 'Menor oferta' : 'Reposo'}
+              {'Precio más alto'}
             </span>
             <MinimizeWindowButton
               minimized={matrixMin}

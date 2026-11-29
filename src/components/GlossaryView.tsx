@@ -241,7 +241,7 @@ const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'Calidad y Cosecha',
     shortRef: 'Ciclo productivo anual',
     definition:
-      'Clasificación mensual del calendario agrícola: «Pico» (o Mejor época) señala máxima abundancia y precios competitivos; «Cosecha activa» indica oferta normal; «Próximo a salir» anticipa nuevos cortes; y «Reposo» refleja menor oferta.',
+      'Calendario de precios: se construye con los precios mensuales del SIPSA-DANE. «Precio más bajo» marca los meses en que el producto suele estar más barato frente a su promedio del año, y «Precio más alto» los más caros. No es un calendario agronómico de siembra y cosecha',
     practicalExample:
       'Comprar frutas y verduras en meses de pico permite encontrar mejor sabor, frescura y precios más bajos.',
     sectors: ['mayorista', 'tendero', 'consumidor'],
