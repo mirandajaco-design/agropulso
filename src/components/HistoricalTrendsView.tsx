@@ -27,7 +27,6 @@ interface HistoricalTrendsViewProps {
 }
 
 const TIMEFRAMES: Array<{ value: ChartTimeframe; label: string }> = [
-  { value: '1M', label: 'Últimos 30 días' },
   { value: '3M', label: '3 meses' },
   { value: '6M', label: '6 meses' },
   { value: '1A', label: '1 año' },

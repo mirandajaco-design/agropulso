@@ -4124,14 +4124,9 @@ function createInitialProducts(): AgriculturalProduct[] {
       accentHex: def.accentHex,
       wholesalePrice: def.wholesalePrice,
       retailPrice: def.retailPrice,
-      previousWholesalePrice:
-        prevWholesaleRaw !== def.wholesalePrice
-          ? prevWholesaleRaw
-          : roundCop(def.wholesalePrice * 0.985),
-      previousRetailPrice:
-        prevRetailRaw !== def.retailPrice
-          ? prevRetailRaw
-          : roundCop(def.retailPrice * 0.99),
+      // Sin dato de la semana anterior: no se inventa un precio previo.
+      previousWholesalePrice: def.wholesalePrice,
+      previousRetailPrice: def.retailPrice,
       wholesaleMinUnit: def.wholesaleMinUnit,
       wholesalePackKg: def.wholesalePackKg,
       retailUnit: def.retailUnit,
@@ -4146,9 +4141,8 @@ function createInitialProducts(): AgriculturalProduct[] {
         highlightNutrients: [],
         nutritionalSummary: 'Alimento fresco de la canasta colombiana.',
       },
-      regionalPrices: buildRegionalPrices(def).map((reg) => {
-        const h = sip?.[reg.regionId];
-        if (!h) return { ...reg, verified: false };
+      regionalPrices: buildRegionalPrices(def).filter((reg) => Boolean(sip?.[reg.regionId])).map((reg) => {
+        const h = sip![reg.regionId];
         const ratio = def.retailPrice / def.wholesalePrice;
         return {
           ...reg,

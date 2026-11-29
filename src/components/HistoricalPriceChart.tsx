@@ -20,7 +20,9 @@ export function getSeriesForTimeframe(
   product: AgriculturalProduct,
   timeframe: ChartTimeframe
 ): HistoricalPoint[] {
-  if (timeframe === '1M') return product.dailyHistory;
+  // Solo datos oficiales: sin serie mensual del SIPSA no se dibuja nada.
+  if (!product.realHistory) return [];
+  if (timeframe === '1M') return product.monthlyHistory.slice(-2);
   if (timeframe === '3M') return product.monthlyHistory.slice(-4);
   if (timeframe === '6M') return product.monthlyHistory.slice(-6);
   if (timeframe === '1A') return product.monthlyHistory.slice(-12);
@@ -175,6 +177,17 @@ export function HistoricalPriceChart({
     const idx = Math.round(ratio * Math.max(0, series.length - 1));
     setHoverIdx(Math.max(0, Math.min(series.length - 1, idx)));
   };
+
+  if (series.length === 0) {
+    return (
+      <div className="ap-sin-dato-bloque" style={{ minHeight: Math.min(height, 180) }}>
+        <strong>Sin historial oficial</strong>
+        <span>
+          {product.name} no aparece en los boletines mensuales del SIPSA-DANE. Solo mostramos su precio de esta semana.
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className="relative select-none">
