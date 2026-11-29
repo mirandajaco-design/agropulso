@@ -2014,6 +2014,8 @@ export default function App() {
                       ? `${selectedMarketListCount} productos en tu lista`
                       : pais === 'CL'
                         ? 'Chile · CLP · ODEPA'
+                        : pais === 'CO+'
+                          ? 'Catálogo completo SIPSA · COP'
                         : pais !== 'CO'
                           ? 'Fuente oficial en preparación'
                           : `${products.length} productos · COP por kilo`

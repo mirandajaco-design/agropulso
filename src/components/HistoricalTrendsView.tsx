@@ -31,7 +31,7 @@ const TIMEFRAMES: Array<{ value: ChartTimeframe; label: string }> = [
   { value: '3M', label: '3 meses' },
   { value: '6M', label: '6 meses' },
   { value: '1A', label: '1 año' },
-  { value: '3A', label: 'Histórico 3 años' },
+  { value: '3A', label: 'Todo el histórico' },
 ];
 
 export function HistoricalTrendsView({
@@ -292,6 +292,11 @@ export function HistoricalTrendsView({
           channelFilter={isConsumer ? 'retail' : 'all'}
           unitScale={unitScale}
         />
+        <p className="ap-nota-serie">
+          {product.realHistory
+            ? `Precio mayorista: serie mensual del DANE – SIPSA (${({ bogota: 'Bogotá', medellin: 'Medellín', cali: 'Cali', barranquilla: 'Barranquilla', bucaramanga: 'Bucaramanga', pereira: 'Pereira' } as Record<string, string>)[product.historyCity ?? 'bogota'] ?? 'Bogotá'}), enero 2025 – noviembre 2026. Noviembre 2025 no está publicado. Precio al consumidor y vista de 1 mes: estimación.`
+            : 'Este producto no tiene serie oficial en los boletines mensuales del SIPSA: la curva es una estimación ilustrativa.'}
+        </p>
 
         {/* Period statistics */}
         {isConsumer ? (
