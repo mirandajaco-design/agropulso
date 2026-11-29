@@ -1,6 +1,6 @@
 {
 "fecha": "29 nov 2026",
-"fuente": "d1.com.co, categoría Frutas y verduras (precio publicado en la web)",
+"fuente": "Precios publicados en d1.com.co y exito.com (Frutas y verduras), consultados el 29 nov 2026",
 "url": "https://www.d1.com.co/frutas-y-verduras",
 "productos": {
 "sipsa-arandano": [
@@ -10,7 +10,20 @@
 "empaque": "125 g",
 "precio": 6500,
 "porKg": 52000,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Arándanos 125 g",
+"empaque": "125 g",
+"precio": 8720,
+"porKg": 69760,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
 }
 ],
 "tomate-chonto": [
@@ -20,7 +33,20 @@
 "empaque": "1000 g",
 "precio": 4700,
 "porKg": 4700,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Tomate chonto Frescampo 1000 g",
+"empaque": "1000 g",
+"precio": 4180,
+"porKg": 4180,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": false
 }
 ],
 "limon-tahiti": [
@@ -30,7 +56,20 @@
 "empaque": "1000 g",
 "precio": 4400,
 "porKg": 4400,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Limón Tahití malla TAEQ 1000 g",
+"empaque": "1000 g",
+"precio": 3504,
+"porKg": 3500,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "cebolla-cabezona": [
@@ -40,7 +79,9 @@
 "empaque": "1000 g",
 "precio": 3700,
 "porKg": 3700,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
 }
 ],
 "platano-harton": [
@@ -50,7 +91,20 @@
 "empaque": "1000 g",
 "precio": 3650,
 "porKg": 3650,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Plátano Frescampo 1600 g",
+"empaque": "1600 g",
+"precio": 5760,
+"porKg": 3600,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": false
 }
 ],
 "zanahoria-chantenay": [
@@ -60,7 +114,20 @@
 "empaque": "1000 g",
 "precio": 2990,
 "porKg": 2990,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Zanahoria Frescampo 1000 g",
+"empaque": "1000 g",
+"precio": 1440,
+"porKg": 1440,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "sipsa-manzana-royal-gala-importada": [
@@ -70,7 +137,20 @@
 "empaque": "1000 g",
 "precio": 10500,
 "porKg": 10500,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Manzana Gala bandeja TAEQ 1000 g",
+"empaque": "1000 g",
+"precio": 10464,
+"porKg": 10460,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "sipsa-manzana-verde-importada": [
@@ -80,7 +160,20 @@
 "empaque": "850 g",
 "precio": 10100,
 "porKg": 11882,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Manzana verde bandeja TAEQ 1000 g",
+"empaque": "1000 g",
+"precio": 12000,
+"porKg": 12000,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "cilantro-fresco": [
@@ -90,7 +183,20 @@
 "empaque": "100 g",
 "precio": 2900,
 "porKg": 29000,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Cilantro 100 g",
+"empaque": "100 g",
+"precio": 2000,
+"porKg": 20000,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "espinaca-fresca": [
@@ -100,7 +206,20 @@
 "empaque": "200 g",
 "precio": 3800,
 "porKg": 19000,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Espinaca bolsa 300 g",
+"empaque": "300 g",
+"precio": 6784,
+"porKg": 22610,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "papa-criolla": [
@@ -110,7 +229,20 @@
 "empaque": "1000 g",
 "precio": 7900,
 "porKg": 7900,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Papa criolla a granel",
+"empaque": "por peso",
+"precio": 6080,
+"porKg": 6080,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "sipsa-cebolla-cabezona-roja": [
@@ -120,7 +252,9 @@
 "empaque": "1000 g",
 "precio": 3990,
 "porKg": 3990,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
 }
 ],
 "sipsa-kiwi": [
@@ -130,7 +264,20 @@
 "empaque": "400 g",
 "precio": 7990,
 "porKg": 19975,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Kiwi malla 1000 g",
+"empaque": "1000 g",
+"precio": 15840,
+"porKg": 15840,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "sipsa-pera-importada": [
@@ -140,7 +287,20 @@
 "empaque": "1000 g",
 "precio": 9800,
 "porKg": 9800,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Peras Frescampo 800 g",
+"empaque": "800 g",
+"precio": 8860,
+"porKg": 11080,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
 }
 ],
 "fresa-nacional": [
@@ -150,7 +310,20 @@
 "empaque": "250 g",
 "precio": 4700,
 "porKg": 18800,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Fresa 250 g",
+"empaque": "250 g",
+"precio": 4512,
+"porKg": 18050,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "naranja-valencia": [
@@ -160,7 +333,20 @@
 "empaque": "2000 g",
 "precio": 7300,
 "porKg": 3650,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Naranja Ekono 2000 g",
+"empaque": "2000 g",
+"precio": 6840,
+"porKg": 3420,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
 }
 ],
 "papa-pastusa": [
@@ -170,7 +356,20 @@
 "empaque": "2500 g",
 "precio": 12800,
 "porKg": 5120,
-"unidades": null
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Papa pastusa a granel",
+"empaque": "por peso",
+"precio": 6480,
+"porKg": 6480,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "aguacate-hass": [
@@ -180,7 +379,20 @@
 "empaque": "unidad",
 "precio": 1400,
 "porKg": null,
-"unidades": 1
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "3 x Aguacate Hass",
+"empaque": "3 unidades",
+"precio": 4752,
+"porKg": null,
+"unidades": 3,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "pina-oro-miel": [
@@ -190,7 +402,20 @@
 "empaque": "unidad",
 "precio": 7400,
 "porKg": null,
-"unidades": 1
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Piña",
+"empaque": "unidad",
+"precio": 7920,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "brocoli-fresco": [
@@ -200,7 +425,20 @@
 "empaque": "unidad",
 "precio": 6990,
 "porKg": null,
-"unidades": 1
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Brócoli vinipelado",
+"empaque": "por peso",
+"precio": 10663,
+"porKg": 8050,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "patilla-sandia": [
@@ -210,7 +448,20 @@
 "empaque": "unidad",
 "precio": 6500,
 "porKg": null,
-"unidades": 1
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Sandía",
+"empaque": "unidad",
+"precio": 24336,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ],
 "ahuyama-zapallo": [
@@ -220,7 +471,20 @@
 "empaque": "unidad",
 "precio": 4200,
 "porKg": null,
-"unidades": 1
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Ahuyama a granel",
+"empaque": "por peso",
+"precio": 4032,
+"porKg": 4030,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
 }
 ],
 "name-espino": [
@@ -230,7 +494,9 @@
 "empaque": "unidad",
 "precio": 12200,
 "porKg": null,
-"unidades": 1
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
 }
 ],
 "ajo-rosado": [
@@ -240,7 +506,332 @@
 "empaque": "malla x 3",
 "precio": 1100,
 "porKg": null,
-"unidades": 3
+"unidades": 3,
+"fecha": "29 nov 2026",
+"url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Éxito",
+"nombre": "Ajo malla importado x 3",
+"empaque": "malla x 3",
+"precio": 1520,
+"porKg": null,
+"unidades": 3,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"cebolla-junca": [
+{
+"tienda": "Éxito",
+"nombre": "Cebolla junca 500 g",
+"empaque": "500 g",
+"precio": 3968,
+"porKg": 7940,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"habichuela-verde": [
+{
+"tienda": "Éxito",
+"nombre": "Habichuela 700 g",
+"empaque": "700 g",
+"precio": 2736,
+"porKg": 3910,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"lechuga-batavia": [
+{
+"tienda": "Éxito",
+"nombre": "Lechuga Batavia a granel",
+"empaque": "por peso",
+"precio": 6080,
+"porKg": 6080,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"sipsa-acelga": [
+{
+"tienda": "Éxito",
+"nombre": "Acelga 500 g",
+"empaque": "500 g",
+"precio": 2240,
+"porKg": 4480,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"coliflor-fresca": [
+{
+"tienda": "Éxito",
+"nombre": "Coliflor vinipelada",
+"empaque": "por peso",
+"precio": 10584,
+"porKg": 8400,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"tomate-de-arbol": [
+{
+"tienda": "Éxito",
+"nombre": "Tomate de árbol Frescampo 1000 g",
+"empaque": "1000 g",
+"precio": 5480,
+"porKg": 5480,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
+}
+],
+"maracuya-huilense": [
+{
+"tienda": "Éxito",
+"nombre": "Maracuyá Frescampo 1000 g",
+"empaque": "1000 g",
+"precio": 10960,
+"porKg": 10960,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"uchuva-exportacion": [
+{
+"tienda": "Éxito",
+"nombre": "Uchuva sin capacho 400 g",
+"empaque": "400 g",
+"precio": 3856,
+"porKg": 9640,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"papaya-maradol": [
+{
+"tienda": "Éxito",
+"nombre": "Papaya jugosa a granel",
+"empaque": "por peso",
+"precio": 12720,
+"porKg": 2540,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"sipsa-uva-verde": [
+{
+"tienda": "Éxito",
+"nombre": "Uva verde sin semilla",
+"empaque": "por peso",
+"precio": 11515,
+"porKg": 23030,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"sipsa-uva-red-globe-nacional": [
+{
+"tienda": "Éxito",
+"nombre": "Uva Red Globe",
+"empaque": "por peso",
+"precio": 17600,
+"porKg": 17600,
+"unidades": null,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"pepino-cohombro": [
+{
+"tienda": "Éxito",
+"nombre": "Pepino cohombro",
+"empaque": "unidad",
+"precio": 1488,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"pimenton-rojo": [
+{
+"tienda": "Éxito",
+"nombre": "Pimentón",
+"empaque": "unidad",
+"precio": 1840,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"sipsa-chocolo-mazorca": [
+{
+"tienda": "Éxito",
+"nombre": "Mazorca",
+"empaque": "unidad",
+"precio": 2544,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"yuca-llanera": [
+{
+"tienda": "Éxito",
+"nombre": "Yuca",
+"empaque": "unidad",
+"precio": 3328,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"arracacha-amarilla": [
+{
+"tienda": "Éxito",
+"nombre": "Arracacha",
+"empaque": "unidad",
+"precio": 1664,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"repollo-blanco": [
+{
+"tienda": "Éxito",
+"nombre": "Repollo blanco",
+"empaque": "unidad",
+"precio": 5936,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"sipsa-berenjena": [
+{
+"tienda": "Éxito",
+"nombre": "Berenjena",
+"empaque": "unidad",
+"precio": 1920,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
+"promo": true
+}
+],
+"mango-tommy": [
+{
+"tienda": "Éxito",
+"nombre": "Mango Tommy",
+"empaque": "unidad",
+"precio": 2080,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"granadilla-huila": [
+{
+"tienda": "Éxito",
+"nombre": "Granadilla",
+"empaque": "unidad",
+"precio": 1480,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
+}
+],
+"lulo-castilla": [
+{
+"tienda": "Éxito",
+"nombre": "Lulo",
+"empaque": "unidad",
+"precio": 1300,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
+}
+],
+"guayaba-pera": [
+{
+"tienda": "Éxito",
+"nombre": "Guayaba pera",
+"empaque": "unidad",
+"precio": 768,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
+}
+],
+"banano-uraba": [
+{
+"tienda": "Éxito",
+"nombre": "Banano",
+"empaque": "unidad",
+"precio": 580,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": false
+}
+],
+"sipsa-mandarina-oneco": [
+{
+"tienda": "Éxito",
+"nombre": "Mandarina Oneco",
+"empaque": "unidad",
+"precio": 1072,
+"porKg": null,
+"unidades": 1,
+"fecha": "29 nov 2026",
+"url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
+"promo": true
 }
 ]
 }

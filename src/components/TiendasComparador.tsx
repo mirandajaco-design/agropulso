@@ -43,7 +43,7 @@ export default function TiendasComparador({
   productId: string;
   referenciaConsumidor: number;
   mayoristaHoy: number | null;
-  publicados?: { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha: string; url: string }[];
+  publicados?: { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha: string; url: string; promo?: boolean }[];
 }) {
   const [todo, setTodo] = useState<Record<string, Registro[]>>({});
   const [tienda, setTienda] = useState('D1');
@@ -58,7 +58,7 @@ export default function TiendasComparador({
     const propios = (todo[productId] || []).map((r) => ({ ...r, kg: porKg(r), web: null as null | { nombre: string; url: string } }));
     const web = publicados
       .filter((t) => t.porKg && !propios.some((r) => r.tienda === t.tienda))
-      .map((t) => ({ tienda: t.tienda, precio: t.precio, cantidad: 1, unidad: 'kg' as Unidad, cerca: false, fecha: t.fecha, kg: t.porKg as number, web: { nombre: t.nombre, url: t.url } }));
+      .map((t) => ({ tienda: t.tienda, precio: t.precio, cantidad: 1, unidad: 'kg' as Unidad, cerca: false, fecha: t.fecha, kg: t.porKg as number, web: { nombre: t.nombre + (t.promo ? ' (precio con descuento)' : ''), url: t.url } }));
     return [...propios, ...web].sort((a, b) => a.kg - b.kg);
   }, [todo, productId, publicados]);
   const porUnidad = publicados.filter((t) => !t.porKg);
@@ -88,7 +88,7 @@ export default function TiendasComparador({
         <div className="font-medium text-slate-800 text-sm">¿Dónde te sale mejor?</div>
         <p className="text-slate-500 mt-0.5">
           Anota el precio que viste en cada tienda; se guarda solo en este dispositivo. Donde el supermercado publica precios en
-          su web (por ahora D1), AgroPulso los muestra con la fecha de consulta: pueden cambiar en tienda o según la ciudad.
+          su web (por ahora D1 y Éxito), AgroPulso los muestra con la fecha de consulta: pueden cambiar en tienda, según la ciudad o cuando termine una promoción.
         </p>
       </div>
 
