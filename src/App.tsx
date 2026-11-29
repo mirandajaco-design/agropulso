@@ -2012,7 +2012,11 @@ export default function App() {
                     ? `${unacknowledgedAlerts} alertas sin atender`
                     : activeTab === 'marketList'
                       ? `${selectedMarketListCount} productos en tu lista`
-                      : `${products.length} productos · COP por kilo`
+                      : pais === 'CL'
+                        ? 'Chile · CLP · ODEPA'
+                        : pais !== 'CO'
+                          ? 'Fuente oficial en preparación'
+                          : `${products.length} productos · COP por kilo`
                 }
                 imageUrl={`./assets/products/${PORTADA[activeTab].img}.svg`}
                 imageAlt=""
