@@ -2,18 +2,21 @@ import { useMemo, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import SIPSA from '../data/sipsa.json';
 import CHILE from '../data/chile.json';
+import CAT from '../data/sipsa-catalogo.json';
+import { CatalogoSipsa } from './CatalogoSipsa.tsx';
 
-export type PaisId = 'CO' | 'CL' | 'PE' | 'MX' | 'EC';
+export type PaisId = 'CO' | 'CO+' | 'CL' | 'PE' | 'MX' | 'EC';
 
 export const PAISES: { id: PaisId; nombre: string; fuente: string; estado: 'listo' | 'pendiente' }[] = [
   { id: 'CO', nombre: 'Colombia', fuente: 'DANE – SIPSA', estado: 'listo' },
+  { id: 'CO+', nombre: 'Colombia · todos', fuente: `${CAT.pr.length} productos SIPSA`, estado: 'listo' },
   { id: 'CL', nombre: 'Chile', fuente: 'ODEPA', estado: 'listo' },
   { id: 'PE', nombre: 'Perú', fuente: 'MIDAGRI – SISAP', estado: 'pendiente' },
   { id: 'MX', nombre: 'México', fuente: 'SNIIM', estado: 'pendiente' },
   { id: 'EC', nombre: 'Ecuador', fuente: 'MAG – SIPA', estado: 'pendiente' },
 ];
 
-const PENDIENTES: Record<Exclude<PaisId, 'CO' | 'CL'>, { mercado: string; porque: string; falta: string; url: string }> = {
+const PENDIENTES: Record<Exclude<PaisId, 'CO' | 'CO+' | 'CL'>, { mercado: string; porque: string; falta: string; url: string }> = {
   PE: {
     mercado: 'Gran Mercado Mayorista de Lima y Mercado de Frutas N.º 2',
     porque:
@@ -48,7 +51,7 @@ export function FuenteBanner({ total, verificados }: { total: number; verificado
       <p>
         Precios mayoristas oficiales del <strong>{SIPSA.fuente}</strong>, semana del {SIPSA.semana}.{' '}
         {verificados} de {total} productos tienen dato oficial; los demás llevan la marca «sin dato oficial».
-        El historial mensual (enero 2025 – octubre 2026) también es del SIPSA en los productos que lo tienen. El precio al consumidor y los pronósticos son <strong>estimaciones</strong> de AgroPulso.{' '}
+        Ver la pestaña «Colombia · todos» para los {CAT.pr.length} productos del anexo. El historial mensual (enero 2025 – octubre 2026) también es del SIPSA en los productos que lo tienen. El precio al consumidor y los pronósticos son <strong>estimaciones</strong> de AgroPulso.{' '}
         <a href={SIPSA.url} target="_blank" rel="noreferrer">
           Ver fuente <ExternalLink className="inline w-3 h-3" />
         </a>
@@ -84,6 +87,7 @@ export function PaisView({ pais }: { pais: Exclude<PaisId, 'CO'> }) {
     [grupo]
   );
 
+  if (pais === 'CO+') return <CatalogoSipsa />;
   if (pais !== 'CL') {
     const info = PENDIENTES[pais];
     const nombre = PAISES.find((p) => p.id === pais)?.nombre;
