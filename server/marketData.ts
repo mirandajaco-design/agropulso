@@ -15,10 +15,42 @@ import {
   type RawProductDef,
 } from './extraProducts.ts';
 import SIPSA from '../src/data/sipsa.json';
+import SIPSA_MENSUAL from '../src/data/sipsa-mensual.json';
 
 type SipsaHub = { market: string; min: number; max: number; med: number; tend: string; sipsaName: string };
 const SIPSA_PRODUCTS = (SIPSA as { productos: Record<string, Record<string, SipsaHub>> }).productos;
 const SIPSA_DATE_ISO = '2026-11-27T12:00:00-05:00';
+
+const MENSUAL = (SIPSA_MENSUAL as { productos: Record<string, { nombre: string; ciudades: Record<string, Record<string, number>> }> }).productos;
+const MES_CORTO = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+/** Serie mensual real (SIPSA): Bogotá si tiene al menos 6 meses; si no, la ciudad con más meses. */
+function serieMensual(id: string): { ciudad: string; puntos: [string, number][] } | null {
+  const m = MENSUAL[id];
+  if (!m) return null;
+  const ciudades = Object.entries(m.ciudades).sort((a, b) => Object.keys(b[1]).length - Object.keys(a[1]).length);
+  const bog = m.ciudades.bogota;
+  const [ciudad, serie] = bog && Object.keys(bog).length >= 6 ? ['bogota', bog] : ciudades[0] ?? [null, null];
+  if (!ciudad || !serie || Object.keys(serie).length < 4) return null;
+  return { ciudad, puntos: Object.entries(serie).sort(([a], [b]) => a.localeCompare(b)) };
+}
+function historialReal(serie: [string, number][], actual: number, ratio: number): HistoricalPoint[] {
+  const all: [string, number][] = [...serie, ['2026-11', actual]];
+  const porMes: Record<number, number[]> = {};
+  for (const [k, v] of all) (porMes[Number(k.slice(5)) - 1] ??= []).push(v);
+  const media = Math.round(all.reduce((a, [, v]) => a + v, 0) / all.length);
+  return all.map(([k, v]) => {
+    const yr = Number(k.slice(0, 4));
+    const m = Number(k.slice(5)) - 1;
+    const mismos = porMes[m];
+    return {
+      date: `${k}-01`,
+      label: `${MES_CORTO[m]} ${String(yr).slice(2)}`,
+      wholesale: v,
+      retail: roundCop(v * ratio),
+      seasonalAvgWholesale: mismos.length > 1 ? Math.round(mismos.reduce((a, b) => a + b, 0) / mismos.length) : media,
+    };
+  });
+}
 const tendToPct = (t: string) => (t.startsWith('+') ? 1 : t.startsWith('-') ? -1 : 0) * t.length;
 
 
@@ -3995,6 +4027,23 @@ function createInitialProducts(): AgriculturalProduct[] {
         change30dRetail: 0,
       };
     }
+    const serie = serieMensual(rawDef.id);
+    const soloMensual = !sip && serie && serie.puntos[serie.puntos.length - 1][0] === '2026-10';
+    if (soloMensual && serie) {
+      const base = serie.puntos[serie.puntos.length - 1][1];
+      const k = base / rawDef.wholesalePrice;
+      def = {
+        ...rawDef,
+        wholesalePrice: base,
+        retailPrice: roundCop(rawDef.retailPrice * k),
+        historicalAvgWholesale: roundCop(rawDef.historicalAvgWholesale * k),
+        historicalAvgRetail: roundCop(rawDef.historicalAvgRetail * k),
+        change24hWholesale: 0,
+        change24hRetail: 0,
+        change30dWholesale: 0,
+        change30dRetail: 0,
+      };
+    }
     const extra = PRODUCT_EXTRA_DATA[def.id];
     const dailyHistory = buildDailyHistory(
       def.wholesalePrice,
@@ -4070,9 +4119,11 @@ function createInitialProducts(): AgriculturalProduct[] {
           sipsaTend: h.tend,
         };
       }),
-      verified: Boolean(sip),
-      source: sip ? 'DANE – SIPSA' : null,
-      sipsaName: sip ? (sip.bogota ?? Object.values(sip)[0]).sipsaName : null,
+      verified: Boolean(sip) || Boolean(soloMensual),
+      source: sip ? 'DANE – SIPSA' : soloMensual ? 'DANE – SIPSA mensual (oct 2026)' : null,
+      realHistory: Boolean(serie),
+      historyCity: serie?.ciudad ?? null,
+      sipsaName: sip ? (sip.bogota ?? Object.values(sip)[0]).sipsaName : soloMensual ? MENSUAL[def.id].nombre : null,
       change24hWholesale: def.change24hWholesale,
       change24hRetail: def.change24hRetail,
       change30dWholesale: def.change30dWholesale,
@@ -4086,14 +4137,16 @@ function createInitialProducts(): AgriculturalProduct[] {
       monthlyCalendar: def.monthlyCalendar,
       characteristics: def.characteristics,
       dailyHistory,
-      monthlyHistory: buildMonthlyHistory(
+      monthlyHistory: serie
+        ? historialReal(soloMensual ? serie.puntos.slice(0, -1) : serie.puntos, def.wholesalePrice, def.retailPrice / def.wholesalePrice)
+        : buildMonthlyHistory(
         def.wholesalePrice,
         def.retailPrice,
         def.monthlyCalendar,
         def.retailPrice / def.wholesalePrice,
         def.seed
       ),
-      lastUpdated: sip ? SIPSA_DATE_ISO : initialUpdatedIso,
+      lastUpdated: sip ? SIPSA_DATE_ISO : soloMensual ? '2026-10-31T12:00:00-05:00' : initialUpdatedIso,
     };
   });
 }
