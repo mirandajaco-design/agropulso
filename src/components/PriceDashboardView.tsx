@@ -773,7 +773,7 @@ export function PriceDashboardView({
                               {formatCurrency(retailDisplay)}
                             </div>
                             <div className="font-mono text-xs text-slate-500 tabular-nums truncate">Precio estimado · no oficial</div>
-                            {lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
+                            {isConsumer && lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
                             <div className="font-mono text-xs text-slate-400 tabular-nums truncate">
                               {effectiveUnitMode === 'libra'
                                 ? `${formatCurrency(p.retailPrice)}/kg`
@@ -834,7 +834,7 @@ export function PriceDashboardView({
                             <div className={`font-mono font-bold ${theme.textClass} tabular-nums truncate`}>
                               {formatCurrency(wholesaleDisplay)}
                             </div>
-                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">{etiquetaFuente(p)}{lineaCorabastos(p.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(p.corabastos)}</span>}{lineaSipsaDiario(p.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(p.sipsaDiario)}</span>}{lineaTiendas(p.tiendas) && <span className="block text-[11px] text-sky-800">Supermercado: {lineaTiendas(p.tiendas)}</span>}</div>
+                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">{etiquetaFuente(p)}{lineaCorabastos(p.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(p.corabastos)}</span>}{lineaSipsaDiario(p.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(p.sipsaDiario)}</span>}</div>
                           </div>
 
                           <div className="min-w-0">
@@ -851,7 +851,7 @@ export function PriceDashboardView({
                               {formatCurrency(retailDisplay)}
                             </div>
                             <div className="font-mono text-xs text-slate-500 tabular-nums truncate">Precio estimado · no oficial</div>
-                            {lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
+                            {isConsumer && lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
                             <div className={`font-mono text-xs ${isTendero ? theme.textClass : 'text-slate-500'} tabular-nums truncate`}>
                               {isTendero
                                 ? `Margen +${formatCurrency(marginDisplay)}`
@@ -1148,7 +1148,7 @@ export function PriceDashboardView({
                         {!isConsumer && (
                           <td className={`py-3 px-2 text-right font-mono font-semibold ${theme.textClass} tabular-nums whitespace-nowrap`}>
                             <div>{formatCurrency(wholesaleDisplay)}</div>
-                            <div className="text-xs font-normal text-slate-500">{etiquetaFuente(p)}{lineaCorabastos(p.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(p.corabastos)}</span>}{lineaSipsaDiario(p.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(p.sipsaDiario)}</span>}{lineaTiendas(p.tiendas) && <span className="block text-[11px] text-sky-800">Supermercado: {lineaTiendas(p.tiendas)}</span>}</div>
+                            <div className="text-xs font-normal text-slate-500">{etiquetaFuente(p)}{lineaCorabastos(p.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(p.corabastos)}</span>}{lineaSipsaDiario(p.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(p.sipsaDiario)}</span>}</div>
                             <div className="text-xs font-normal text-slate-400">
                               {effectiveUnitMode === 'empaque'
                                 ? `${formatCurrency(p.wholesalePrice)}/kg · ${formatCurrency(pricePerPound(p.wholesalePrice))}/lb`
@@ -1162,7 +1162,7 @@ export function PriceDashboardView({
                         <td className={`py-3 px-2 text-right font-mono font-semibold ${isConsumer ? theme.textClass : 'text-slate-900'} tabular-nums whitespace-nowrap`}>
                           <div>{formatCurrency(retailDisplay)}</div>
                           <div className="text-xs font-normal text-slate-500">Precio estimado · no oficial</div>
-                          {lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
+                          {isConsumer && lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
                           <div className="text-xs font-normal text-slate-400">
                             {effectiveUnitMode === 'libra'
                               ? `${formatCurrency(p.retailPrice)}/kg`
@@ -1563,7 +1563,7 @@ export function PriceDashboardView({
                         {unitScale === 'libra' ? '/lb (500 g)' : '/kg'}
                       </div>
                       <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">Precio estimado · no oficial</div>
-                      {lineaTiendas(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</div>}
+                      {isConsumer && lineaTiendas(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</div>}
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
                         {unitScale === 'libra'
                           ? `Por kg: ${formatCurrency(selectedProduct.retailPrice)}`
@@ -1624,7 +1624,7 @@ export function PriceDashboardView({
                           </>
                         )}
                       </div>
-                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(selectedProduct)}{lineaCorabastos(selectedProduct.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(selectedProduct.corabastos)}</span>}{lineaSipsaDiario(selectedProduct.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(selectedProduct.sipsaDiario)}</span>}{lineaTiendas(selectedProduct.tiendas) && <span className="block text-[11px] text-sky-800">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</span>}</div>
+                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(selectedProduct)}{lineaCorabastos(selectedProduct.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(selectedProduct.corabastos)}</span>}{lineaSipsaDiario(selectedProduct.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(selectedProduct.sipsaDiario)}</span>}</div>
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
                         Empaque ({selectedProduct.wholesalePackKg} kg):{' '}
                         <span className={`font-semibold ${theme.textDarkClass}`}>
@@ -1651,7 +1651,7 @@ export function PriceDashboardView({
                         {unitScale === 'libra' ? '/lb' : '/kg'}
                       </div>
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">Precio estimado · no oficial</div>
-                      {lineaTiendas(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</div>}
+                      {isConsumer && lineaTiendas(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</div>}
                       <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
                         {isTendero ? (
                           <>

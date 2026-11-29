@@ -22,7 +22,7 @@ import type {
   FreshnessNotificationPrefs,
   MarketAlertEvent,
 } from '../types/market.ts';
-import { formatCurrency } from '../utils/formatters.ts';
+import { formatCurrency, lineaTiendas } from '../utils/formatters.ts';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
 import {
   computeDaysBetween,
@@ -181,6 +181,29 @@ export function ConsumerMarketListSection({
       pantryCount: pantryRows.length,
       warningRows,
     };
+  }, [enrichedRows]);
+
+  // Cuánto costaría lo marcado en cada supermercado (precios publicados en su web).
+  const tiendasResumen = useMemo(() => {
+    const sel = enrichedRows.filter((r) => r.item.selected);
+    const costo = (r: (typeof sel)[number], tienda: string): number | null => {
+      const t = (r.product.tiendas ?? []).find((x) => x.tienda === tienda);
+      if (!t) return null;
+      const q = r.item.quantity;
+      if (t.porKg && r.item.unit !== 'unidad') return t.porKg * (r.item.unit === 'libra' ? 0.5 : 1) * q;
+      if (!t.porKg && r.item.unit === 'unidad' && t.unidades) return (t.precio / t.unidades) * q;
+      return null;
+    };
+    const nombres = ['D1', 'Éxito'];
+    const porTienda = nombres.map((n) => {
+      const items = sel.map((r) => costo(r, n)).filter((x): x is number => x !== null);
+      return { tienda: n, total: items.reduce((a, b) => a + b, 0), n: items.length };
+    });
+    const comunes = sel.filter((r) => nombres.every((n) => costo(r, n) !== null));
+    const comparacion = nombres
+      .map((n) => ({ tienda: n, total: comunes.reduce((a, r) => a + (costo(r, n) as number), 0) }))
+      .sort((a, b) => a.total - b.total);
+    return { seleccionados: sel.length, porTienda, comunes: comunes.length, comparacion };
   }, [enrichedRows]);
 
   const visibleRows = useMemo(() => {
@@ -350,6 +373,24 @@ export function ConsumerMarketListSection({
                       ? `${summary.inSeasonSelected} de ${summary.selectedCount} en temporada para esa fecha`
                       : 'Marca productos en la tabla para calcular'}
                   </div>
+                  {tiendasResumen.seleccionados > 0 && tiendasResumen.porTienda.some((t) => t.n > 0) && (
+                    <div className="mt-2 text-xs text-slate-700 space-y-0.5 border-t border-slate-200 pt-2">
+                      <div className="font-medium text-sky-800">En supermercados (precio publicado en su web, 29 nov)</div>
+                      {tiendasResumen.porTienda.filter((t) => t.n > 0).map((t) => (
+                        <div key={t.tienda} className="font-mono tabular-nums">
+                          {t.tienda}: {formatCurrency(t.total)}{' '}
+                          <span className="font-sans text-slate-500">({t.n} de {tiendasResumen.seleccionados} productos)</span>
+                        </div>
+                      ))}
+                      {tiendasResumen.comunes > 0 && tiendasResumen.comparacion[0].total < tiendasResumen.comparacion[1].total && (
+                        <div className="text-emerald-800">
+                          En los {tiendasResumen.comunes} productos que tienen ambos, sale más barato en {tiendasResumen.comparacion[0].tienda}: ahorras{' '}
+                          {formatCurrency(tiendasResumen.comparacion[1].total - tiendasResumen.comparacion[0].total)}.
+                        </div>
+                      )}
+                      <div className="text-slate-500">Si te queda más cerca la tienda del barrio, anota su precio en la ficha del producto para compararlo.</div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-col gap-1.5 w-full sm:w-auto shrink-0">
@@ -746,6 +787,9 @@ export function ConsumerMarketListSection({
                               {formatCurrency(unitPrice)}/{item.unit === 'libra' ? 'lb' : item.unit === 'kg' ? 'kg' : 'ud'}
                             </span>
                           </div>
+                          {lineaTiendas(product.tiendas) && (
+                            <div className="text-[11px] text-sky-800 mt-0.5">{lineaTiendas(product.tiendas)}</div>
+                          )}
                         </div>
                       </label>
 
@@ -1032,6 +1076,9 @@ export function ConsumerMarketListSection({
                         <span className="text-xs text-slate-400">
                           /{item.unit === 'libra' ? 'lb' : item.unit === 'kg' ? 'kg' : 'ud'}
                         </span>
+                        {lineaTiendas(product.tiendas) && (
+                          <div className="text-[11px] text-sky-800 font-sans whitespace-normal max-w-[180px] ml-auto">{lineaTiendas(product.tiendas)}</div>
+                        )}
                       </td>
 
                       <td className="py-3 px-2 align-middle text-right font-mono font-semibold tabular-nums whitespace-nowrap">
