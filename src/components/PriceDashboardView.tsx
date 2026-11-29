@@ -266,7 +266,7 @@ export function PriceDashboardView({
           <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
             Indicadores clave
             {kpisMin
-              ? ` · ${kpis.inHarvest}/${products.length} en cosecha · ${activeAlertsCount} alertas`
+              ? ` · ${kpis.inHarvest}/${products.length} a precio bajo · ${activeAlertsCount} alertas`
               : ''}
           </span>
           <div className="flex items-center gap-2">
