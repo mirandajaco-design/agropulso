@@ -244,8 +244,9 @@ export function SeasonalHarvestView({
                         Nutrición (100 g)
                       </span>
                       <span className="font-mono text-slate-800 tabular-nums">
-                        {product.nutrition.caloriesKcal} kcal ·{' '}
-                        {product.nutrition.proteinG.toFixed(1)} g prot
+                        {product.nutrition.sinDato
+                          ? 'Sin dato'
+                          : `${product.nutrition.caloriesKcal} kcal · ${product.nutrition.proteinG.toFixed(1)} g prot`}
                       </span>
                     </div>
                   </div>

@@ -17,6 +17,46 @@ import {
 import SIPSA from '../src/data/sipsa.json';
 import SIPSA_MENSUAL from '../src/data/sipsa-mensual.json';
 import SIPSA_EXTRA from '../src/data/sipsa-extra.json';
+import TCAC from '../src/data/tcac.json';
+
+type TcacRow = { codigo: number; nombre: string; kcal?: number; prot?: number; carb?: number; fibra?: number; grasa?: number; potasio?: number; calcio?: number; hierro?: number; vitC?: number; vitA?: number; magnesio?: number; zinc?: number; folatos?: number };
+const TCAC_ROWS = TCAC as Record<string, TcacRow>;
+const fmtN = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(n < 1 ? 2 : 1)).replace('.', ',');
+/** Nutrición solo desde la TCAC 2015 del ICBF; sin entrada, se declara «sin dato». */
+function nutricionTcac(id: string): NutritionalInfo {
+  const t = TCAC_ROWS[id];
+  if (!t || t.kcal == null) {
+    return {
+      servingBasis: 'Sin dato en la TCAC 2015 (ICBF)',
+      caloriesKcal: 0,
+      proteinG: 0,
+      carbsG: 0,
+      fiberG: null,
+      fatG: 0,
+      highlightNutrients: [],
+      nutritionalSummary: 'Este producto no aparece crudo en la Tabla de Composición de Alimentos Colombianos 2015.',
+      sinDato: true,
+    };
+  }
+  const micro: [string, number | undefined, string][] = [
+    ['Potasio', t.potasio, 'mg'], ['Vitamina C', t.vitC, 'mg'], ['Hierro', t.hierro, 'mg'], ['Calcio', t.calcio, 'mg'],
+    ['Vitamina A', t.vitA, 'µg ER'], ['Magnesio', t.magnesio, 'mg'], ['Zinc', t.zinc, 'mg'], ['Folatos', t.folatos, 'µg'],
+  ];
+  return {
+    servingBasis: `Por 100 g · TCAC 2015, código ${t.codigo}`,
+    caloriesKcal: t.kcal,
+    proteinG: t.prot ?? 0,
+    carbsG: t.carb ?? 0,
+    fiberG: t.fibra ?? null,
+    fatG: t.grasa ?? 0,
+    highlightNutrients: micro
+      .filter(([, v]) => v != null)
+      .slice(0, 4)
+      .map(([name, v, u]) => ({ name, amount: `${fmtN(v as number)} ${u}` })),
+    nutritionalSummary: `Valores de «${t.nombre}» en la Tabla de Composición de Alimentos Colombianos 2015 del ICBF (por 100 g de parte comestible).`,
+    fuente: 'ICBF – TCAC 2015',
+  };
+}
 
 const SIN_FICHA = 'Ficha técnica en preparación.';
 /** Productos del anexo SIPSA sin ficha propia: precio oficial, sin datos de cultivo. */
@@ -4131,16 +4171,7 @@ function createInitialProducts(): AgriculturalProduct[] {
       wholesalePackKg: def.wholesalePackKg,
       retailUnit: def.retailUnit,
       individualUnit: extra?.individualUnit ?? null,
-      nutrition: extra?.nutrition ?? {
-        servingBasis: 'Por 100 g de porción comestible',
-        caloriesKcal: 50,
-        proteinG: 1.5,
-        carbsG: 10.0,
-        fiberG: 2.0,
-        fatG: 0.3,
-        highlightNutrients: [],
-        nutritionalSummary: 'Alimento fresco de la canasta colombiana.',
-      },
+      nutrition: nutricionTcac(def.id),
       regionalPrices: buildRegionalPrices(def).filter((reg) => Boolean(sip?.[reg.regionId])).map((reg) => {
         const h = sip![reg.regionId];
         const ratio = def.retailPrice / def.wholesalePrice;
