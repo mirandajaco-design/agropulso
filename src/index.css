@@ -739,3 +739,14 @@ input {
 .ap-select{border:1.5px solid #1E1E1E;border-radius:3px;background:#FBF9F4;padding:.4rem .6rem;font-size:14px}
 .ap-sin-dato-bloque{display:flex;flex-direction:column;justify-content:center;gap:.35rem;padding:1.2rem 1.4rem;border:1.5px dashed #8a8170;border-radius:6px;background:#FBF9F4;color:#4a443a;font-size:14px}
 .ap-sin-dato-bloque strong{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:18px;color:#1E1E1E}
+/* Acordeón de productos sin dato */
+.ap-acordeon summary{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;cursor:pointer;padding:.8rem 1.25rem;list-style:none;font-weight:600;font-size:14px;color:#1E1E1E}
+.ap-acordeon summary::-webkit-details-marker{display:none}
+.ap-acordeon summary::before{content:'';width:9px;height:9px;border-right:2px solid #1E1E1E;border-bottom:2px solid #1E1E1E;transform:rotate(-45deg);transition:transform 200ms cubic-bezier(.16,1,.3,1);align-self:center}
+.ap-acordeon[open] summary::before{transform:rotate(45deg)}
+.ap-acordeon summary small{font-weight:400;font-size:12px;color:#6b6354}
+.ap-acordeon summary:hover{background:#F7F2E6}
+.ap-acordeon-lista{display:flex;flex-wrap:wrap;gap:.35rem;padding:.2rem 1.25rem 1rem;max-height:320px;overflow-y:auto}
+.ap-acordeon-lista button{font-size:12px;padding:.25rem .55rem;border:1px solid #d8d0c0;border-radius:3px;background:#FBF9F4;color:#3b362d}
+.ap-acordeon-lista button:hover{border-color:#1E1E1E}
+@media (prefers-reduced-motion: reduce){.ap-acordeon summary::before{transition:none}}
