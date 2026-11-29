@@ -127,8 +127,11 @@ export interface AgriculturalProduct {
   source?: string | null;
   sipsaName?: string | null;
   realHistory?: boolean;
+  historyNota?: string;
   fichaBasica?: boolean;
   sinCalendario?: boolean;
+  sipsaDiario?: { fecha: string; ciudades: { ciudad: string; precio: number; var: number | null }[] } | null;
+  corabastos?: { nombre: string; empaque: string; extra: number; primera: number; porKg: number | null; variacion: string; cant: number } | null;
   historyCity?: string | null;
 }
 

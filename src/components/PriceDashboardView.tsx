@@ -26,6 +26,8 @@ import {
   formatSpreadPct,
   formatTimeAgo,
   pricePerPound,
+  etiquetaFuente,
+  lineaCorabastos, lineaSipsaDiario,
 } from '../utils/formatters.ts';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
 import {
@@ -831,7 +833,7 @@ export function PriceDashboardView({
                             <div className={`font-mono font-bold ${theme.textClass} tabular-nums truncate`}>
                               {formatCurrency(wholesaleDisplay)}
                             </div>
-                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">{p.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
+                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">{etiquetaFuente(p)}{lineaCorabastos(p.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(p.corabastos)}</span>}{lineaSipsaDiario(p.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(p.sipsaDiario)}</span>}</div>
                           </div>
 
                           <div className="min-w-0">
@@ -1144,7 +1146,7 @@ export function PriceDashboardView({
                         {!isConsumer && (
                           <td className={`py-3 px-2 text-right font-mono font-semibold ${theme.textClass} tabular-nums whitespace-nowrap`}>
                             <div>{formatCurrency(wholesaleDisplay)}</div>
-                            <div className="text-xs font-normal text-slate-500">{p.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
+                            <div className="text-xs font-normal text-slate-500">{etiquetaFuente(p)}{lineaCorabastos(p.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(p.corabastos)}</span>}{lineaSipsaDiario(p.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(p.sipsaDiario)}</span>}</div>
                             <div className="text-xs font-normal text-slate-400">
                               {effectiveUnitMode === 'empaque'
                                 ? `${formatCurrency(p.wholesalePrice)}/kg · ${formatCurrency(pricePerPound(p.wholesalePrice))}/lb`
@@ -1618,7 +1620,7 @@ export function PriceDashboardView({
                           </>
                         )}
                       </div>
-                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{selectedProduct.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
+                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(selectedProduct)}{lineaCorabastos(selectedProduct.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(selectedProduct.corabastos)}</span>}{lineaSipsaDiario(selectedProduct.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(selectedProduct.sipsaDiario)}</span>}</div>
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
                         Empaque ({selectedProduct.wholesalePackKg} kg):{' '}
                         <span className={`font-semibold ${theme.textDarkClass}`}>

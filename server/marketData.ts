@@ -20,8 +20,13 @@ import SIPSA_MENSUAL from '../src/data/sipsa-mensual.json';
 import SIPSA_EXTRA from '../src/data/sipsa-extra.json';
 import TCAC from '../src/data/tcac.json';
 import ORIGEN from '../src/data/origen.json';
-import SIPSA_2024 from '../src/data/sipsa-2024.json';
-const S2024 = SIPSA_2024 as unknown as Record<string, { mercado: string; meses: Record<string, number> }>;
+import SIPSA_P from '../src/data/sipsa-p.json';
+import CORABASTOS from '../src/data/corabastos.json';
+type CoraRow = { nombre: string; empaque: string; extra: number; primera: number; porKg: number | null; variacion: string; cant: number };
+import SIPSA_DIARIO from '../src/data/sipsa-diario.json';
+const DIARIO = SIPSA_DIARIO as unknown as { fecha: string; productos: Record<string, { nombre: string; ciudades: Record<string, { precio: number; var: number | null }> }> };
+const CORA = (CORABASTOS as unknown as { productos: Record<string, CoraRow> }).productos;
+const SP = SIPSA_P as unknown as Record<string, { mercado: string; anios: Record<string, Record<string, number>> }>;
 const ORIGEN_ROWS = ORIGEN as unknown as Record<string, { ali: string; top: [string, number][]; t: number }>;
 
 type TcacRow = { codigo: number; nombre: string; kcal?: number; prot?: number; carb?: number; fibra?: number; grasa?: number; potasio?: number; calcio?: number; hierro?: number; vitC?: number; vitA?: number; magnesio?: number; zinc?: number; folatos?: number };
@@ -1352,11 +1357,13 @@ const MESES_CORTO = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Se
  * calendario agronómico. Lo que no tiene fuente queda como «Sin dato».
  */
 function aplicarFichaOficial(p: AgriculturalProduct): AgriculturalProduct {
-  // Precios por año (2024 del microdato SIPSA-P; 2025–2026 de los boletines mensuales).
+  // Precios por año (2023–2024 del microdato SIPSA-P; 2025–2026 de los boletines mensuales).
   // Cada año se normaliza contra su propio promedio para quitar el efecto de la inflación.
   const anios: Record<string, Record<number, number>> = {};
-  const s24 = S2024[p.id];
-  if (s24) anios['2024'] = Object.fromEntries(Object.entries(s24.meses).map(([m, v]) => [Number(m) - 1, v]));
+  const sp = SP[p.id];
+  if (sp)
+    for (const [anio, meses] of Object.entries(sp.anios))
+      anios[anio] = Object.fromEntries(Object.entries(meses).map(([m, v]) => [Number(m) - 1, v]));
   if (p.realHistory)
     for (const h of p.monthlyHistory) (anios[h.date.slice(0, 4)] ??= {})[Number(h.date.slice(5, 7)) - 1] = h.wholesale;
   const porMes: number[][] = Array.from({ length: 12 }, () => []);
@@ -1403,8 +1410,56 @@ function aplicarFichaOficial(p: AgriculturalProduct): AgriculturalProduct {
             : 'temporada_baja';
     }
   }
+  // Corabastos (boletín diario): llena el precio de productos sin dato del SIPSA.
+  const cora = CORA[p.id];
+  let base = p;
+  if (cora && !p.verified && cora.porKg) {
+    const k = cora.porKg / p.wholesalePrice;
+    base = {
+      ...p,
+      wholesalePrice: cora.porKg,
+      previousWholesalePrice: cora.porKg,
+      retailPrice: Math.round((p.retailPrice * k) / 10) * 10,
+      previousRetailPrice: Math.round((p.retailPrice * k) / 10) * 10,
+      historicalAvgWholesale: cora.porKg,
+      verified: true,
+      source: 'Corabastos',
+      lastUpdated: '2026-11-27T12:00:00-05:00',
+    };
+  }
+  // Historial: si no hay boletín mensual, se usa la serie SIPSA-P 2023–2024 del mismo mercado.
+  if (!base.realHistory && sp) {
+    const ratio = base.retailPrice / base.wholesalePrice;
+    const puntos = Object.entries(sp.anios)
+      .flatMap(([anio, meses]) => Object.entries(meses).map(([m, v]) => [`${anio}-${String(m).padStart(2, '0')}`, v] as const))
+      .sort(([a], [b]) => a.localeCompare(b));
+    base = {
+      ...base,
+      realHistory: true,
+      historyNota: `SIPSA-P mensual, ${sp.mercado}, 2023–2024 · noviembre 2026: precio de esta semana`,
+      monthlyHistory: [...puntos, ['2026-11', base.wholesalePrice] as const].map(([k, v], _i, arr) => ({
+        date: `${k}-01`,
+        label: `${MESES_CORTO[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`,
+        wholesale: v,
+        retail: Math.round((v * ratio) / 10) * 10,
+        seasonalAvgWholesale: Math.round(
+          arr.filter(([k2]) => k2.slice(5, 7) === k.slice(5, 7)).reduce((a, [, x]) => a + x, 0) /
+            arr.filter(([k2]) => k2.slice(5, 7) === k.slice(5, 7)).length
+        ),
+      })),
+    };
+  }
   return {
-    ...p,
+    ...base,
+    corabastos: cora ?? null,
+    sipsaDiario: DIARIO.productos[p.id]
+      ? {
+          fecha: DIARIO.fecha,
+          ciudades: Object.entries(DIARIO.productos[p.id].ciudades)
+            .map(([ciudad, v]) => ({ ciudad, precio: v.precio, var: v.var }))
+            .sort((a, b) => a.precio - b.precio),
+        }
+      : null,
     monthlyCalendar: calendario,
     seasonStatus: estado,
     seasonWindow: ventana,

@@ -292,7 +292,9 @@ export function HistoricalTrendsView({
           unitScale={unitScale}
         />
         <p className="ap-nota-serie">
-          {product.realHistory
+          {product.historyNota
+            ? `Precio mayorista: ${product.historyNota}. Precio al consumidor: estimación.`
+            : product.realHistory
             ? `Precio mayorista: serie mensual del DANE – SIPSA (${({ bogota: 'Bogotá', medellin: 'Medellín', cali: 'Cali', barranquilla: 'Barranquilla', bucaramanga: 'Bucaramanga', pereira: 'Pereira' } as Record<string, string>)[product.historyCity ?? 'bogota'] ?? 'Bogotá'}), enero 2025 – noviembre 2026. Noviembre 2025 no está publicado. Precio al consumidor y vista de 1 mes: estimación.`
             : 'Este producto no tiene serie oficial en los boletines mensuales del SIPSA: la curva es una estimación ilustrativa.'}
         </p>
