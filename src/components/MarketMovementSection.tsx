@@ -85,14 +85,14 @@ export function MarketMovementSection({
             <div className={`text-xs font-medium ${theme.textClass} inline-flex items-center gap-1.5`}>
               <Activity className="w-3.5 h-3.5 shrink-0" />
               {isConsumer
-                ? 'Variaciones de hoy · Tiendas y supermercados de Colombia'
+                ? 'Tendencia de la semana · Precio mayorista SIPSA (referencia para tu mercado)'
                 : isTendero
                   ? 'Movimientos de la semana · Costo de reposición y precio al público'
-                  : 'Dinámica intradía · Centrales mayoristas de Colombia'}
+                  : 'Tendencia de la semana · Centrales mayoristas de Colombia'}
             </div>
             <h2 className="text-base font-semibold text-slate-900 mt-0.5">
               {isConsumer
-                ? 'Alimentos que subieron o bajaron hoy'
+                ? 'Alimentos que subieron o bajaron esta semana'
                 : isTendero
                   ? 'Cambios de la semana para tu inventario'
                   : 'Movimiento frente a la semana anterior (SIPSA)'}
@@ -167,7 +167,7 @@ export function MarketMovementSection({
           <div className="min-w-0 border border-slate-200 rounded-lg overflow-hidden">
             <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-900">
-                Bajaron de precio hoy
+                Bajaron de precio esta semana
               </span>
               <span className="text-xs text-emerald-700 font-medium">
                 Buen momento para comprar
