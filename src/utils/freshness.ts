@@ -151,6 +151,24 @@ export function evaluateDateSeasonality(
   product: AgriculturalProduct,
   plannedDateStr: string
 ): DateSeasonEvaluation {
+  // Carnes y pollo no se marcan como temporada ni como recomendadas.
+  if (product.category === 'Carnes y Pollo') {
+    return {
+      status: 'baja',
+      shortLabel: 'Sin temporada',
+      detail: 'Se compra según necesidad, no por temporada',
+      badgeClass: 'bg-slate-50 text-slate-700 border-slate-200',
+      isRecommendedForDate: false,
+      isArrivingForDate: false,
+    };
+  }
+  return evaluateSeasonalityByCalendar(product, plannedDateStr);
+}
+
+function evaluateSeasonalityByCalendar(
+  product: AgriculturalProduct,
+  plannedDateStr: string
+): DateSeasonEvaluation {
   const parsed = new Date(`${plannedDateStr.slice(0, 10)}T12:00:00`);
   const monthIdx = Number.isFinite(parsed.getTime()) ? parsed.getMonth() : 10;
   const nextMonthIdx = (monthIdx + 1) % 12;
