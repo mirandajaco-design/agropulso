@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import FAO_CAL from '../data/fao-calendario.json';
 
-type FaoCal = { cultivo: string; region: string; participacion: string | null; siembra: number[]; cosecha: number[]; todoElAno: boolean };
+type FaoCal = { cultivo: string; region: string; participacion: string | null; siembra: number[]; cosecha: number[]; todoElAno: boolean; fuente?: string; url?: string; nota?: string; pico?: number[] };
 const FAO = (FAO_CAL as unknown as { productos: Record<string, FaoCal> }).productos;
 const FAO_URL = 'https://cropcalendar.apps.fao.org/#/home?id=CO&lang=es';
 import {
@@ -432,9 +432,11 @@ export function SeasonalHarvestView({
         {!matrixMin && vista === 'campo' && (
           <div className="overflow-x-auto max-h-[500px] overflow-y-auto">
             <p className="px-4 sm:px-5 py-2 text-xs text-slate-500 border-b border-slate-100">
-              Meses de siembra y cosecha en la región que más produce cada cultivo, según el calendario de cultivos de la FAO para Colombia
-              (actualizado el 19/03/2025). El pico marca los meses de cosecha en que el precio mayorista suele estar más bajo (SIPSA 2023–2026).{' '}
-              <a href={FAO_URL} target="_blank" rel="noreferrer" className="underline">Ver fuente</a>
+              Hortalizas, tubérculos y granos: meses de siembra y cosecha en la región que más produce cada cultivo, según el calendario de cultivos de la FAO
+              para Colombia (actualizado el 19/03/2025;{' '}
+              <a href={FAO_URL} target="_blank" rel="noreferrer" className="underline">ver fuente</a>). Frutas: cada fila cita su fuente. El pico marca los
+              meses de cosecha en que el precio mayorista suele estar más bajo (SIPSA 2023–2026), salvo el aguacate Hass, cuyo pico es el que reporta el
+              Ministerio de Agricultura.
             </p>
             <table className="w-full text-left border-collapse">
               <thead>
@@ -454,13 +456,20 @@ export function SeasonalHarvestView({
                       <td className="sticky left-0 z-10 bg-white py-2.5 pl-4 sm:pl-5 pr-3 font-medium text-slate-900 whitespace-nowrap border-r border-slate-100">{p.name}</td>
                       <td className="py-2.5 px-2 whitespace-nowrap text-slate-600" title={f.participacion ?? undefined}>
                         {f.cultivo} · {f.region.replace('Región ', '').replace('Zona ', '')}
-                        {f.todoElAno && <span className="block text-[10px] text-slate-400">se siembra todo el año; meses de mayor actividad</span>}
+                        {f.nota ? (
+                          <span className="block text-[10px] text-slate-400 whitespace-normal max-w-[220px]">
+                            {f.nota} ·{' '}
+                            <a href={f.url} target="_blank" rel="noreferrer" className="underline" onClick={(e) => e.stopPropagation()} title={f.fuente}>fuente</a>
+                          </span>
+                        ) : (
+                          f.todoElAno && <span className="block text-[10px] text-slate-400">se siembra todo el año; meses de mayor actividad</span>
+                        )}
                       </td>
                       {MONTH_NAMES.map((m, idx) => {
                         const mes = idx + 1;
                         const sie = f.siembra.includes(mes);
                         const cos = f.cosecha.includes(mes);
-                        const pico = cos && p.monthlyCalendar[idx] === 'pico';
+                        const pico = f.pico ? f.pico.includes(mes) : cos && p.monthlyCalendar[idx] === 'pico';
                         const cls = pico
                           ? 'bg-amber-900 text-amber-100'
                           : cos
@@ -489,7 +498,7 @@ export function SeasonalHarvestView({
           <details className="ap-acordeon border-t border-slate-200">
             <summary>
               <span>Productos sin calendario de siembra y cosecha</span>
-              <small>{sinCampo.length} productos que la FAO no tiene para Colombia (frutas, carnes, procesados…). Ver «Precio».</small>
+              <small>{sinCampo.length} productos sin calendario publicado con fuente (varias frutas, carnes, procesados…). Ver «Precio».</small>
             </summary>
             <div className="ap-acordeon-lista">
               {sinCampo.map((p) => (

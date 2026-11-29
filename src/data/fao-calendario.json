@@ -1,5 +1,5 @@
 {
-"fuente": "FAO – Crop Calendar, Colombia (actualizado 19/03/2025)",
+"fuente": "FAO – Crop Calendar Colombia (19/03/2025); frutas: MADR, SENA–UNAL y literatura técnica citada por producto",
 "url": "https://cropcalendar.apps.fao.org/#/home?id=CO&lang=es",
 "productos": {
 "papa-pastusa": {
@@ -1389,6 +1389,198 @@
 12
 ],
 "todoElAno": false
+},
+"mango-tommy": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-comun": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-de-azucar": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-manzano": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-reina": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"sipsa-mango-yulima": {
+"cultivo": "Mango",
+"region": "Tolima y Cundinamarca",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+4,
+5,
+6,
+7,
+11,
+12
+],
+"todoElAno": false,
+"fuente": "SENA – Universidad Nacional, «El Mango: manejo postcosecha» (1995), con datos del Ministerio de Agricultura (1992)",
+"url": "https://core.ac.uk/download/232126939.pdf",
+"nota": "Cosecha en abril–julio y noviembre–enero; datos de 1992"
+},
+"aguacate-hass": {
+"cultivo": "Aguacate Hass",
+"region": "Antioquia, Caldas y Eje Cafetero",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"todoElAno": true,
+"fuente": "Ministerio de Agricultura (MADR), cadena del aguacate, con datos EVA–Asohofrucol",
+"url": "https://imgcdn.larepublica.co/cms/2018/09/26180443/Aguacate.pdf?w=auto",
+"nota": "Hay fruta todo el año; el pico de cosecha va de octubre a enero",
+"pico": [
+10,
+11,
+12,
+1
+]
+},
+"mora-castilla": {
+"cultivo": "Mora",
+"region": "Andina",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"todoElAno": true,
+"fuente": "Revista Colombiana de Ciencias Hortícolas (UPTC)",
+"url": "https://revistas.uptc.edu.co/index.php/ciencias_horticolas/article/download/4457/pdf/12323",
+"nota": "Cosecha semanal continua, con épocas de mayor producción"
+},
+"lulo-castilla": {
+"cultivo": "Lulo",
+"region": "Andina",
+"participacion": null,
+"siembra": [],
+"cosecha": [
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12
+],
+"todoElAno": true,
+"fuente": "Trabajo de grado sobre producción de lulo en Colombia (core.ac.uk)",
+"url": "https://core.ac.uk/download/334811861.pdf",
+"nota": "Cosecha continua hasta por tres años desde que empieza"
 }
 }
 }
