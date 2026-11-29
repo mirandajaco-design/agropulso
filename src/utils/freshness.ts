@@ -151,6 +151,17 @@ export function evaluateDateSeasonality(
   product: AgriculturalProduct,
   plannedDateStr: string
 ): DateSeasonEvaluation {
+  // Sin serie de precios del SIPSA no hay temporada que evaluar.
+  if (product.sinCalendario) {
+    return {
+      status: 'baja',
+      shortLabel: 'Sin dato de temporada',
+      detail: 'El SIPSA no tiene serie mensual suficiente para este producto',
+      badgeClass: 'bg-slate-50 text-slate-700 border-slate-200',
+      isRecommendedForDate: false,
+      isArrivingForDate: false,
+    };
+  }
   // Carnes y pollo no se marcan como temporada ni como recomendadas.
   if (product.category === 'Carnes y Pollo') {
     return {
@@ -181,8 +192,8 @@ function evaluateSeasonalityByCalendar(
   if (stage === 'pico') {
     return {
       status: 'pico',
-      shortLabel: `En pico (${monthName})`,
-      detail: 'Mejor frescura y precio más bajo para esa fecha',
+      shortLabel: `Precio más bajo (${monthName})`,
+      detail: 'Según el SIPSA, es de sus meses más baratos del año',
       badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
       isRecommendedForDate: true,
       isArrivingForDate: false,
@@ -193,10 +204,10 @@ function evaluateSeasonalityByCalendar(
     const comingPeak = nextStage === 'pico';
     return {
       status: 'cosecha',
-      shortLabel: `En cosecha (${monthName})`,
+      shortLabel: `Precio bajo (${monthName})`,
       detail: comingPeak
-        ? `Disponible y entra en pico en ${nextMonthName}`
-        : 'Buena disponibilidad y precio estable',
+        ? `Precio bajo; suele bajar más en ${nextMonthName}`
+        : 'Según el SIPSA, suele estar por debajo de su promedio',
       badgeClass: 'bg-sky-50 text-sky-800 border-sky-200',
       isRecommendedForDate: true,
       isArrivingForDate: comingPeak,
@@ -221,10 +232,10 @@ function evaluateSeasonalityByCalendar(
     }
     return {
       status: 'llega_fecha',
-      shortLabel: `Llega en ${arrivalMonth}`,
+      shortLabel: `Baja en ${arrivalMonth}`,
       detail:
         product.upcomingEstimate ??
-        `Nueva cosecha entra en ${arrivalMonth}; conviene revisar fecha`,
+        `Según el SIPSA, el precio suele bajar en ${arrivalMonth}`,
       badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
       isRecommendedForDate: false,
       isArrivingForDate: true,
@@ -244,8 +255,8 @@ function evaluateSeasonalityByCalendar(
 
   return {
     status: 'baja',
-    shortLabel: `Oferta baja (${monthName})`,
-    detail: `Fuera de pico; vuelve a cosecha fuerte en ${nextHarvest}`,
+    shortLabel: `Precio alto (${monthName})`,
+    detail: `Según el SIPSA, suele bajar en ${nextHarvest}`,
     badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
     isRecommendedForDate: false,
     isArrivingForDate: false,

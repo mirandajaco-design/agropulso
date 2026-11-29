@@ -359,7 +359,7 @@ export function ConsumerMarketListSection({
                     className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 min-h-[38px] text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${theme.primaryBtnClass}`}
                   >
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                    Sugerir en temporada
+                    Sugerir lo más barato del mes
                   </button>
                   {/* Siempre presente: si aparece/desaparece, la tabla de abajo se mueve. */}
                   <button
@@ -405,7 +405,7 @@ export function ConsumerMarketListSection({
                 Fecha del mercado
               </label>
               <p className="text-xs text-slate-500 mt-0.5">
-                {summary.inSeasonCount} en cosecha · {summary.arrivingCount} llegan pronto
+                {summary.inSeasonCount} a precio bajo · {summary.arrivingCount} bajan pronto
               </p>
             </div>
             <input

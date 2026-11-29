@@ -196,7 +196,7 @@ export function MarketListView({
 
         <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-4">
           <div className="flex items-center justify-between gap-1 text-xs sm:text-xs text-slate-500">
-            <span className="truncate">En temporada para tu fecha</span>
+            <span className="truncate">A precio bajo en tu fecha</span>
             <Sprout className="w-3.5 h-3.5 text-lime-700 shrink-0" />
           </div>
           <div className="mt-1 font-mono text-lg sm:text-2xl font-bold text-slate-900 tabular-nums">
