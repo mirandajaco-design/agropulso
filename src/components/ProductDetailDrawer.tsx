@@ -565,10 +565,7 @@ export function ProductDetailDrawer({
                     {formatCurrency(retailPound)}
                     <span className="text-xs font-normal text-slate-500">/lb</span>
                   </div>
-                  <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
-                    Antes: {formatCurrency(pricePerPound(product.previousRetailPrice))}/lb ·{' '}
-                    {formatTimeAgo(product.lastUpdated)}
-                  </div>
+                  <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">Precio estimado · no oficial</div>
                   <div className="text-xs font-mono font-medium text-slate-700 tabular-nums mt-1">
                     {formatCurrency(product.retailPrice)}
                     <span className="text-xs font-normal text-slate-500">
@@ -607,10 +604,7 @@ export function ProductDetailDrawer({
                       {formatCurrency(product.wholesalePrice)}
                       <span className="text-xs font-normal text-slate-500">/kg</span>
                     </div>
-                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
-                      Antes: {formatCurrency(product.previousWholesalePrice)}/kg ·{' '}
-                      {formatTimeAgo(product.lastUpdated)}
-                    </div>
+                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{product.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
                     <div className={`text-xs font-mono font-medium ${theme.textDarkClass} tabular-nums mt-0.5`}>
                       {formatCurrency(wholesalePound)}
                       <span className="text-xs font-normal text-slate-500">
@@ -630,10 +624,7 @@ export function ProductDetailDrawer({
                       {formatCurrency(product.retailPrice)}
                       <span className="text-xs font-normal text-slate-500">/kg</span>
                     </div>
-                    <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
-                      Antes: {formatCurrency(product.previousRetailPrice)}/kg ·{' '}
-                      {formatTimeAgo(product.lastUpdated)}
-                    </div>
+                    <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">Precio estimado · no oficial</div>
                     <div className="text-xs font-mono font-medium text-slate-800 tabular-nums mt-0.5">
                       {formatCurrency(retailPound)}
                       <span className="text-xs font-normal text-slate-500">

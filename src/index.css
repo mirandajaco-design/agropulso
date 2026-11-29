@@ -737,3 +737,5 @@ input {
 .ap-buscar{display:flex;align-items:center;gap:.4rem;border:1.5px solid #1E1E1E;border-radius:3px;background:#FBF9F4;padding:.35rem .6rem;min-width:240px}
 .ap-buscar input{background:transparent;outline:none;font-size:14px;width:100%}
 .ap-select{border:1.5px solid #1E1E1E;border-radius:3px;background:#FBF9F4;padding:.4rem .6rem;font-size:14px}
+.ap-sin-dato-bloque{display:flex;flex-direction:column;justify-content:center;gap:.35rem;padding:1.2rem 1.4rem;border:1.5px dashed #8a8170;border-radius:6px;background:#FBF9F4;color:#4a443a;font-size:14px}
+.ap-sin-dato-bloque strong{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:18px;color:#1E1E1E}

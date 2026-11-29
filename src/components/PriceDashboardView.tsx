@@ -34,7 +34,6 @@ import {
   type ChartTimeframe,
 } from './HistoricalPriceChart.tsx';
 import { ProduceVisual } from './ProduceVisual.tsx';
-import { PredictionSection } from './PredictionSection.tsx';
 import {
   MarketMovementSection,
   type LiveTickMovement,
@@ -111,7 +110,7 @@ export function PriceDashboardView({
   const [unitMode, setUnitMode] = useState<'kg' | 'libra' | 'empaque'>(() =>
     sector === 'mayorista' ? 'kg' : 'libra'
   );
-  const [chartTimeframe, setChartTimeframe] = useState<ChartTimeframe>('1M');
+  const [chartTimeframe, setChartTimeframe] = useState<ChartTimeframe>('1A');
   const effectiveUnitMode: 'kg' | 'libra' | 'empaque' =
     isConsumer && unitMode === 'empaque' ? 'libra' : unitMode;
   const unitScale: 'kg' | 'libra' = effectiveUnitMode === 'libra' ? 'libra' : 'kg';
@@ -771,9 +770,7 @@ export function PriceDashboardView({
                             <div className={`font-mono font-bold ${isConsumer ? theme.textClass : 'text-slate-900'} tabular-nums truncate`}>
                               {formatCurrency(retailDisplay)}
                             </div>
-                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">
-                              Antes: {formatCurrency(prevRetailDisplay)} · {timeAgoLabel}
-                            </div>
+                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">Precio estimado · no oficial</div>
                             <div className="font-mono text-xs text-slate-400 tabular-nums truncate">
                               {effectiveUnitMode === 'libra'
                                 ? `${formatCurrency(p.retailPrice)}/kg`
@@ -834,9 +831,7 @@ export function PriceDashboardView({
                             <div className={`font-mono font-bold ${theme.textClass} tabular-nums truncate`}>
                               {formatCurrency(wholesaleDisplay)}
                             </div>
-                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">
-                              Antes: {formatCurrency(prevWholesaleDisplay)} · {timeAgoLabel}
-                            </div>
+                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">{p.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
                           </div>
 
                           <div className="min-w-0">
@@ -852,9 +847,7 @@ export function PriceDashboardView({
                             <div className="font-mono font-bold text-slate-900 tabular-nums truncate">
                               {formatCurrency(retailDisplay)}
                             </div>
-                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">
-                              Antes: {formatCurrency(prevRetailDisplay)}
-                            </div>
+                            <div className="font-mono text-xs text-slate-500 tabular-nums truncate">Precio estimado · no oficial</div>
                             <div className={`font-mono text-xs ${isTendero ? theme.textClass : 'text-slate-500'} tabular-nums truncate`}>
                               {isTendero
                                 ? `Margen +${formatCurrency(marginDisplay)}`
@@ -1151,9 +1144,7 @@ export function PriceDashboardView({
                         {!isConsumer && (
                           <td className={`py-3 px-2 text-right font-mono font-semibold ${theme.textClass} tabular-nums whitespace-nowrap`}>
                             <div>{formatCurrency(wholesaleDisplay)}</div>
-                            <div className="text-xs font-normal text-slate-500">
-                              Antes: {formatCurrency(prevWholesaleDisplay)} · {timeAgoLabel}
-                            </div>
+                            <div className="text-xs font-normal text-slate-500">{p.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
                             <div className="text-xs font-normal text-slate-400">
                               {effectiveUnitMode === 'empaque'
                                 ? `${formatCurrency(p.wholesalePrice)}/kg · ${formatCurrency(pricePerPound(p.wholesalePrice))}/lb`
@@ -1166,9 +1157,7 @@ export function PriceDashboardView({
 
                         <td className={`py-3 px-2 text-right font-mono font-semibold ${isConsumer ? theme.textClass : 'text-slate-900'} tabular-nums whitespace-nowrap`}>
                           <div>{formatCurrency(retailDisplay)}</div>
-                          <div className="text-xs font-normal text-slate-500">
-                            Antes: {formatCurrency(prevRetailDisplay)} · {timeAgoLabel}
-                          </div>
+                          <div className="text-xs font-normal text-slate-500">Precio estimado · no oficial</div>
                           <div className="text-xs font-normal text-slate-400">
                             {effectiveUnitMode === 'libra'
                               ? `${formatCurrency(p.retailPrice)}/kg`
@@ -1568,15 +1557,7 @@ export function PriceDashboardView({
                         )}
                         {unitScale === 'libra' ? '/lb (500 g)' : '/kg'}
                       </div>
-                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
-                        Antes:{' '}
-                        {formatCurrency(
-                          unitScale === 'libra'
-                            ? pricePerPound(selectedProduct.previousRetailPrice)
-                            : selectedProduct.previousRetailPrice
-                        )}{' '}
-                        · {formatTimeAgo(selectedProduct.lastUpdated)}
-                      </div>
+                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">Precio estimado · no oficial</div>
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
                         {unitScale === 'libra'
                           ? `Por kg: ${formatCurrency(selectedProduct.retailPrice)}`
@@ -1637,20 +1618,7 @@ export function PriceDashboardView({
                           </>
                         )}
                       </div>
-                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
-                        Antes:{' '}
-                        {effectiveUnitMode === 'empaque'
-                          ? formatCurrency(
-                              selectedProduct.previousWholesalePrice *
-                                selectedProduct.wholesalePackKg
-                            )
-                          : formatCurrency(
-                              unitScale === 'libra'
-                                ? pricePerPound(selectedProduct.previousWholesalePrice)
-                                : selectedProduct.previousWholesalePrice
-                            )}{' '}
-                        · {formatTimeAgo(selectedProduct.lastUpdated)}
-                      </div>
+                      <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{selectedProduct.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
                         Empaque ({selectedProduct.wholesalePackKg} kg):{' '}
                         <span className={`font-semibold ${theme.textDarkClass}`}>
@@ -1676,15 +1644,7 @@ export function PriceDashboardView({
                         )}
                         {unitScale === 'libra' ? '/lb' : '/kg'}
                       </div>
-                      <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
-                        Antes:{' '}
-                        {formatCurrency(
-                          unitScale === 'libra'
-                            ? pricePerPound(selectedProduct.previousRetailPrice)
-                            : selectedProduct.previousRetailPrice
-                        )}{' '}
-                        · {formatTimeAgo(selectedProduct.lastUpdated)}
-                      </div>
+                      <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">Precio estimado · no oficial</div>
                       <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
                         {isTendero ? (
                           <>
@@ -1787,7 +1747,7 @@ export function PriceDashboardView({
                 </div>
 
                 <div className="grid grid-cols-5 sm:flex items-center gap-1 p-0.5 bg-slate-100 rounded-lg">
-                  {(['1M', '3M', '6M', '1A', '3A'] as ChartTimeframe[]).map(
+                  {(['3M', '6M', '1A', '3A'] as ChartTimeframe[]).map(
                     (tf) => (
                       <button
                         key={tf}
@@ -1877,17 +1837,6 @@ export function PriceDashboardView({
           </section>
         )}
       </div>
-
-      {/* Predicción a 7 días (solo Mayorista y Tendero; oculta para Consumidor) */}
-      {selectedProduct && !isConsumer && (
-        <PredictionSection
-          sector={sector}
-          products={products}
-          selectedProduct={selectedProduct}
-          onSelectProduct={onSelectProduct}
-          unitScale={unitScale}
-        />
-      )}
 
       {/* Movimiento del mercado */}
       <MarketMovementSection
