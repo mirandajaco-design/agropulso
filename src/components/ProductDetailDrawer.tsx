@@ -27,6 +27,8 @@ import {
   formatSpreadPct,
   formatTimeAgo,
   pricePerPound,
+  etiquetaFuente,
+  lineaCorabastos,
 } from '../utils/formatters.ts';
 import { ProduceVisual } from './ProduceVisual.tsx';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
@@ -608,7 +610,7 @@ export function ProductDetailDrawer({
                       {formatCurrency(product.wholesalePrice)}
                       <span className="text-xs font-normal text-slate-500">/kg</span>
                     </div>
-                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{product.verified ? 'SIPSA · semana 21–27 nov' : 'Sin dato oficial'}</div>
+                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(product)}{lineaCorabastos(product.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(product.corabastos)}</span>}</div>
                     <div className={`text-xs font-mono font-medium ${theme.textDarkClass} tabular-nums mt-0.5`}>
                       {formatCurrency(wholesalePound)}
                       <span className="text-xs font-normal text-slate-500">

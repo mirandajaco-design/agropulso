@@ -139,3 +139,21 @@ export function formatTend(value: number): string {
   if (v === -1) return '▼ Baja poco';
   return '= Estable';
 }
+
+/** Etiqueta de la fuente del precio mayorista. */
+export function etiquetaFuente(p: { verified?: boolean; source?: string | null }): string {
+  if (!p.verified) return 'Sin dato oficial';
+  if (p.source === 'Corabastos') return 'Corabastos · 27 nov';
+  if (p.source?.includes('mensual')) return 'SIPSA · octubre';
+  return 'SIPSA · semana 21–27 nov';
+}
+
+/** Línea corta con el precio del boletín diario de Corabastos. */
+export function lineaCorabastos(c: { porKg: number | null; primera: number; empaque: string; cant: number; variacion: string } | null | undefined): string | null {
+  if (!c) return null;
+  const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
+  const v = /baj/i.test(c.variacion) ? ' ▼' : /sub/i.test(c.variacion) ? ' ▲' : '';
+  if (c.porKg) return `Corabastos hoy ${fmt(c.porKg)}/kg${v}`;
+  const unidad = c.cant > 1 ? ` (${fmt(c.primera / c.cant)} c/u)` : '';
+  return `Corabastos hoy ${fmt(c.primera)} ${c.empaque}${unidad}${v}`;
+}

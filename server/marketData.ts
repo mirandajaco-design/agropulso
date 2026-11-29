@@ -21,6 +21,9 @@ import SIPSA_EXTRA from '../src/data/sipsa-extra.json';
 import TCAC from '../src/data/tcac.json';
 import ORIGEN from '../src/data/origen.json';
 import SIPSA_P from '../src/data/sipsa-p.json';
+import CORABASTOS from '../src/data/corabastos.json';
+type CoraRow = { nombre: string; empaque: string; extra: number; primera: number; porKg: number | null; variacion: string; cant: number };
+const CORA = (CORABASTOS as unknown as { productos: Record<string, CoraRow> }).productos;
 const SP = SIPSA_P as unknown as Record<string, { mercado: string; anios: Record<string, Record<string, number>> }>;
 const ORIGEN_ROWS = ORIGEN as unknown as Record<string, { ali: string; top: [string, number][]; t: number }>;
 
@@ -1405,8 +1408,48 @@ function aplicarFichaOficial(p: AgriculturalProduct): AgriculturalProduct {
             : 'temporada_baja';
     }
   }
+  // Corabastos (boletín diario): llena el precio de productos sin dato del SIPSA.
+  const cora = CORA[p.id];
+  let base = p;
+  if (cora && !p.verified && cora.porKg) {
+    const k = cora.porKg / p.wholesalePrice;
+    base = {
+      ...p,
+      wholesalePrice: cora.porKg,
+      previousWholesalePrice: cora.porKg,
+      retailPrice: Math.round((p.retailPrice * k) / 10) * 10,
+      previousRetailPrice: Math.round((p.retailPrice * k) / 10) * 10,
+      historicalAvgWholesale: cora.porKg,
+      verified: true,
+      source: 'Corabastos',
+      lastUpdated: '2026-11-27T12:00:00-05:00',
+    };
+  }
+  // Historial: si no hay boletín mensual, se usa la serie SIPSA-P 2023–2024 del mismo mercado.
+  if (!base.realHistory && sp) {
+    const ratio = base.retailPrice / base.wholesalePrice;
+    const puntos = Object.entries(sp.anios)
+      .flatMap(([anio, meses]) => Object.entries(meses).map(([m, v]) => [`${anio}-${String(m).padStart(2, '0')}`, v] as const))
+      .sort(([a], [b]) => a.localeCompare(b));
+    base = {
+      ...base,
+      realHistory: true,
+      historyNota: `SIPSA-P mensual, ${sp.mercado}, 2023–2024 · noviembre 2026: precio de esta semana`,
+      monthlyHistory: [...puntos, ['2026-11', base.wholesalePrice] as const].map(([k, v], _i, arr) => ({
+        date: `${k}-01`,
+        label: `${MESES_CORTO[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`,
+        wholesale: v,
+        retail: Math.round((v * ratio) / 10) * 10,
+        seasonalAvgWholesale: Math.round(
+          arr.filter(([k2]) => k2.slice(5, 7) === k.slice(5, 7)).reduce((a, [, x]) => a + x, 0) /
+            arr.filter(([k2]) => k2.slice(5, 7) === k.slice(5, 7)).length
+        ),
+      })),
+    };
+  }
   return {
-    ...p,
+    ...base,
+    corabastos: cora ?? null,
     monthlyCalendar: calendario,
     seasonStatus: estado,
     seasonWindow: ventana,
