@@ -40,6 +40,7 @@ export interface ProductCharacteristics {
   flavorProfile: string;
   buyerTipWholesale: string;
   buyerTipRetail: string;
+  origenNota?: string;
 }
 
 export interface IndividualUnitSpec {

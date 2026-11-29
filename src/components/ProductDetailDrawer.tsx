@@ -802,7 +802,10 @@ export function ProductDetailDrawer({
                   {isConsumer ? '¿De dónde viene?' : 'Regiones de origen'}
                 </div>
                 <div className="font-medium text-slate-900 mt-1">
-                  {product.characteristics.originRegions.length ? product.characteristics.originRegions.join(' · ') : 'Sin dato (pendiente: procedencia SIPSA)'}
+                  {product.characteristics.originRegions.length ? product.characteristics.originRegions.join(' · ') : 'Sin dato en el SIPSA'}
+                  {product.characteristics.origenNota && (
+                    <div className="text-[11px] font-normal text-slate-500 mt-1">{product.characteristics.origenNota}</div>
+                  )}
                 </div>
               </div>
               <div className="border border-slate-200 rounded-lg p-3">
