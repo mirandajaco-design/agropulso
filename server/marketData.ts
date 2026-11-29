@@ -23,6 +23,8 @@ import ORIGEN from '../src/data/origen.json';
 import SIPSA_P from '../src/data/sipsa-p.json';
 import CORABASTOS from '../src/data/corabastos.json';
 type CoraRow = { nombre: string; empaque: string; extra: number; primera: number; porKg: number | null; variacion: string; cant: number };
+import SIPSA_DIARIO from '../src/data/sipsa-diario.json';
+const DIARIO = SIPSA_DIARIO as unknown as { fecha: string; productos: Record<string, { nombre: string; ciudades: Record<string, { precio: number; var: number | null }> }> };
 const CORA = (CORABASTOS as unknown as { productos: Record<string, CoraRow> }).productos;
 const SP = SIPSA_P as unknown as Record<string, { mercado: string; anios: Record<string, Record<string, number>> }>;
 const ORIGEN_ROWS = ORIGEN as unknown as Record<string, { ali: string; top: [string, number][]; t: number }>;
@@ -1450,6 +1452,14 @@ function aplicarFichaOficial(p: AgriculturalProduct): AgriculturalProduct {
   return {
     ...base,
     corabastos: cora ?? null,
+    sipsaDiario: DIARIO.productos[p.id]
+      ? {
+          fecha: DIARIO.fecha,
+          ciudades: Object.entries(DIARIO.productos[p.id].ciudades)
+            .map(([ciudad, v]) => ({ ciudad, precio: v.precio, var: v.var }))
+            .sort((a, b) => a.precio - b.precio),
+        }
+      : null,
     monthlyCalendar: calendario,
     seasonStatus: estado,
     seasonWindow: ventana,

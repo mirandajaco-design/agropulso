@@ -157,3 +157,11 @@ export function lineaCorabastos(c: { porKg: number | null; primera: number; empa
   const unidad = c.cant > 1 ? ` (${fmt(c.primera / c.cant)} c/u)` : '';
   return `Corabastos hoy ${fmt(c.primera)} ${c.empaque}${unidad}${v}`;
 }
+
+export function lineaSipsaDiario(d: { fecha: string; ciudades: { ciudad: string; precio: number; var: number | null }[] } | null | undefined): string | null {
+  if (!d) return null;
+  const bog = d.ciudades.find((c) => c.ciudad.startsWith('Bogotá'));
+  if (!bog) return null;
+  const v = bog.var === null ? '' : bog.var === 0 ? ' (= día anterior)' : ` (${bog.var > 0 ? '▲ +' : '▼ '}${bog.var.toLocaleString('es-CO')} %)`;
+  return `SIPSA diario 27 nov: $${bog.precio.toLocaleString('es-CO')}/kg${v}`;
+}

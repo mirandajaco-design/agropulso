@@ -28,7 +28,7 @@ import {
   formatTimeAgo,
   pricePerPound,
   etiquetaFuente,
-  lineaCorabastos,
+  lineaCorabastos, lineaSipsaDiario,
 } from '../utils/formatters.ts';
 import { ProduceVisual } from './ProduceVisual.tsx';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
@@ -610,7 +610,7 @@ export function ProductDetailDrawer({
                       {formatCurrency(product.wholesalePrice)}
                       <span className="text-xs font-normal text-slate-500">/kg</span>
                     </div>
-                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(product)}{lineaCorabastos(product.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(product.corabastos)}</span>}</div>
+                    <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">{etiquetaFuente(product)}{lineaCorabastos(product.corabastos) && <span className="block text-[11px] text-slate-500">{lineaCorabastos(product.corabastos)}</span>}{lineaSipsaDiario(product.sipsaDiario) && <span className="block text-[11px] text-slate-500">{lineaSipsaDiario(product.sipsaDiario)}</span>}</div>
                     <div className={`text-xs font-mono font-medium ${theme.textDarkClass} tabular-nums mt-0.5`}>
                       {formatCurrency(wholesalePound)}
                       <span className="text-xs font-normal text-slate-500">
@@ -655,6 +655,26 @@ export function ProductDetailDrawer({
                   </div>
                 </div>
 
+                {product.sipsaDiario && (
+                  <details className="ap-acordeon border border-slate-200 rounded-lg px-4 py-3 text-xs">
+                    <summary className="cursor-pointer font-medium text-slate-700">
+                      Precio mayorista hoy en {product.sipsaDiario.ciudades.length} ciudades (SIPSA diario, {product.sipsaDiario.fecha})
+                    </summary>
+                    <table className="w-full mt-2 font-mono tabular-nums">
+                      <thead><tr className="text-slate-500 font-sans"><th className="text-left font-normal">Mercado</th><th className="text-right font-normal">$/kg</th><th className="text-right font-normal">vs día anterior</th></tr></thead>
+                      <tbody>
+                        {product.sipsaDiario.ciudades.map((c, i) => (
+                          <tr key={c.ciudad} className="border-t border-slate-100">
+                            <td className="font-sans py-1">{c.ciudad}{i === 0 && <span className="ml-1 text-emerald-700">· más barato</span>}</td>
+                            <td className="text-right">{formatCurrency(c.precio)}</td>
+                            <td className={`text-right ${c.var && c.var > 0 ? 'text-rose-700' : c.var && c.var < 0 ? 'text-emerald-700' : 'text-slate-500'}`}>{c.var === null ? 'n.d.' : `${c.var > 0 ? '+' : ''}${c.var.toLocaleString('es-CO')} %`}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                    <p className="mt-2 text-slate-500 font-sans">Fuente: DANE – SIPSA, boletín diario de precios mayoristas. Precio de la calidad más común, por kilo.</p>
+                  </details>
+                )}
                 {/* Valor promedio individual */}
                 <div className="border border-slate-200 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div>
