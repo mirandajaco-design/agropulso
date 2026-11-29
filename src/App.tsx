@@ -795,7 +795,7 @@ export default function App() {
             : {
                 productId: id,
                 selected: true,
-                quantity: 2,
+                quantity: 1,
                 unit: 'libra' as const,
                 purchasedAt: null,
                 consumed: false,
