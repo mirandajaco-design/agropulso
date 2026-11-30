@@ -15,6 +15,11 @@ export const MONTH_NAMES = [
   'Dic',
 ];
 
+export const MONTH_FULL = [
+  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',
+];
+
 export const CURRENT_MONTH_INDEX = 10; // Noviembre (0-indexed)
 
 export function formatCurrency(value: number): string {
