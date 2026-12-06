@@ -10,6 +10,24 @@ const OFERTA = (OFERTA_JSON as unknown as { productos: Record<string, Oferta> })
 const OFERTA_URL = 'https://microdatos.dane.gov.co/index.php/catalog/697/get-microdata';
 // Si hay dato DANE reciente, reemplaza las fuentes bibliográficas de frutas (mango, mora, lulo, aguacate).
 const calFao = (id: string): FaoCal | undefined => (FAO[id] && !(FAO[id].nota && OFERTA[id]) ? FAO[id] : undefined);
+const picoOferta = (o: Oferta | undefined) => (o && o.alta.length ? o.indice.indexOf(Math.max(...o.indice)) + 1 : null);
+
+type EstadoMes = { sie: boolean; cos: boolean; pico: boolean; baja: boolean };
+function estadoMes(p: AgriculturalProduct, mes: number): EstadoMes {
+  const f = calFao(p.id);
+  if (f) {
+    const cos = f.cosecha.includes(mes);
+    return {
+      sie: f.siembra.includes(mes),
+      cos,
+      pico: f.pico ? f.pico.includes(mes) : cos && p.monthlyCalendar[mes - 1] === 'pico',
+      baja: false,
+    };
+  }
+  const o = OFERTA[p.id];
+  if (!o) return { sie: false, cos: false, pico: false, baja: false };
+  return { sie: false, cos: o.alta.includes(mes), pico: mes === picoOferta(o), baja: o.baja.includes(mes) };
+}
 const SIN_COSECHA = new Set(['Carnes y Pollo', 'Pescados', 'Huevos y Lácteos', 'Procesados']);
 import {
   Apple,
@@ -27,6 +45,7 @@ import type {
 } from '../types/market.ts';
 import {
   CURRENT_MONTH_INDEX,
+  MONTH_FULL,
   MONTH_NAMES,
   MONTH_STAGE_META,
   SEASON_STATUS_META,
@@ -69,6 +88,7 @@ export function SeasonalHarvestView({
 
   const [activeTab, setActiveTab] = useState<SeasonTab>('all');
   const [vista, setVista] = useState<'precio' | 'campo'>('campo');
+  const [campoFiltro, setCampoFiltro] = useState<'todos' | 'cos' | 'pico' | 'sie' | 'baja'>('todos');
   const [cardsMin, toggleCardsMin] = useWindowMinimized('seasons_cards');
   const [matrixMin, toggleMatrixMin] = useWindowMinimized('seasons_matrix');
 
@@ -96,6 +116,22 @@ export function SeasonalHarvestView({
   const tieneCampo = (p: AgriculturalProduct) => Boolean(calFao(p.id)) || (Boolean(OFERTA[p.id]) && !SIN_COSECHA.has(p.category));
   const conCampo = useMemo(() => products.filter(tieneCampo).sort((a, b) => a.name.localeCompare(b.name, 'es')), [products]);
   const sinCampo = useMemo(() => products.filter((p) => !tieneCampo(p)), [products]);
+  const MES_ACTUAL = CURRENT_MONTH_INDEX + 1;
+  const conteoCampo = useMemo(() => {
+    const c = { cos: 0, pico: 0, sie: 0, baja: 0 };
+    conCampo.forEach((p) => {
+      const e = estadoMes(p, MES_ACTUAL);
+      if (e.cos) c.cos++;
+      if (e.pico) c.pico++;
+      if (e.sie) c.sie++;
+      if (e.baja) c.baja++;
+    });
+    return c;
+  }, [conCampo, MES_ACTUAL]);
+  const filasCampo = useMemo(
+    () => (campoFiltro === 'todos' ? conCampo : conCampo.filter((p) => estadoMes(p, MES_ACTUAL)[campoFiltro])),
+    [conCampo, campoFiltro, MES_ACTUAL]
+  );
 
   return (
     <div className="space-y-4 sm:space-y-6">
@@ -440,11 +476,39 @@ export function SeasonalHarvestView({
             <p className="px-4 sm:px-5 py-2 text-xs text-slate-500 border-b border-slate-100">
               Con siembra (S): calendario de cultivos de la FAO para Colombia (19/03/2025;{' '}
               <a href={FAO_URL} target="_blank" rel="noreferrer" className="underline">ver fuente</a>), región que más produce; su pico es el mes de cosecha con
-              precio SIPSA más bajo. Filas «Llegada a centrales»: meses en que llega al menos 10 % más que el promedio del año a las 32 centrales mayoristas del
+              precio SIPSA más bajo. Filas «Llegada a centrales»: meses en que llega al menos 10 % más que el promedio del año a las centrales mayoristas del
               país, igual en 2023, 2024 y 2025 (DANE, abastecimiento SIPSA;{' '}
               <a href={OFERTA_URL} target="_blank" rel="noreferrer" className="underline">microdatos</a>); el pico es el mes de mayor llegada. Indica la
               temporada de cosecha, aunque diciembre también sube por demanda. Pasa el cursor por un mes para ver de qué departamento viene.
             </p>
+            {/* Filtro por lo que pasa este mes: evita recorrer filas que ahora no dicen nada */}
+            <div className="px-4 sm:px-5 py-3 border-b border-slate-100 flex flex-wrap items-center gap-x-2 gap-y-2">
+              <span className="text-[11px] uppercase tracking-wide text-slate-500 font-medium mr-1">
+                En {MONTH_FULL[CURRENT_MONTH_INDEX]}
+              </span>
+              {([
+                ['todos', 'Todos', conCampo.length],
+                ['cos', 'En cosecha', conteoCampo.cos],
+                ['pico', 'En su pico', conteoCampo.pico],
+                ['sie', 'En siembra', conteoCampo.sie],
+                ['baja', 'Poca oferta', conteoCampo.baja],
+              ] as const).map(([k, label, n]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setCampoFiltro(k)}
+                  aria-pressed={campoFiltro === k}
+                  disabled={n === 0}
+                  className={`px-2.5 py-1 min-h-[30px] text-xs font-medium rounded-full border whitespace-nowrap cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-default ${
+                    campoFiltro === k
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+                  }`}
+                >
+                  {label} <span className="opacity-70 font-mono">{n}</span>
+                </button>
+              ))}
+            </div>
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50 text-xs font-medium text-slate-500">
@@ -456,10 +520,10 @@ export function SeasonalHarvestView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-xs">
-                {conCampo.map((p) => {
+                {filasCampo.map((p) => {
                   const f = calFao(p.id);
                   const o = OFERTA[p.id];
-                  const maxMes = o && o.alta.length ? o.indice.indexOf(Math.max(...o.indice)) + 1 : null;
+                  const maxMes = picoOferta(o);
                   return (
                     <tr key={p.id} onClick={() => onInspectProduct(p)} className="hover:bg-slate-50/80 cursor-pointer transition-colors">
                       <td className="sticky left-0 z-10 bg-white py-2.5 pl-4 sm:pl-5 pr-3 font-medium text-slate-900 whitespace-nowrap border-r border-slate-100">{p.name}</td>
@@ -531,6 +595,11 @@ export function SeasonalHarvestView({
                 })}
               </tbody>
             </table>
+            {filasCampo.length === 0 && (
+              <p className="px-4 sm:px-5 py-6 text-sm text-slate-500">
+                Ningún producto está en ese estado en {MONTH_FULL[CURRENT_MONTH_INDEX].toLowerCase()}.
+              </p>
+            )}
           </div>
         )}
         {!matrixMin && vista === 'campo' && sinCampo.length > 0 && (
