@@ -24,7 +24,7 @@ import SIPSA_P from '../src/data/sipsa-p.json';
 import CORABASTOS from '../src/data/corabastos.json';
 type CoraRow = { nombre: string; empaque: string; extra: number; primera: number; porKg: number | null; variacion: string; cant: number };
 import TIENDAS from '../src/data/tiendas.json';
-const TIENDAS_D = TIENDAS as unknown as { fecha: string; url: string; productos: Record<string, { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha?: string; url?: string; promo?: boolean }[]> };
+const TIENDAS_D = TIENDAS as unknown as { fecha: string; url: string; productos: Record<string, { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha?: string; url?: string; promo?: boolean; ciudad?: string; mayor?: number | null; mayorPorKg?: number | null; mayorDesde?: string | null }[]> };
 import SIPSA_DIARIO from '../src/data/sipsa-diario.json';
 const DIARIO = SIPSA_DIARIO as unknown as { fecha: string; productos: Record<string, { nombre: string; ciudades: Record<string, { precio: number; var: number | null }> }> };
 const CORA = (CORABASTOS as unknown as { productos: Record<string, CoraRow> }).productos;

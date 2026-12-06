@@ -27,7 +27,7 @@ import {
   formatTimeAgo,
   pricePerPound,
   etiquetaFuente,
-  lineaCorabastos, lineaSipsaDiario, lineaTiendas,
+  lineaCorabastos, lineaSipsaDiario, lineaTiendas, lineaTiendasMayor,
 } from '../utils/formatters.ts';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
 import {
@@ -774,6 +774,7 @@ export function PriceDashboardView({
                             </div>
                             <div className="font-mono text-xs text-slate-500 tabular-nums truncate">Precio estimado · no oficial</div>
                             {isConsumer && lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
+                            {isTendero && lineaTiendasMayor(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Al por mayor: {lineaTiendasMayor(p.tiendas)}</div>}
                             <div className="font-mono text-xs text-slate-400 tabular-nums truncate">
                               {effectiveUnitMode === 'libra'
                                 ? `${formatCurrency(p.retailPrice)}/kg`
@@ -852,6 +853,7 @@ export function PriceDashboardView({
                             </div>
                             <div className="font-mono text-xs text-slate-500 tabular-nums truncate">Precio estimado · no oficial</div>
                             {isConsumer && lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
+                            {isTendero && lineaTiendasMayor(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Al por mayor: {lineaTiendasMayor(p.tiendas)}</div>}
                             <div className={`font-mono text-xs ${isTendero ? theme.textClass : 'text-slate-500'} tabular-nums truncate`}>
                               {isTendero
                                 ? `Margen +${formatCurrency(marginDisplay)}`
@@ -1163,6 +1165,7 @@ export function PriceDashboardView({
                           <div>{formatCurrency(retailDisplay)}</div>
                           <div className="text-xs font-normal text-slate-500">Precio estimado · no oficial</div>
                           {isConsumer && lineaTiendas(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(p.tiendas)}</div>}
+                          {isTendero && lineaTiendasMayor(p.tiendas) && <div className="text-[11px] text-sky-800 truncate">Al por mayor: {lineaTiendasMayor(p.tiendas)}</div>}
                           <div className="text-xs font-normal text-slate-400">
                             {effectiveUnitMode === 'libra'
                               ? `${formatCurrency(p.retailPrice)}/kg`
@@ -1564,6 +1567,7 @@ export function PriceDashboardView({
                       </div>
                       <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">Precio estimado · no oficial</div>
                       {isConsumer && lineaTiendas(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</div>}
+                      {isTendero && lineaTiendasMayor(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Al por mayor: {lineaTiendasMayor(selectedProduct.tiendas)}</div>}
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">
                         {unitScale === 'libra'
                           ? `Por kg: ${formatCurrency(selectedProduct.retailPrice)}`
@@ -1652,6 +1656,7 @@ export function PriceDashboardView({
                       </div>
                       <div className="text-xs font-mono text-slate-500 tabular-nums mt-0.5">Precio estimado · no oficial</div>
                       {isConsumer && lineaTiendas(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Supermercado: {lineaTiendas(selectedProduct.tiendas)}</div>}
+                      {isTendero && lineaTiendasMayor(selectedProduct.tiendas) && <div className="text-[11px] text-sky-800 truncate">Al por mayor: {lineaTiendasMayor(selectedProduct.tiendas)}</div>}
                       <div className="text-xs font-mono text-slate-600 tabular-nums mt-0.5">
                         {isTendero ? (
                           <>

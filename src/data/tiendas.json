@@ -1,6 +1,6 @@
 {
 "fecha": "29 nov 2026",
-"fuente": "Precios publicados en d1.com.co y exito.com (Frutas y verduras), consultados el 29 nov 2026",
+"fuente": "Precios publicados en d1.com.co y exito.com (Frutas y verduras), consultados el 29 nov 2026; y en camfitfrutasyverduras.com (Bogotá y alrededores), consultados el 5 dic 2026",
 "url": "https://www.d1.com.co/frutas-y-verduras",
 "productos": {
 "sipsa-arandano": [
@@ -24,6 +24,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Arándanos libra",
+"empaque": "libra (500 g)",
+"precio": 16990,
+"porKg": 33980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "tomate-chonto": [
@@ -47,6 +62,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Tomate chonto libra",
+"empaque": "libra (500 g)",
+"precio": 1690,
+"porKg": 3380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "limon-tahiti": [
@@ -82,6 +112,21 @@
 "unidades": null,
 "fecha": "29 nov 2026",
 "url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Camfit",
+"nombre": "Cebolla cabezona libra",
+"empaque": "libra (500 g)",
+"precio": 1490,
+"porKg": 2980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "platano-harton": [
@@ -105,6 +150,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Plátano libra",
+"empaque": "libra (500 g)",
+"precio": 1990,
+"porKg": 3980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "zanahoria-chantenay": [
@@ -128,6 +188,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Zanahoria libra",
+"empaque": "libra (500 g)",
+"precio": 1190,
+"porKg": 2380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "sipsa-manzana-royal-gala-importada": [
@@ -174,6 +249,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Manzana verde unidad",
+"empaque": "unidad",
+"precio": 2190,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 1950,
+"mayorPorKg": null,
+"mayorDesde": "5 unidades"
 }
 ],
 "cilantro-fresco": [
@@ -197,6 +287,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Cilantro libra",
+"empaque": "libra (500 g)",
+"precio": 5250,
+"porKg": 10500,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "espinaca-fresca": [
@@ -220,6 +325,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Espinaca baby bandeja 200 g",
+"empaque": "bandeja 200 g",
+"precio": 2490,
+"porKg": 12450,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "papa-criolla": [
@@ -243,6 +363,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Papa criolla libra",
+"empaque": "libra (500 g)",
+"precio": 2990,
+"porKg": 5980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "sipsa-cebolla-cabezona-roja": [
@@ -255,6 +390,21 @@
 "unidades": null,
 "fecha": "29 nov 2026",
 "url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Camfit",
+"nombre": "Cebolla morada libra",
+"empaque": "libra (500 g)",
+"precio": 1890,
+"porKg": 3780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "sipsa-kiwi": [
@@ -278,6 +428,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Kiwi libra",
+"empaque": "libra (500 g)",
+"precio": 9790,
+"porKg": 19580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "sipsa-pera-importada": [
@@ -301,6 +466,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Pera chilena unidad",
+"empaque": "unidad",
+"precio": 1790,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 1550,
+"mayorPorKg": null,
+"mayorDesde": "5 unidades"
 }
 ],
 "fresa-nacional": [
@@ -324,6 +504,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Fresa libra",
+"empaque": "libra (500 g)",
+"precio": 4390,
+"porKg": 8780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "naranja-valencia": [
@@ -347,6 +542,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Naranja Valencia libra",
+"empaque": "libra (500 g)",
+"precio": 2190,
+"porKg": 4380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "papa-pastusa": [
@@ -370,6 +580,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Papa gruesa libra",
+"empaque": "libra (500 g)",
+"precio": 1490,
+"porKg": 2980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "aguacate-hass": [
@@ -393,6 +618,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Aguacate Hass libra",
+"empaque": "libra (500 g)",
+"precio": 2990,
+"porKg": 5980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "pina-oro-miel": [
@@ -416,6 +656,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Piña golden libra",
+"empaque": "libra (500 g)",
+"precio": 2490,
+"porKg": 4980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "brocoli-fresco": [
@@ -439,6 +694,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Brócoli libra",
+"empaque": "libra (500 g)",
+"precio": 2190,
+"porKg": 4380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 1790,
+"mayorPorKg": 3580,
+"mayorDesde": "2 unidades"
 }
 ],
 "patilla-sandia": [
@@ -462,6 +732,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Sandía libra",
+"empaque": "libra (500 g)",
+"precio": 1490,
+"porKg": 2980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "ahuyama-zapallo": [
@@ -485,6 +770,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Ahuyama libra",
+"empaque": "libra (500 g)",
+"precio": 2250,
+"porKg": 4500,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "name-espino": [
@@ -497,6 +797,21 @@
 "unidades": 1,
 "fecha": "29 nov 2026",
 "url": "https://www.d1.com.co/frutas-y-verduras"
+},
+{
+"tienda": "Camfit",
+"nombre": "Ñame libra",
+"empaque": "libra (500 g)",
+"precio": 6990,
+"porKg": 13980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "ajo-rosado": [
@@ -520,6 +835,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Ajo 1/2 libra",
+"empaque": "1/2 libra (250 g)",
+"precio": 3350,
+"porKg": 13400,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "cebolla-junca": [
@@ -533,6 +863,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Cebolla larga libra",
+"empaque": "libra (500 g)",
+"precio": 1450,
+"porKg": 2900,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "habichuela-verde": [
@@ -546,6 +891,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Habichuela libra",
+"empaque": "libra (500 g)",
+"precio": 1990,
+"porKg": 3980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "lechuga-batavia": [
@@ -559,6 +919,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Lechuga Batavia unidad",
+"empaque": "unidad",
+"precio": 2390,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 2090,
+"mayorPorKg": null,
+"mayorDesde": "2 unidades"
 }
 ],
 "sipsa-acelga": [
@@ -572,6 +947,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Acelga libra",
+"empaque": "libra (500 g)",
+"precio": 2690,
+"porKg": 5380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 2250,
+"mayorPorKg": 4500,
+"mayorDesde": "2 libras"
 }
 ],
 "coliflor-fresca": [
@@ -585,6 +975,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Coliflor libra",
+"empaque": "libra (500 g)",
+"precio": 2490,
+"porKg": 4980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "tomate-de-arbol": [
@@ -598,6 +1003,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Tomate de árbol libra",
+"empaque": "libra (500 g)",
+"precio": 2690,
+"porKg": 5380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "maracuya-huilense": [
@@ -611,6 +1031,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Maracuyá libra",
+"empaque": "libra (500 g)",
+"precio": 3490,
+"porKg": 6980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "uchuva-exportacion": [
@@ -676,6 +1111,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Pepino cohombro libra",
+"empaque": "libra (500 g)",
+"precio": 1690,
+"porKg": 3380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "pimenton-rojo": [
@@ -689,6 +1139,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Pimentón libra",
+"empaque": "libra (500 g)",
+"precio": 2990,
+"porKg": 5980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "sipsa-chocolo-mazorca": [
@@ -702,6 +1167,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Mazorca bandeja x 3",
+"empaque": "bandeja x 3",
+"precio": 3890,
+"porKg": null,
+"unidades": 3,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "yuca-llanera": [
@@ -715,6 +1195,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Yuca libra",
+"empaque": "libra (500 g)",
+"precio": 2390,
+"porKg": 4780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "arracacha-amarilla": [
@@ -728,6 +1223,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Arracacha libra",
+"empaque": "libra (500 g)",
+"precio": 2190,
+"porKg": 4380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "repollo-blanco": [
@@ -754,6 +1264,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/verduras-y-hortalizas",
 "promo": true
+},
+{
+"tienda": "Camfit",
+"nombre": "Berenjena libra",
+"empaque": "libra (500 g)",
+"precio": 3190,
+"porKg": 6380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "mango-tommy": [
@@ -780,6 +1305,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Granadilla unidad",
+"empaque": "unidad",
+"precio": 1390,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 990,
+"mayorPorKg": null,
+"mayorDesde": "5 unidades"
 }
 ],
 "lulo-castilla": [
@@ -793,6 +1333,21 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": false
+},
+{
+"tienda": "Camfit",
+"nombre": "Lulo libra",
+"empaque": "libra (500 g)",
+"precio": 4190,
+"porKg": 8380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ],
 "guayaba-pera": [
@@ -832,6 +1387,567 @@
 "fecha": "29 nov 2026",
 "url": "https://www.exito.com/mercado/frutas-y-verduras/frutas",
 "promo": true
+}
+],
+"sipsa-banano-bocadillo": [
+{
+"tienda": "Camfit",
+"nombre": "Banano bocadillo libra",
+"empaque": "libra (500 g)",
+"precio": 2750,
+"porKg": 5500,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-banano-criollo": [
+{
+"tienda": "Camfit",
+"nombre": "Banano criollo libra",
+"empaque": "libra (500 g)",
+"precio": 1690,
+"porKg": 3380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-borojo": [
+{
+"tienda": "Camfit",
+"nombre": "Borojó unidad",
+"empaque": "unidad",
+"precio": 1950,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 1790,
+"mayorPorKg": null,
+"mayorDesde": "2 unidades"
+}
+],
+"sipsa-coco": [
+{
+"tienda": "Camfit",
+"nombre": "Coco unidad",
+"empaque": "unidad",
+"precio": 5390,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 4890,
+"mayorPorKg": null,
+"mayorDesde": "2 unidades"
+}
+],
+"sipsa-curuba": [
+{
+"tienda": "Camfit",
+"nombre": "Curuba libra",
+"empaque": "libra (500 g)",
+"precio": 1990,
+"porKg": 3980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-durazno-nacional": [
+{
+"tienda": "Camfit",
+"nombre": "Durazno libra",
+"empaque": "libra (500 g)",
+"precio": 2290,
+"porKg": 4580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"guanabana-comun": [
+{
+"tienda": "Camfit",
+"nombre": "Guanábana libra",
+"empaque": "libra (500 g)",
+"precio": 3290,
+"porKg": 6580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-gulupa": [
+{
+"tienda": "Camfit",
+"nombre": "Gulupa libra",
+"empaque": "libra (500 g)",
+"precio": 3190,
+"porKg": 6380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-higo": [
+{
+"tienda": "Camfit",
+"nombre": "Higo libra",
+"empaque": "libra (500 g)",
+"precio": 4990,
+"porKg": 9980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-mango-de-azucar": [
+{
+"tienda": "Camfit",
+"nombre": "Mango de azúcar libra",
+"empaque": "libra (500 g)",
+"precio": 2950,
+"porKg": 5900,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"manzana-roja": [
+{
+"tienda": "Camfit",
+"nombre": "Manzana roja unidad",
+"empaque": "unidad",
+"precio": 2190,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 1890,
+"mayorPorKg": null,
+"mayorDesde": "5 unidades"
+}
+],
+"melon-cantalupo": [
+{
+"tienda": "Camfit",
+"nombre": "Melón libra",
+"empaque": "libra (500 g)",
+"precio": 2390,
+"porKg": 4780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"mora-castilla": [
+{
+"tienda": "Camfit",
+"nombre": "Mora libra",
+"empaque": "libra (500 g)",
+"precio": 5290,
+"porKg": 10580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-tangelo": [
+{
+"tienda": "Camfit",
+"nombre": "Naranja tangelo libra",
+"empaque": "libra (500 g)",
+"precio": 2990,
+"porKg": 5980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-pera-nacional": [
+{
+"tienda": "Camfit",
+"nombre": "Pera nacional libra",
+"empaque": "libra (500 g)",
+"precio": 3190,
+"porKg": 6380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"pitahaya-amarilla": [
+{
+"tienda": "Camfit",
+"nombre": "Pitahaya libra",
+"empaque": "libra (500 g)",
+"precio": 4390,
+"porKg": 8780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-patilla-baby": [
+{
+"tienda": "Camfit",
+"nombre": "Sandía baby libra",
+"empaque": "libra (500 g)",
+"precio": 1990,
+"porKg": 3980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-uva-isabela": [
+{
+"tienda": "Camfit",
+"nombre": "Uva Isabella unidad",
+"empaque": "unidad",
+"precio": 2990,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 2590,
+"mayorPorKg": null,
+"mayorDesde": "2 unidades"
+}
+],
+"sipsa-zapote": [
+{
+"tienda": "Camfit",
+"nombre": "Zapote libra",
+"empaque": "libra (500 g)",
+"precio": 2750,
+"porKg": 5500,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/frutas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"arveja-verde": [
+{
+"tienda": "Camfit",
+"nombre": "Arveja en cáscara libra",
+"empaque": "libra (500 g)",
+"precio": 4890,
+"porKg": 9780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"calabacin-verde": [
+{
+"tienda": "Camfit",
+"nombre": "Calabacín libra",
+"empaque": "libra (500 g)",
+"precio": 1350,
+"porKg": 2700,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-calabaza": [
+{
+"tienda": "Camfit",
+"nombre": "Calabaza libra",
+"empaque": "libra (500 g)",
+"precio": 1290,
+"porKg": 2580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"papa-sabanera": [
+{
+"tienda": "Camfit",
+"nombre": "Papa sabanera libra",
+"empaque": "libra (500 g)",
+"precio": 2790,
+"porKg": 5580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-pepino-de-rellenar": [
+{
+"tienda": "Camfit",
+"nombre": "Pepino de guiso libra",
+"empaque": "libra (500 g)",
+"precio": 2890,
+"porKg": 5780,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"remolacha-roja": [
+{
+"tienda": "Camfit",
+"nombre": "Remolacha libra",
+"empaque": "libra (500 g)",
+"precio": 1190,
+"porKg": 2380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-repollo-morado": [
+{
+"tienda": "Camfit",
+"nombre": "Repollo morado libra",
+"empaque": "libra (500 g)",
+"precio": 1490,
+"porKg": 2980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-repollo-verde": [
+{
+"tienda": "Camfit",
+"nombre": "Repollo verde libra",
+"empaque": "libra (500 g)",
+"precio": 1490,
+"porKg": 2980,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/verduras/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-apio": [
+{
+"tienda": "Camfit",
+"nombre": "Apio unidad",
+"empaque": "unidad",
+"precio": 2590,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 2290,
+"mayorPorKg": null,
+"mayorDesde": "2 unidades"
+}
+],
+"sipsa-cebolla-puerro": [
+{
+"tienda": "Camfit",
+"nombre": "Cebolla puerro libra",
+"empaque": "libra (500 g)",
+"precio": 2590,
+"porKg": 5180,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-cebollin-chino": [
+{
+"tienda": "Camfit",
+"nombre": "Cebollín bandeja 200 g",
+"empaque": "bandeja 200 g",
+"precio": 3490,
+"porKg": 17450,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 2990,
+"mayorPorKg": 14950,
+"mayorDesde": "2 unidades"
+}
+],
+"sipsa-lechuga-crespa-verde": [
+{
+"tienda": "Camfit",
+"nombre": "Lechuga crespa verde unidad",
+"empaque": "unidad",
+"precio": 2890,
+"porKg": null,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": 2590,
+"mayorPorKg": null,
+"mayorDesde": "2 unidades"
+}
+],
+"sipsa-perejil": [
+{
+"tienda": "Camfit",
+"nombre": "Perejil liso libra",
+"empaque": "libra (500 g)",
+"precio": 5790,
+"porKg": 11580,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
+}
+],
+"sipsa-rabano-rojo": [
+{
+"tienda": "Camfit",
+"nombre": "Rábano libra",
+"empaque": "libra (500 g)",
+"precio": 3190,
+"porKg": 6380,
+"unidades": null,
+"fecha": "5 dic 2026",
+"url": "https://camfitfrutasyverduras.com/product-category/hortalizas/",
+"promo": false,
+"ciudad": "Bogotá y alrededores",
+"mayor": null,
+"mayorPorKg": null,
+"mayorDesde": null
 }
 ]
 }
