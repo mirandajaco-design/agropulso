@@ -166,6 +166,26 @@ export function lineaSipsaDiario(d: { fecha: string; ciudades: { ciudad: string;
   return `SIPSA diario 27 nov: $${bog.precio.toLocaleString('es-CO')}/kg${v}`;
 }
 
+export type TiendaPub = {
+  tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null;
+  fecha?: string; url?: string; promo?: boolean; ciudad?: string;
+  mayor?: number | null; mayorPorKg?: number | null; mayorDesde?: string | null;
+};
+
+// Solo las tiendas que publican precio al por mayor. Es lo que le sirve al tendero.
+export function lineaTiendasMayor(t: TiendaPub[] | null | undefined): string | null {
+  if (!t || !t.length) return null;
+  const f = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
+  const con = t.filter((x) => x.mayor);
+  if (!con.length) return null;
+  return con
+    .map((x) => {
+      const precio = x.mayorPorKg ? `${f(x.mayorPorKg)}/kg` : `${f(x.mayor as number)} ${x.empaque}`;
+      return `${x.tienda} ${precio}${x.mayorDesde ? ` desde ${x.mayorDesde}` : ''}`;
+    })
+    .join(' · ');
+}
+
 export function lineaTiendas(t: { tienda: string; precio: number; porKg: number | null; unidades: number | null; empaque: string }[] | null | undefined): string | null {
   if (!t || !t.length) return null;
   const f = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');

@@ -29,7 +29,7 @@ import {
   formatTimeAgo,
   pricePerPound,
   etiquetaFuente,
-  lineaCorabastos, lineaSipsaDiario, lineaTiendas,
+  lineaCorabastos, lineaSipsaDiario, lineaTiendas, lineaTiendasMayor,
 } from '../utils/formatters.ts';
 import { ProduceVisual } from './ProduceVisual.tsx';
 import { SECTOR_THEME } from '../utils/sectorTheme.ts';
@@ -656,6 +656,17 @@ export function ProductDetailDrawer({
                     </div>
                   </div>
                 </div>
+
+                {isTendero && lineaTiendasMayor(product.tiendas) && (
+                  <div className="border border-sky-200 bg-sky-50 rounded-lg px-4 py-3 text-xs">
+                    <div className="font-medium text-sky-900">Precio al por mayor publicado por tiendas</div>
+                    <div className="font-mono tabular-nums text-sky-800 mt-1">{lineaTiendasMayor(product.tiendas)}</div>
+                    <div className="text-[11px] text-slate-600 mt-1">
+                      Es el precio que la tienda publica para compras de varias unidades, no el de la central.
+                      {(product.tiendas ?? []).some((t) => t.ciudad) && ` Cobertura: ${[...new Set((product.tiendas ?? []).filter((t) => t.ciudad).map((t) => `${t.tienda} (${t.ciudad})`))].join(', ')}.`}
+                    </div>
+                  </div>
+                )}
 
                 {product.sipsaDiario && (
                   <details className="ap-acordeon border border-slate-200 rounded-lg px-4 py-3 text-xs">

@@ -43,7 +43,7 @@ export default function TiendasComparador({
   productId: string;
   referenciaConsumidor: number;
   mayoristaHoy: number | null;
-  publicados?: { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha: string; url: string; promo?: boolean }[];
+  publicados?: { tienda: string; nombre: string; empaque: string; precio: number; porKg: number | null; unidades: number | null; fecha: string; url: string; promo?: boolean; ciudad?: string }[];
 }) {
   const [todo, setTodo] = useState<Record<string, Registro[]>>({});
   const [tienda, setTienda] = useState('D1');
@@ -58,7 +58,7 @@ export default function TiendasComparador({
     const propios = (todo[productId] || []).map((r) => ({ ...r, kg: porKg(r), web: null as null | { nombre: string; url: string } }));
     const web = publicados
       .filter((t) => t.porKg && !propios.some((r) => r.tienda === t.tienda))
-      .map((t) => ({ tienda: t.tienda, precio: t.precio, cantidad: 1, unidad: 'kg' as Unidad, cerca: false, fecha: t.fecha, kg: t.porKg as number, web: { nombre: t.nombre + (t.promo ? ' (precio con descuento)' : ''), url: t.url } }));
+      .map((t) => ({ tienda: t.tienda, precio: t.precio, cantidad: 1, unidad: 'kg' as Unidad, cerca: false, fecha: t.fecha, kg: t.porKg as number, web: { nombre: t.nombre + (t.promo ? ' (precio con descuento)' : '') + (t.ciudad ? ` · ${t.ciudad}` : ''), url: t.url } }));
     return [...propios, ...web].sort((a, b) => a.kg - b.kg);
   }, [todo, productId, publicados]);
   const porUnidad = publicados.filter((t) => !t.porKg);
