@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { SelectorProductoBuscable } from './BuscadorProducto.tsx';
 import {
   AlertTriangle,
   ArrowDownRight,
@@ -373,11 +374,12 @@ export function RealtimeAlertsView({
             <form onSubmit={handleRuleSubmit} className="space-y-3.5 text-xs">
               <div className="min-w-0">
                 <label className="block text-slate-600 mb-1">Producto</label>
-                <select
-                  value={selectedProduct?.id ?? ''}
-                  onChange={(e) => {
-                    const next = products.find((p) => p.id === e.target.value);
-                    setProductId(e.target.value);
+                <SelectorProductoBuscable
+                  productos={products}
+                  valor={selectedProduct?.id ?? ''}
+                  onChange={(id) => {
+                    const next = products.find((p) => p.id === id);
+                    setProductId(id);
                     if (next && condition !== 'pct_change') {
                       const effectiveChannel = isConsumer ? 'consumidor' : channel;
                       const base =
@@ -387,18 +389,17 @@ export function RealtimeAlertsView({
                       setThreshold(String(Math.round(base)));
                     }
                   }}
-                  className={`w-full min-w-0 max-w-full min-h-[42px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 ${theme.ringFocusClass}`}
-                >
-                  {products.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {isConsumer
-                        ? `${p.name} (${formatCurrency(pricePerPound(p.retailPrice))}/lb · ${formatCurrency(p.retailPrice)}/kg)`
-                        : isTendero
-                          ? `${p.name} (Surtido: ${formatCurrency(p.wholesalePrice)} · Público: ${formatCurrency(p.retailPrice)})`
-                          : `${p.name} (May: ${formatCurrency(p.wholesalePrice)} · Cons: ${formatCurrency(p.retailPrice)})`}
-                    </option>
-                  ))}
-                </select>
+                  detalle={(p) => {
+                    const full = products.find((x) => x.id === p.id);
+                    if (!full) return '';
+                    return isConsumer
+                      ? `${formatCurrency(pricePerPound(full.retailPrice))}/lb · ${formatCurrency(full.retailPrice)}/kg`
+                      : isTendero
+                        ? `Surtido: ${formatCurrency(full.wholesalePrice)} · Público: ${formatCurrency(full.retailPrice)}`
+                        : `May: ${formatCurrency(full.wholesalePrice)} · Cons: ${formatCurrency(full.retailPrice)}`;
+                  }}
+                  anillo={theme.ringFocusClass}
+                />
               </div>
 
               <div className={isConsumer ? '' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
