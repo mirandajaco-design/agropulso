@@ -22,11 +22,26 @@ en `work/`, que no se versiona. Si falta un argumento, el script dice cuál es y
 
 Dependencias: `openpyxl`, `pandas`, `pdfplumber` (solo para la tabla nutricional).
 
-## Lo que hay que bajar a mano
+## Bajar los anexos del SIPSA
 
-Las descargas del DANE piden un captcha, así que esas las baja una persona. Los
-catálogos de las tiendas tampoco se pueden leer desde el contenedor: van con navegador.
-Todo lo demás corre solo una vez están los archivos.
+Los anexos del boletín están en URLs directas del DANE, sin captcha:
+
+```
+python3 bajar_sipsa.py diario     # o: semanal
+```
+
+Busca el más reciente en la página del DANE, lo guarda en `work/` y escribe el comando
+que sigue, con la fecha ya puesta. Necesita que `dane.gov.co` esté entre los dominios
+permitidos de la sesión (claude.ai → Settings → Capabilities); si no, falla con un 403
+del proxy y lo dice.
+
+## Lo que sí hay que bajar a mano
+
+Los **microdatos de abastecimiento** (los `.dta` y `.csv` por cuatrimestre que usa
+`origen.py`) piden captcha. Son una o dos veces al año.
+
+Los catálogos de las tiendas tampoco se pueden leer desde el contenedor: van con
+navegador. Todo lo demás corre solo una vez están los archivos.
 
 ## Las cadenas, de más a menos frecuente
 
