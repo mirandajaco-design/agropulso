@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { SelectorProductoBuscable } from './BuscadorProducto.tsx';
 import {
   ArrowRight,
   Eye,
@@ -515,18 +516,14 @@ export function RegionalGapsView({
                 >
                   Elige otro producto para comparar ↓
                 </label>
-                <select
+                <SelectorProductoBuscable
                   id="region-product-select"
-                  value={selectedProduct.id}
-                  onChange={(e) => onSelectProduct(e.target.value)}
-                  className={`w-full sm:w-auto min-w-0 max-w-full min-h-[44px] px-3 text-sm font-semibold text-slate-900 bg-white border-2 border-slate-400 rounded-lg shadow-sm sm:min-w-[260px] cursor-pointer ${theme.borderFocusClass}`}
-                >
-                  {products.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} · {p.category}
-                    </option>
-                  ))}
-                </select>
+                  productos={products}
+                  valor={selectedProduct.id}
+                  onChange={onSelectProduct}
+                  anillo={theme.borderFocusClass}
+                  className="w-full sm:w-auto sm:min-w-[280px]"
+                />
               </div>
 
             {!isConsumer && (

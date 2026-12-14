@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { SelectorProductoBuscable } from './BuscadorProducto.tsx';
 import { BellPlus, CalendarRange, Info } from 'lucide-react';
 import type { AgriculturalProduct, MarketSector } from '../types/market.ts';
 import {
@@ -126,37 +127,25 @@ export function HistoricalTrendsView({
             <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
               Producto principal
             </label>
-            <select
-              value={product.id}
-              onChange={(e) => onSelectProduct(e.target.value)}
-              className={`w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 text-sm font-semibold bg-white border-2 border-slate-400 shadow-sm rounded-lg text-slate-900 cursor-pointer hover:border-slate-600 ${theme.ringFocusClass}`}
-            >
-              {products.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name} ({p.category})
-                </option>
-              ))}
-            </select>
+            <SelectorProductoBuscable
+              productos={products}
+              valor={product.id}
+              onChange={onSelectProduct}
+              anillo={theme.ringFocusClass}
+            />
           </div>
 
           <div className="min-w-0">
             <label className="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
               Comparar contra otro producto
             </label>
-            <select
-              value={compareId}
-              onChange={(e) => setCompareId(e.target.value)}
-              className={`w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 text-sm font-semibold bg-white border-2 border-slate-400 shadow-sm rounded-lg text-slate-900 cursor-pointer hover:border-slate-600 ${theme.ringFocusClass}`}
-            >
-              <option value="">Sin comparación cruzada</option>
-              {products
-                .filter((p) => p.id !== product.id)
-                .map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-            </select>
+            <SelectorProductoBuscable
+              productos={products.filter((p) => p.id !== product.id)}
+              valor={compareId}
+              onChange={setCompareId}
+              etiquetaVacia="Sin comparación cruzada"
+              anillo={theme.ringFocusClass}
+            />
           </div>
         </div>
 

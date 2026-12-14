@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useState } from 'react';
+import { CajaBusqueda } from './BuscadorProducto.tsx';
 import {
   Bell,
   CalendarDays,
@@ -765,12 +766,12 @@ export function ConsumerMarketListSection({
             ))}
           </div>
 
-          <input
-            type="text"
-            value={tableSearch}
-            onChange={(e) => setTableSearch(e.target.value)}
-            placeholder="Filtrar alimento en tu lista..."
-            className={`w-full sm:w-56 min-h-[36px] px-3 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-400 ${theme.ringFocusClass}`}
+          <CajaBusqueda
+            valor={tableSearch}
+            onChange={setTableSearch}
+            placeholder="Buscar en tu lista..."
+            anillo={theme.ringFocusClass}
+            className="sm:w-56"
           />
         </div>
 

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { CajaBusqueda, normalizar } from './BuscadorProducto.tsx';
 import FAO_CAL from '../data/fao-calendario.json';
 
 type FaoCal = { cultivo: string; region: string; participacion: string | null; siembra: number[]; cosecha: number[]; todoElAno: boolean; fuente?: string; url?: string; nota?: string; pico?: number[] };
@@ -79,7 +80,7 @@ const TABS: Array<{ value: SeasonTab; label: string }> = [
 
 export function SeasonalHarvestView({
   sector = 'mayorista',
-  products,
+  products: todosLosProductos,
   onInspectProduct,
 }: SeasonalHarvestViewProps) {
   const isConsumer = sector === 'consumidor';
@@ -89,7 +90,15 @@ export function SeasonalHarvestView({
   const [activeTab, setActiveTab] = useState<SeasonTab>('all');
   const [vista, setVista] = useState<'precio' | 'campo'>('campo');
   const [campoFiltro, setCampoFiltro] = useState<'todos' | 'cos' | 'pico' | 'sie' | 'baja'>('todos');
+  const [busqueda, setBusqueda] = useState('');
   const [cardsMin, toggleCardsMin] = useWindowMinimized('seasons_cards');
+
+  // Todo lo de abajo se arma sobre la lista ya filtrada por el buscador.
+  const products = useMemo(() => {
+    const n = normalizar(busqueda);
+    if (!n) return todosLosProductos;
+    return todosLosProductos.filter((p) => normalizar(`${p.name} ${p.category}`).includes(n));
+  }, [todosLosProductos, busqueda]);
   const [matrixMin, toggleMatrixMin] = useWindowMinimized('seasons_matrix');
 
   const counts = useMemo(() => {
@@ -483,6 +492,14 @@ export function SeasonalHarvestView({
             </p>
             {/* Filtro por lo que pasa este mes: evita recorrer filas que ahora no dicen nada */}
             <div className="px-4 sm:px-5 py-3 border-b border-slate-100 flex flex-wrap items-center gap-x-2 gap-y-2">
+              <CajaBusqueda
+                valor={busqueda}
+                onChange={setBusqueda}
+                placeholder="Buscar producto..."
+                anillo={theme.ringFocusClass}
+                className="mr-2 mb-1 sm:w-64"
+                conteo={{ n: products.length, total: todosLosProductos.length }}
+              />
               <span className="text-[11px] uppercase tracking-wide text-slate-500 font-medium mr-1">
                 En {MONTH_FULL[CURRENT_MONTH_INDEX]}
               </span>
