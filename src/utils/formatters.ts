@@ -1,4 +1,5 @@
 import type { MonthStage, SeasonStatus } from '../types/market.ts';
+import { SEMANA_SIPSA, FECHA_DIARIO, FECHA_CORABASTOS } from './fechasDatos.ts';
 
 export const MONTH_NAMES = [
   'Ene',
@@ -148,9 +149,9 @@ export function formatTend(value: number): string {
 /** Etiqueta de la fuente del precio mayorista. */
 export function etiquetaFuente(p: { verified?: boolean; source?: string | null }): string {
   if (!p.verified) return 'Sin dato oficial';
-  if (p.source === 'Corabastos') return 'Corabastos · 27 nov';
+  if (p.source === 'Corabastos') return `Corabastos · ${FECHA_CORABASTOS}`;
   if (p.source?.includes('mensual')) return 'SIPSA · octubre';
-  return 'SIPSA · semana 21–27 nov';
+  return `SIPSA · semana ${SEMANA_SIPSA}`;
 }
 
 /** Línea corta con el precio del boletín diario de Corabastos. */
@@ -158,9 +159,9 @@ export function lineaCorabastos(c: { porKg: number | null; primera: number; empa
   if (!c) return null;
   const fmt = (n: number) => '$' + Math.round(n).toLocaleString('es-CO');
   const v = /baj/i.test(c.variacion) ? ' ▼' : /sub/i.test(c.variacion) ? ' ▲' : '';
-  if (c.porKg) return `Corabastos hoy ${fmt(c.porKg)}/kg${v}`;
+  if (c.porKg) return `Corabastos ${FECHA_CORABASTOS} ${fmt(c.porKg)}/kg${v}`;
   const unidad = c.cant > 1 ? ` (${fmt(c.primera / c.cant)} c/u)` : '';
-  return `Corabastos hoy ${fmt(c.primera)} ${c.empaque}${unidad}${v}`;
+  return `Corabastos ${FECHA_CORABASTOS} ${fmt(c.primera)} ${c.empaque}${unidad}${v}`;
 }
 
 export function lineaSipsaDiario(d: { fecha: string; ciudades: { ciudad: string; precio: number; var: number | null }[] } | null | undefined): string | null {
@@ -168,7 +169,7 @@ export function lineaSipsaDiario(d: { fecha: string; ciudades: { ciudad: string;
   const bog = d.ciudades.find((c) => c.ciudad.startsWith('Bogotá'));
   if (!bog) return null;
   const v = bog.var === null ? '' : bog.var === 0 ? ' (= día anterior)' : ` (${bog.var > 0 ? '▲ +' : '▼ '}${bog.var.toLocaleString('es-CO')} %)`;
-  return `SIPSA diario 27 nov: $${bog.precio.toLocaleString('es-CO')}/kg${v}`;
+  return `SIPSA diario ${FECHA_DIARIO}: $${bog.precio.toLocaleString('es-CO')}/kg${v}`;
 }
 
 export type TiendaPub = {
