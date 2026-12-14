@@ -65,13 +65,21 @@ python3 build_p.py <mensual_24.csv>                                 # -> sipsa-p
 ### Diario — Corabastos
 
 ```
-# pegar el boletín de Corabastos en work/bd.txt
+python3 extraer_cora.py <Boletin_diario_<AAAAMMDD>.pdf>  # -> work/bd.txt
 python3 parse_cora.py                                   # -> work/cora_rows.json
 python3 match_cora.py                                   # -> work/cora_match_auto.json
 python3 build_cora.py "12 de diciembre de 2026"         # -> corabastos.json
 ```
+El PDF está en corabastos.com.co → Boletín de Precios → el día en el calendario. La URL
+tiene forma fija: `.../wp-content/uploads/<año>/<mes>/Boletin_diario_<AAAAMMDD>.pdf`, pero
+el dominio no está entre los permitidos de la sesión, así que el archivo lo baja una
+persona.
+
 `match_cora.py` cruza los nombres de Corabastos con los productos del SIPSA. Vale la pena
 mirar lo que no cruzó antes de seguir.
+
+Ese boletín son precios de venta en los puntos de las bodegas de la Corporación, dirigidos
+al consumidor; no es el precio mayorista. En la app va en una línea aparte del SIPSA.
 
 ### Mensual — serie histórica
 
