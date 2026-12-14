@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+scripts/work/
+!scripts/work/.gitkeep
+__pycache__/

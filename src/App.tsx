@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SEMANA_SIPSA, FECHA_DIARIO } from './utils/fechasDatos.ts';
 import type { User } from 'firebase/auth';
 import {
   Bell,
@@ -1607,7 +1608,7 @@ export default function App() {
                     ? 'Precios del día activos'
                     : 'Actualizando precios...'
                   : streamConnected
-                    ? 'Precios oficiales SIPSA · semana 21–27 nov'
+                    ? `Precios oficiales SIPSA · semana ${SEMANA_SIPSA}`
                     : 'Reconectando flujo...'}
               </span>
             </div>
@@ -1673,7 +1674,7 @@ export default function App() {
               </div>
               <span className="hidden xl:inline-flex items-center gap-1.5 text-xs text-slate-600 whitespace-nowrap">
                 <span className={`w-2 h-2 rounded-full ${streamConnected ? 'bg-emerald-600 ap-live' : 'bg-amber-500'}`} aria-hidden="true" />
-                {streamConnected ? 'SIPSA-DANE · 27 nov' : 'Cargando…'}
+                {streamConnected ? `SIPSA-DANE · ${FECHA_DIARIO}` : 'Cargando…'}
               </span>
             </div>
 
@@ -2179,7 +2180,7 @@ export default function App() {
                 aria-hidden="true"
               />
               <span>
-                {streamConnected ? 'SIPSA · 27 nov' : 'Cargando'}
+                {streamConnected ? `SIPSA · ${FECHA_DIARIO}` : 'Cargando'}
                 {lastSyncTime ? ` · ${lastSyncTime}` : ''}
               </span>
             </div>
